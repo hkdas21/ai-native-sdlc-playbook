@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>The AI-native SDLC on GitHub | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="An interactive playbook for an AI-native software lifecycle on GitHub and Azure: six stages, eighteen plays, and the gates that keep people in charge.">
+<meta property="og:title" content="The AI-native SDLC on GitHub">
+<meta property="og:description" content="An interactive playbook for an AI-native software lifecycle on GitHub and Azure: six stages, eighteen plays, and the gates that keep people in charge.">
+<meta property="og:type" content="website">
+<style>
+/* tour: a one-minute animated overview */
+.ov-tour { position: relative; max-width: 980px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: radial-gradient(90% 120% at 80% 0%, #2a1b4d 0%, #0d1117 55%); box-shadow: var(--pb-shadow); color: #e6edf3; border: 1px solid #30363d; }
+.ov-scene { position: absolute; inset: 0; padding: 5% 6% 14%; display: flex; flex-direction: column; justify-content: center; gap: 4%; opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+.ov-scene.on { opacity: 1; visibility: visible; transition: opacity .6s; }
+.ov-scene h3 { color: #fff; font-size: clamp(20px, 4vw, 44px); font-weight: 800; letter-spacing: -.02em; transform: translateY(14px); opacity: 0; transition: transform .7s var(--pb-ease) .1s, opacity .7s .1s; }
+.ov-scene.on h3 { transform: none; opacity: 1; }
+.ov-scene h3 em { font-style: normal; background: linear-gradient(90deg, #d2a8ff, #79c0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ov-sub { color: #9198a1; font-size: clamp(12px, 1.7vw, 18px); max-width: 40em; }
+.ov-a { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .6s var(--pb-ease); transition-delay: calc(.35s + var(--i, 0) * .22s); }
+.ov-scene.on .ov-a { opacity: 1; transform: none; }
+.ov-bars { display: grid; gap: 10px; max-width: 720px; }
+.ov-bar { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 12px; font-weight: 600; font-size: clamp(11px, 1.5vw, 15px); }
+.ov-bar span { height: 18px; border-radius: 9px; background: #30363d; position: relative; overflow: hidden; }
+.ov-bar span::after { content: ""; position: absolute; inset: 0; width: var(--w); border-radius: 9px; background: var(--c, #6e7681); }
+.ov-scene.on .ov-bar.build span::after { animation: ov-shrink 1.6s var(--pb-ease) 1.2s forwards; }
+@keyframes ov-shrink { to { width: 12%; background: #a371f7; } }
+.ov-row6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2%; align-items: end; }
+.ov-st { text-align: center; font-weight: 700; font-size: clamp(9px, 1.4vw, 14px); }
+.ov-st .q { height: clamp(40px, 9vw, 110px); display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; }
+.ov-st .q i { width: 60%; height: clamp(5px, 1vw, 10px); border-radius: 3px; background: #d29922; opacity: 0; transform: translateY(-20px); transition: opacity .3s, transform .4s var(--pb-ease); transition-delay: calc(1s + var(--k) * .12s); }
+.ov-scene.on .ov-st .q i { opacity: 1; transform: none; }
+.ov-st .b { border: 2px solid #30363d; border-radius: 10px; padding: 8% 2%; background: #161b22; }
+.ov-st.fast .b { border-color: #a371f7; box-shadow: 0 0 22px rgba(163,113,247,.55); }
+.ov-loopsvg { width: min(70%, 520px); height: auto; margin: 0 auto; overflow: visible; }
+.ov-chain { display: flex; flex-wrap: wrap; gap: 10px 8px; align-items: center; }
+.ov-chain .pb-file, .ov-chain .pb-chip { font-size: clamp(10px, 1.5vw, 15px); }
+.ov-chain b { color: #56d364; font-size: clamp(12px, 2vw, 20px); }
+.ov-gates4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3%; }
+.ov-gates4 div { display: flex; flex-direction: column; gap: 8px; font-size: clamp(9px, 1.35vw, 14px); font-weight: 700; text-align: center; }
+.ov-gates4 .ag { background: #8250df; border-radius: 8px; padding: 8% 4%; color: #fff; }
+.ov-gates4 .hu { background: #0969da; border-radius: 8px; padding: 8% 4%; color: #fff; }
+.ov-ddd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3%; }
+.ov-ddd div { border-radius: 12px; padding: 6% 6%; background: #161b22; border: 1px solid #30363d; font-size: clamp(10px, 1.4vw, 15px); color: #c9d1d9; }
+.ov-ddd b { display: block; color: #fff; font-size: clamp(14px, 2.4vw, 26px); margin-bottom: 4px; }
+.ov-start3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3%; }
+.ov-start3 div { border-top: 3px solid #3fb950; padding-top: 8px; font-size: clamp(10px, 1.5vw, 16px); }
+.ov-start3 b { display: block; font-size: clamp(22px, 4vw, 44px); color: #3fb950; line-height: 1; }
+.ov-ctrl { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: linear-gradient(180deg, rgba(13,17,23,0), rgba(13,17,23,.92) 40%); z-index: 5; }
+.ov-ctrl button { font: inherit; font-size: 13px; font-weight: 600; color: #e6edf3; background: rgba(110,118,129,.28); border: 1px solid #30363d; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.ov-ctrl button:hover { background: rgba(110,118,129,.45); }
+.ov-dots { display: flex; gap: 6px; flex: 1; }
+.ov-dots button { flex: 1; height: 6px; padding: 0; border-radius: 3px; border: 0; background: #30363d; position: relative; overflow: hidden; }
+.ov-dots button.done { background: #8b949e; }
+.ov-dots button.on::after { content: ""; position: absolute; inset: 0; background: #d2a8ff; transform-origin: left; animation: ov-prog var(--dur, 7s) linear forwards; }
+.ov-tour.paused .ov-dots button.on::after { animation-play-state: paused; }
+@keyframes ov-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ov-cap { margin: 14px auto 0; max-width: 980px; font-size: 15px; color: var(--pb-muted); text-align: center; }
+
+/* race: two lanes run the same six stages */
+.rc { background: #fff; border-radius: 16px; box-shadow: var(--pb-shadow); border: 1px solid var(--pb-line); padding: 20px 22px 22px; }
+.rc-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.rc-lane { border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rc-lane.t { background: var(--pb-old-bg); border: 1px solid var(--pb-line-soft); }
+.rc-lane.a { background: var(--pb-agent-bg); border: 1px solid rgba(130,80,223,.2); }
+.rc-lane h3 { font-size: 16px; }
+.rc-lane p { font-size: 14px; line-height: 1.35; color: var(--pb-muted); margin-top: 2px; }
+.rc-n { text-align: right; flex: none; }
+.rc-n b { display: block; font-weight: 800; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--pb-muted); }
+.rc-lane.a .rc-n b { color: var(--pb-agent); }
+.rc-n small { font-size: 12px; font-weight: 600; color: var(--pb-muted); }
+.rc-n b.bump { animation: rc-bump .3s var(--pb-ease); }
+@keyframes rc-bump { 50% { transform: scale(1.15); } }
+.rc-grid { display: grid; grid-template-columns: 110px repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto auto; grid-auto-flow: column; gap: 10px 10px; align-items: start; }
+.rc-rowh { font-weight: 700; font-size: 14px; color: var(--pb-ink); padding-top: 2px; }
+.rc-colh { display: flex; gap: 6px; align-items: center; font-weight: 700; font-size: 15px; color: var(--pb-ink); text-decoration: none; }
+.pb-page a.rc-colh { color: var(--pb-ink); }
+.rc-colh i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--pb-ink); color: #fff; font-size: 11px; display: grid; place-items: center; }
+.rc-colh:hover { text-decoration: underline; }
+.rc-cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rc-row { display: flex; align-items: center; gap: 6px; }
+.rc-bar { position: relative; height: 14px; border-radius: 7px; background: var(--pb-line-soft); overflow: hidden; flex: 1; }
+.rc-fill { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; border-radius: 7px; background: var(--pb-old); }
+.rc-cell.a .rc-fill { background: linear-gradient(90deg, #8957e5, #1f6feb); }
+.rc-cell.t .rc-bar::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 38%; background: repeating-linear-gradient(135deg, rgba(212,167,44,.75) 0 4px, rgba(255,248,197,.95) 4px 8px); }
+.rc-gate { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--pb-human); }
+.rc-gate.hit { animation: rc-ping .6s ease-out; }
+@keyframes rc-ping { 0% { box-shadow: 0 0 0 0 rgba(9,105,218,.6); transform: scale(1.4); } 100% { box-shadow: 0 0 0 12px rgba(9,105,218,0); transform: none; } }
+.rc-file { align-self: flex-start; font-family: var(--pb-mono); font-size: 11px; font-weight: 600; color: var(--pb-file); background: var(--pb-file-bg); border: 1px solid rgba(26,127,55,.2); border-radius: 5px; padding: 0 6px; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; overflow-wrap: anywhere; }
+.rc-cell.done .rc-file { opacity: 1; transform: none; }
+.rc-ph { font-size: 13px; line-height: 1.3; color: var(--pb-muted); }
+.rc-cell.a .rc-ph { color: #6639ba; font-weight: 600; }
+.rc-key { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--pb-muted); align-items: center; }
+.rc-key span { display: inline-flex; align-items: center; gap: 6px; }
+.rc-key .sw { width: 18px; height: 10px; border-radius: 3px; background: repeating-linear-gradient(135deg, rgba(212,167,44,.75) 0 3px, rgba(255,248,197,.95) 3px 6px); }
+.rc-key .gd { width: 12px; height: 12px; border-radius: 50%; background: var(--pb-human); }
+.rc-ui { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.rc-note { flex: 1; min-width: 240px; font-size: 14px; color: var(--pb-muted); }
+
+/* bottleneck */
+.bn { background: #fff; border-radius: 16px; box-shadow: var(--pb-shadow); border: 1px solid var(--pb-line); padding: 22px; }
+.bn-count { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.bn-count b { font-weight: 800; font-size: 52px; line-height: 1; color: var(--pb-muted); font-variant-numeric: tabular-nums; min-width: 1.6ch; }
+.bn.after .bn-count b { color: var(--pb-gate); }
+.bn-count span { font-weight: 700; color: var(--pb-muted); }
+.bn-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.bn-st { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bn-q { height: 130px; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; justify-content: center; gap: 3px; }
+.bn-q i { width: 22px; height: 14px; border-radius: 4px; background: #d4a72c; animation: bn-drop .4s var(--pb-ease) both; }
+@keyframes bn-drop { from { opacity: 0; transform: translateY(-20px) scale(.6); } to { opacity: 1; transform: none; } }
+.bn-box { border: 2px solid var(--pb-line); border-radius: 12px; padding: 12px 4px; text-align: center; background: var(--pb-soft); transition: border-color .4s, background .4s, box-shadow .4s; }
+.bn-box b { display: block; color: var(--pb-ink); }
+.bn-box small { display: block; font-size: 12px; color: var(--pb-muted); }
+.bn.after .bn-st.fast .bn-box { border-color: var(--pb-agent); background: var(--pb-agent-bg); box-shadow: 0 0 0 5px rgba(130,80,223,.15), 0 0 26px rgba(130,80,223,.4); }
+.bn.after .bn-st.slow .bn-box { border-color: #d4a72c; background: var(--pb-gate-bg); }
+.bn-tag { font-size: 12px; font-weight: 700; text-align: center; min-height: 18px; color: var(--pb-muted); }
+.bn-st.fast .bn-tag { color: var(--pb-agent); }
+.bn-st.slow .bn-tag { color: var(--pb-gate); }
+.bn-ui { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.bn-note { flex: 1; min-width: 240px; font-weight: 600; color: var(--pb-ink); }
+
+/* line to loop */
+.lp { background: #fff; border-radius: 16px; box-shadow: var(--pb-shadow); border: 1px solid var(--pb-line); padding: 20px; }
+.lp svg { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; overflow: visible; }
+.lp-n { transform: translate(var(--lx), var(--ly)); transition: transform 1.1s var(--pb-ease); transition-delay: calc(var(--i) * 70ms); }
+.lp[data-mode="loop"] .lp-n { transform: translate(var(--cx), var(--cy)); }
+.lp-n circle { fill: var(--pb-old-bg); stroke: var(--pb-old); stroke-width: 2.5; transition: fill .5s, stroke .5s; }
+.lp-n text { text-anchor: middle; dominant-baseline: central; font-family: var(--pb-display); font-weight: 700; font-size: 15px; fill: var(--pb-ink); }
+.lp[data-mode="loop"] .lp-n circle { fill: var(--pb-agent-bg); stroke: var(--pb-agent); }
+.lp-hline { stroke: var(--pb-old); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; transition: opacity .5s; }
+.lp-hlab { text-anchor: middle; font-family: var(--pb-display); font-weight: 600; font-size: 15px; fill: var(--pb-muted); transition: opacity .5s; }
+.lp[data-mode="loop"] .lp-hline, .lp[data-mode="loop"] .lp-hlab { opacity: 0; }
+.lp-arc { opacity: 0; fill: none; stroke: var(--pb-agent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s var(--pb-ease); transition-delay: calc(var(--i) * 160ms); }
+.lp-arc.fb { stroke: #3fb950; stroke-width: 5; transition-delay: 0s; }
+.lp.drawn .lp-arc:not(.fb), .lp.fbk .lp-arc.fb { stroke-dashoffset: 0; opacity: 1; }
+.lp.fbk .lp-arc.fb { transition-duration: 1s; }
+.lp-chip { transform: translate(var(--lx), var(--ly)); opacity: 0; transition: transform .9s var(--pb-ease), opacity .5s; transition-delay: calc(var(--i) * 160ms); }
+.lp.drawn .lp-chip { transform: translate(var(--cx), var(--cy)); opacity: 1; }
+.lp-chip rect { fill: var(--pb-file-bg); stroke: var(--pb-file); stroke-width: 1.2; }
+.lp-chip text { text-anchor: middle; dominant-baseline: central; font-family: var(--pb-mono); font-weight: 600; font-size: 13px; fill: var(--pb-file); }
+.lp-mid { text-anchor: middle; font-family: var(--pb-display); font-weight: 700; font-size: 17px; fill: var(--pb-file); opacity: 0; transition: opacity .6s; }
+.lp.fbk .lp-mid { opacity: 1; }
+.lp-ui { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.lp-stat { flex: 1; min-width: 220px; font-weight: 600; color: var(--pb-ink); }
+
+/* AES frame */
+.aes { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.aes-ring { background: #fff; border-radius: 16px; border: 1px solid var(--pb-line); box-shadow: var(--pb-shadow); padding: 18px; }
+.aes-ring svg { width: 100%; height: auto; display: block; overflow: visible; }
+.aes-seg { fill: none; stroke-width: 30; transition: opacity .3s, stroke-width .3s; cursor: pointer; }
+.aes-ring.pick .aes-seg { opacity: .3; }
+.aes-ring.pick .aes-seg.on { opacity: 1; stroke-width: 36; }
+.aes-lab { font-family: var(--pb-display); font-weight: 800; font-size: 17px; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.aes-lab.dim { fill: var(--pb-ink); }
+.aes-ring.pick .aes-seg { opacity: .3; }
+.aes-mid { font-family: var(--pb-display); font-weight: 700; font-size: 14px; fill: var(--pb-muted); text-anchor: middle; }
+.aes-stage { font-family: var(--pb-display); font-weight: 700; font-size: 12px; fill: var(--pb-ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.aes-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.aes-pick button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--pb-line); background: #fff; color: var(--pb-ink); cursor: pointer; }
+.aes-pick button[aria-pressed="true"] { background: var(--pb-ink); color: #fff; border-color: var(--pb-ink); }
+.aes-modes { display: grid; gap: 10px; }
+.aes-mode { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; padding: 12px 14px; animation: pb-fade .35s var(--pb-ease) both; animation-delay: calc(var(--i) * 70ms); }
+.aes-mode h4 { font-size: 15px; }
+.aes-mode h4 small { display: block; font-weight: 500; color: var(--pb-muted); font-size: 12px; }
+.aes-mode p { font-size: 15px; }
+.aes-mode .pb-chip { margin-bottom: 4px; }
+.aes-stocks { margin-top: 28px; }
+.aes-note { margin-top: 14px; font-size: 15px; color: var(--pb-muted); }
+
+/* what stays human */
+.hg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hg-col { display: flex; flex-direction: column; }
+.hg-ag { border-radius: 12px; background: #8250df; color: #fff; font-size: 15px; font-weight: 700; padding: 14px 12px; text-align: center; transform-origin: left; transform: scaleX(0); transition: transform .8s var(--pb-ease); transition-delay: calc(var(--i) * 180ms); }
+.hg-dn { align-self: center; width: 3px; height: 26px; background: rgba(255,255,255,.35); transform: scaleY(0); transform-origin: top; transition: transform .4s; transition-delay: calc(var(--i) * 180ms + 500ms); }
+.hg-hu { border-radius: 12px; background: #0969da; color: #fff; font-size: 16px; font-weight: 700; padding: 16px 12px; text-align: center; flex: 1; opacity: 0; transform: scale(.85); transition: opacity .5s, transform .5s var(--pb-ease); transition-delay: calc(var(--i) * 180ms + 650ms); }
+.hg.in .hg-ag, .hg.in .hg-dn { transform: none; }
+.hg.in .hg-hu { opacity: 1; transform: none; }
+.hg-locks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.hg-locks div { border: 1px solid #30363d; background: #161b22; border-radius: 12px; padding: 14px; font-size: 15px; color: #c9d1d9; display: flex; gap: 10px; align-items: flex-start; }
+.hg-locks svg { flex: none; width: 18px; height: 18px; fill: #e3b341; margin-top: 3px; }
+.hg-line { margin-top: 24px; font-size: 22px; font-weight: 600; color: #fff; max-width: 32em; }
+
+/* start */
+.st3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 30px; }
+.st3 > div { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 4px solid var(--pb-ink); }
+.st3 b.n { font-weight: 800; font-size: 60px; line-height: 1; background: linear-gradient(135deg, #8957e5, #1f6feb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.st3 h3 { font-size: 24px; }
+.st3 p { font-size: 17px; }
+.st-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .rc-grid { grid-template-columns: 90px repeat(6, minmax(0, 1fr)); gap: 8px 6px; }
+  .aes { grid-template-columns: 1fr; }
+  .hg, .hg-locks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .rc { padding: 14px 12px; }
+  .rc-top { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rc-lane { flex-direction: column; align-items: flex-start; padding: 8px 10px; }
+  .rc-lane p { display: none; }
+  .rc-n { text-align: left; }
+  .rc-n b { font-size: 28px; }
+  .rc-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .rc-grid > .rc-rowh, .rc-grid > .rc-corner { display: none; }
+  .rc-colh { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid var(--pb-line-soft); }
+  .bn { padding: 14px 8px; }
+  .bn-q { height: 96px; gap: 2px; }
+  .bn-q i { width: 12px; height: 9px; }
+  .bn-box { padding: 8px 0; }
+  .bn-box b { font-size: 11px; }
+  .bn-box small { display: none; }
+  .bn-tag { font-size: 9px; }
+  .lp { padding: 12px 6px; }
+  .st3, .hg, .hg-locks { grid-template-columns: 1fr; }
+  .aes-mode { grid-template-columns: 1fr; gap: 4px; }
+  .ov-ctrl { padding: 6px 8px; gap: 6px; }
+  .ov-ctrl button { padding: 3px 7px; font-size: 12px; }
+  .ov-scene { padding: 4% 5% 16%; }
+  .ov-row6 .ov-st { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-scene.on .ov-bar.build span::after { animation: none; width: 12%; background: #a371f7; }
+}
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">SDLC Playbook for GitHub</span>
+        <h1>The AI-native SDLC <em>on GitHub</em></h1>
+        <p class="lead">Copilot made writing code fast. This playbook shows how the rest of the lifecycle changes on GitHub and Azure, with people still deciding what ships.</p>
+        <div class="meta"><span>6 stages</span><span>18 plays</span><span>GitHub Copilot, Actions and Azure</span></div>
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section soft" id="tour">
+    <div class="pb-wrap">
+      <div class="pb-head center pb-reveal">
+        <span class="pb-kicker">Start here</span>
+        <h2>Take the one-minute tour</h2>
+        <p class="pb-lede">Why the process has to change, how the line becomes a loop, and where people stay in charge.</p>
+      </div>
+      <div class="ov-tour" id="ov-tour" role="region" aria-roledescription="animated overview" aria-label="One-minute animated overview of the playbook">
+        <div class="ov-scene" data-cap="Copilot cloud agent turns an issue into a tested pull request. The build stage shrinks from weeks to hours.">
+          <h3>Code got <em>fast</em>.</h3>
+          <div class="ov-bars">
+            <div class="ov-bar ov-a" style="--i:0">Plan<span style="--w:40%"></span></div>
+            <div class="ov-bar ov-a" style="--i:1">Design<span style="--w:45%"></span></div>
+            <div class="ov-bar build ov-a" style="--i:2">Build<span style="--w:95%;--c:#6e7681"></span></div>
+            <div class="ov-bar ov-a" style="--i:3">Review<span style="--w:50%"></span></div>
+          </div>
+        </div>
+        <div class="ov-scene" data-cap="Work now piles up in front of the stages that still run at human speed: approvals, review and release.">
+          <h3>The rest of the lifecycle <em>did not</em>.</h3>
+          <div class="ov-row6 ov-a">
+            <div class="ov-st"><div class="q"><i style="--k:0"></i><i style="--k:4"></i><i style="--k:8"></i><i style="--k:12"></i></div><div class="b">Plan</div></div>
+            <div class="ov-st"><div class="q"><i style="--k:1"></i><i style="--k:5"></i><i style="--k:9"></i></div><div class="b">Design</div></div>
+            <div class="ov-st fast"><div class="q"></div><div class="b">Build</div></div>
+            <div class="ov-st"><div class="q"><i style="--k:2"></i><i style="--k:6"></i><i style="--k:10"></i><i style="--k:13"></i><i style="--k:15"></i></div><div class="b">Test</div></div>
+            <div class="ov-st"><div class="q"><i style="--k:3"></i><i style="--k:7"></i><i style="--k:11"></i><i style="--k:14"></i></div><div class="b">Deploy</div></div>
+            <div class="ov-st"><div class="q"><i style="--k:16"></i></div><div class="b">Maintain</div></div>
+          </div>
+        </div>
+        <div class="ov-scene" data-cap="Agents work inside every stage. Each stage writes a versioned artifact the next stage reads, and production feeds back into planning.">
+          <h3>So the line becomes <em>a loop</em>.</h3>
+          <svg class="ov-loopsvg ov-a" viewBox="0 0 400 220" aria-hidden="true">
+            <g fill="none" stroke-width="3" stroke-linecap="round"><path d="M110 110 A90 90 0 1 1 290 110" stroke="#a371f7"/><path d="M290 110 A90 90 0 0 1 110 110" stroke="#3fb950" stroke-dasharray="6 8"/></g>
+            <g font-family="Mona Sans, sans-serif" font-weight="700" font-size="13" fill="#e6edf3" text-anchor="middle">
+              <circle cx="200" cy="20" r="22" fill="#161b22" stroke="#8b949e"/><text x="200" y="24">Plan</text>
+              <circle cx="278" cy="65" r="22" fill="#161b22" stroke="#8b949e"/><text x="278" y="69" font-size="11">Design</text>
+              <circle cx="278" cy="155" r="22" fill="#161b22" stroke="#8b949e"/><text x="278" y="159">Build</text>
+              <circle cx="200" cy="200" r="22" fill="#161b22" stroke="#8b949e"/><text x="200" y="204">Test</text>
+              <circle cx="122" cy="155" r="22" fill="#161b22" stroke="#8b949e"/><text x="122" y="159" font-size="11">Deploy</text>
+              <circle cx="122" cy="65" r="22" fill="#161b22" stroke="#8b949e"/><text x="122" y="69" font-size="10">Maintain</text>
+            </g>
+          </svg>
+        </div>
+        <div class="ov-scene" data-cap="The chain of commits, pull requests and deployments is also your audit trail.">
+          <h3>Every stage leaves <em>an artifact on GitHub</em>.</h3>
+          <div class="ov-chain">
+            <span class="pb-file ov-a" style="--i:0">Issue + intent.md</span><b class="ov-a" style="--i:1">&#8594;</b>
+            <span class="pb-file ov-a" style="--i:1">spec.md</span><b class="ov-a" style="--i:2">&#8594;</b>
+            <span class="pb-file ov-a" style="--i:2">plan.md</span><b class="ov-a" style="--i:3">&#8594;</b>
+            <span class="pb-file ov-a" style="--i:3">pull request</span><b class="ov-a" style="--i:4">&#8594;</b>
+            <span class="pb-file ov-a" style="--i:4">deployment</span><b class="ov-a" style="--i:5">&#8594;</b>
+            <span class="pb-file ov-a" style="--i:5">alert &#8594; new issue</span>
+          </div>
+        </div>
+        <div class="ov-scene" data-cap="Copilot and other agents do the work. People accept intent, approve specs, approve pull requests and releases, and triage what production finds.">
+          <h3>Agents do the work. <em>People hold the gates.</em></h3>
+          <div class="ov-gates4">
+            <div class="ov-a" style="--i:0"><span class="ag">Copilot drafts intent</span><span class="hu">PO accepts</span></div>
+            <div class="ov-a" style="--i:1"><span class="ag">Copilot writes the spec</span><span class="hu">Lead approves</span></div>
+            <div class="ov-a" style="--i:2"><span class="ag">Agents build and review</span><span class="hu">Code owner approves</span></div>
+            <div class="ov-a" style="--i:3"><span class="ag">SRE Agent watches</span><span class="hu">On-call triages</span></div>
+          </div>
+        </div>
+        <div class="ov-scene" data-cap="GitHub's Agentic Engineering System names three continuous activities. The six stages map onto them.">
+          <h3>Define. Deliver. <em>Detect.</em></h3>
+          <div class="ov-ddd">
+            <div class="ov-a" style="--i:0"><b>Define</b>Plan and Design: intent, spec and plan</div>
+            <div class="ov-a" style="--i:1"><b>Deliver</b>Build, Test and Deploy: agents work, gates decide</div>
+            <div class="ov-a" style="--i:2"><b>Detect</b>Maintain: production signals write the next intent</div>
+          </div>
+        </div>
+        <div class="ov-scene" data-cap="Scroll down to see each idea in motion, or open the roadmap to pick a first play.">
+          <h3>Start with <em>one play</em> this week.</h3>
+          <div class="ov-start3">
+            <div class="ov-a" style="--i:0"><b>1</b>Write the instructions file</div>
+            <div class="ov-a" style="--i:1"><b>2</b>Turn approvals into gates</div>
+            <div class="ov-a" style="--i:2"><b>3</b>Let production write the next issue</div>
+          </div>
+        </div>
+        <div class="ov-ctrl">
+          <button type="button" id="ov-play" aria-pressed="true">&#10074;&#10074; Pause</button>
+          <button type="button" id="ov-prev" aria-label="Previous scene">&#8592;</button>
+          <div class="ov-dots" id="ov-dots"></div>
+          <button type="button" id="ov-next" aria-label="Next scene">&#8594;</button>
+        </div>
+      </div>
+      <p class="ov-cap" id="ov-cap" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="pb-section" id="whole">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">1. The whole picture</span>
+        <h2>The same six stages, two ways to run them</h2>
+        <p class="pb-lede">Press Run both. Select a stage name to open that stage.</p>
+      </div>
+      <div class="rc pb-reveal" id="rc" role="group" aria-label="Two lanes run the same six stages. The traditional lane finishes once while the AI-native lane finishes and loops back several times.">
+        <div class="rc-top">
+          <div class="rc-lane t"><div><h3>Traditional</h3><p>A different role at each stage, hand-offs by ticket, feedback arrives late.</p></div><div class="rc-n"><b id="rc-nt">0</b><small>delivered</small></div></div>
+          <div class="rc-lane a"><div><h3>AI-native on GitHub</h3><p>Agents do the work, people approve at gates, every stage leaves a file.</p></div><div class="rc-n"><b id="rc-na">0</b><small>delivered, looping</small></div></div>
+        </div>
+        <div class="rc-grid"><span class="rc-corner"></span><span class="rc-rowh">Traditional</span><span class="rc-rowh">AI-native</span><a class="rc-colh" href="{{BP}}/plan/"><i>1</i>Plan</a><div class="rc-cell t"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><p class="rc-ph">Requirements by committee</p></div><div class="rc-cell a"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div><span class="rc-gate" title="Product owner accepts intent"></span></div><span class="rc-file">issue + intent.md</span><p class="rc-ph">Intent captured in hours</p></div><a class="rc-colh" href="{{BP}}/design/"><i>2</i>Design</a><div class="rc-cell t"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><p class="rc-ph">Specs handed between teams</p></div><div class="rc-cell a"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div><span class="rc-gate" title="Spec and plan approved"></span></div><span class="rc-file">spec.md + plan.md</span><p class="rc-ph">One session with Spec Kit</p></div><a class="rc-colh" href="{{BP}}/build/"><i>3</i>Build</a><div class="rc-cell t"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><p class="rc-ph">Code and tests by hand</p></div><div class="rc-cell a"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><span class="rc-file">pull request</span><p class="rc-ph">Cloud agent writes code and tests</p></div><a class="rc-colh" href="{{BP}}/test/"><i>4</i>Test</a><div class="rc-cell t"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><p class="rc-ph">A QA phase at the end</p></div><div class="rc-cell a"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><span class="rc-file">checks + evals</span><p class="rc-ph">Copilot runs the checks itself</p></div><a class="rc-colh" href="{{BP}}/deploy/"><i>5</i>Deploy</a><div class="rc-cell t"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><p class="rc-ph">People read every line</p></div><div class="rc-cell a"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div><span class="rc-gate" title="Code owner and release approve"></span></div><span class="rc-file">review + deployment</span><p class="rc-ph">Copilot reviews, rulesets enforce</p></div><a class="rc-colh" href="{{BP}}/maintain/"><i>6</i>Maintain</a><div class="rc-cell t"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div></div><p class="rc-ph">People watch dashboards</p></div><div class="rc-cell a"><div class="rc-row"><div class="rc-bar"><div class="rc-fill"></div></div><span class="rc-gate" title="On-call triages findings"></span></div><span class="rc-file">issue from an alert</span><p class="rc-ph">SRE Agent watches, files issues</p></div></div>
+        <div class="rc-key" aria-hidden="true"><span><i class="sw"></i>Waiting in a queue</span><span><i class="gd"></i>A person approves</span><span><span class="pb-file" style="font-size:11px">file</span>Artifact committed</span></div>
+        <div class="rc-ui">
+          <button class="pb-btn primary" type="button" id="rc-run">Run both</button>
+          <button class="pb-btn ghost" type="button" id="rc-reset">Reset</button>
+          <p class="rc-note" id="rc-note" aria-live="polite">Press Run both. Bar lengths and counts are illustrative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="bottleneck">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">2. The problem</span>
+        <h2>Code got fast. The process did not.</h2>
+        <p class="pb-lede">Speed up Build and watch where the work goes.</p>
+      </div>
+      <div class="bn pb-reveal" id="bn" role="group" aria-label="Six stages. Speeding up Build makes work pile up in front of the stages that still run at human speed.">
+        <div class="bn-count"><b id="bn-total">0</b><span>items waiting</span></div>
+        <div class="bn-row">
+          <div class="bn-st slow" data-q="0"><div class="bn-q" aria-hidden="true"></div><div class="bn-box"><b>Plan</b><small>approvals</small></div><div class="bn-tag" data-after="human speed"></div></div>
+          <div class="bn-st slow" data-q="1"><div class="bn-q" aria-hidden="true"></div><div class="bn-box"><b>Design</b><small>sign-off</small></div><div class="bn-tag" data-after="human speed"></div></div>
+          <div class="bn-st fast"><div class="bn-q" aria-hidden="true"></div><div class="bn-box"><b>Build</b><small>Copilot</small></div><div class="bn-tag" data-after="AI speed"></div></div>
+          <div class="bn-st slow" data-q="3"><div class="bn-q" aria-hidden="true"></div><div class="bn-box"><b>Test</b><small>QA phase</small></div><div class="bn-tag" data-after="human speed"></div></div>
+          <div class="bn-st slow" data-q="4"><div class="bn-q" aria-hidden="true"></div><div class="bn-box"><b>Deploy</b><small>review, CAB</small></div><div class="bn-tag" data-after="human speed"></div></div>
+          <div class="bn-st"><div class="bn-q" aria-hidden="true"></div><div class="bn-box"><b>Maintain</b><small>watch</small></div><div class="bn-tag"></div></div>
+        </div>
+        <div class="bn-ui">
+          <button class="pb-btn primary" type="button" id="bn-speed" aria-pressed="false">Speed up Build</button>
+          <button class="pb-btn ghost" type="button" id="bn-reset">Reset</button>
+          <p class="bn-note" id="bn-note" aria-live="polite">Today: work moves through every stage at about the same pace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="loop">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">3. The big idea</span>
+        <h2>The line becomes a loop</h2>
+        <p class="pb-lede">Each stage leaves a file on GitHub. The next stage reads it. Production feeds back into planning.</p>
+      </div>
+      <div class="lp pb-reveal" id="lp" data-mode="line">
+        <div id="lp-host" role="img" aria-label="Six stages first hand work along a line. Then they form a loop where each stage leaves a file the next stage reads, and production feedback returns to planning."></div>
+        <div class="lp-ui"><p class="lp-stat" id="lp-stat" aria-live="polite">Today: a chain of hand-offs between roles.</p><button class="pb-btn ghost" type="button" id="lp-replay">Replay</button></div>
+      </div>
+      <p class="pb-quote pb-reveal" style="margin-top:24px">Every stage leaves a record, so the chain of issues, commits, pull requests and deployments is also your audit trail.</p>
+    </div>
+  </section>
+  <section class="pb-section soft" id="aes">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">4. GitHub's frame</span>
+        <h2>Define, Deliver, Detect</h2>
+        <p class="pb-lede">GitHub's Agentic Engineering System describes three continuous activities and three modes that people or agents work in. Pick a stage to see who directs, who performs and who assesses.</p>
+      </div>
+      <div class="aes">
+        <div class="aes-ring pb-reveal" id="aes-ring"></div>
+        <div class="pb-reveal d1">
+          <div class="aes-pick" id="aes-pick" role="group" aria-label="Pick a stage"></div>
+          <div class="aes-modes" id="aes-modes" aria-live="polite"></div>
+          <p class="aes-note">One rule holds in every stage: the agent that produced a change is never the one that approves it.</p>
+        </div>
+      </div>
+      <div class="aes-stocks">
+        <h3 class="pb-reveal" style="font-size:22px;margin-bottom:14px">Three stocks keep the system healthy as agents scale</h3>
+        <div class="pb-grid">
+          <div class="pb-card gate pb-reveal"><span class="pb-chip gate">Governance</span><h3>Controls in the system</h3><p>Rulesets, environments, hooks and audit logs, so policy applies while the work happens.</p></div>
+          <div class="pb-card file pb-reveal d1"><span class="pb-chip file">Shared knowledge</span><h3>Context agents can read</h3><p>Instructions, skills, specs, ADRs and past decisions, versioned next to the code.</p></div>
+          <div class="pb-card human pb-reveal d2"><span class="pb-chip human">Customer value</span><h3>Signals from production</h3><p>Telemetry and feedback that write the next intent, so speed turns into outcomes.</p></div>
+        </div>
+        <p class="aes-note pb-reveal">A useful health check from AES: escaped defects should stay flat or fall while shared knowledge grows.</p>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section dark" id="humans">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">5. What stays human</span>
+        <h2>Agents do the work. People hold the gates.</h2>
+      </div>
+      <div class="hg" id="hg">
+        <div class="hg-col"><div class="hg-ag" style="--i:0">Copilot drafts the intent</div><div class="hg-dn" style="--i:0"></div><div class="hg-hu" style="--i:0">Product owner accepts it</div></div>
+        <div class="hg-col"><div class="hg-ag" style="--i:1">Copilot writes spec.md and plan.md</div><div class="hg-dn" style="--i:1"></div><div class="hg-hu" style="--i:1">Product owner and tech lead approve</div></div>
+        <div class="hg-col"><div class="hg-ag" style="--i:2">Agents build, test and review</div><div class="hg-dn" style="--i:2"></div><div class="hg-hu" style="--i:2">A code owner approves the pull request</div></div>
+        <div class="hg-col"><div class="hg-ag" style="--i:3">Azure SRE Agent watches production</div><div class="hg-dn" style="--i:3"></div><div class="hg-hu" style="--i:3">On-call triages what it finds</div></div>
+      </div>
+      <div class="pb-legend"><span class="pb-chip agent">Copilot or an agent works</span><span class="pb-chip human">A person decides</span></div>
+      <h3 class="pb-reveal" style="margin-top:36px;font-size:20px">Built into GitHub, not left to policy documents</h3>
+      <div class="hg-locks"><div class="pb-reveal d1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg><span>Copilot cloud agent pushes only to its own <code>copilot/</code> branches.</span></div><div class="pb-reveal d2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg><span>It cannot approve or merge its own pull request.</span></div><div class="pb-reveal d3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg><span>The person who asked for the change cannot approve it.</span></div><div class="pb-reveal d4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg><span>Actions workflows on its pull requests wait until someone approves the run.</span></div></div>
+      <p class="hg-line pb-reveal">People stay accountable for every decision that needs judgment.</p>
+    </div>
+  </section>
+  <section class="pb-section" id="start">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">6. How to start</span>
+        <h2>Start in three steps</h2>
+        <p class="pb-lede">Seven plays have no prerequisites, so you can begin almost anywhere. The roadmap shows what depends on what.</p>
+      </div>
+      <div class="st3">
+        <div class="pb-reveal"><b class="n">1</b><h3>Set up the foundations</h3><p>Write <span class="pb-file">copilot-instructions.md</span> and your first skill, so every agent session starts with your team's knowledge. <a href="{{BP}}/build/#play-6">Play 6</a></p></div>
+        <div class="pb-reveal d1"><b class="n">2</b><h3>Add the gates</h3><p>Turn approvals into hooks, rulesets and environments that apply while the agents work. <a href="{{BP}}/build/#play-9">Play 9</a> and <a href="{{BP}}/deploy/#play-14">Play 14</a></p></div>
+        <div class="pb-reveal d2"><b class="n">3</b><h3>Close the loop</h3><p>Let production signals write the next intent issue, with evidence attached. <a href="{{BP}}/maintain/#play-16">Play 16</a></p></div>
+      </div>
+      <div class="st-btns pb-reveal">
+        <a class="pb-btn primary lg" href="{{BP}}/roadmap/">See the roadmap</a>
+        <a class="pb-btn ghost lg" href="{{BP}}/plan/">Step through the stages</a>
+        <a class="pb-btn ghost lg" href="{{BP}}/toolkit/">Explore the toolkit</a>
+      </div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function bump(el, v) { el.textContent = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+  /* Tour: scenes advance on a timer while the tour is on screen */
+  (function tour() {
+    var box = $('#ov-tour'); if (!box) return;
+    var scenes = $$('.ov-scene', box), dots = $('#ov-dots'), cap = $('#ov-cap'), playBtn = $('#ov-play');
+    var DUR = 7000, i = -1, timer = null, playing = !PB.reduced, visible = false;
+    scenes.forEach(function (s, j) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Scene ' + (j + 1) + ' of ' + scenes.length);
+      b.addEventListener('click', function () { show(j); });
+      dots.appendChild(b);
+    });
+    var dotEls = $$('button', dots);
+    box.style.setProperty('--dur', DUR + 'ms');
+    function show(n) {
+      i = (n + scenes.length) % scenes.length;
+      scenes.forEach(function (s, j) { s.classList.toggle('on', j === i); s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+      dotEls.forEach(function (d, j) { d.classList.toggle('done', j < i); d.classList.remove('on'); });
+      void dots.offsetWidth; dotEls[i].classList.add('on');
+      cap.textContent = scenes[i].getAttribute('data-cap');
+      schedule();
+    }
+    function schedule() { clearTimeout(timer); if (playing && visible) timer = setTimeout(function () { show(i + 1); }, DUR); }
+    function setPlay(on) {
+      playing = on; box.classList.toggle('paused', !on);
+      playBtn.innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play'; playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) show(i); else clearTimeout(timer);
+    }
+    playBtn.addEventListener('click', function () { setPlay(!playing); });
+    $('#ov-prev').addEventListener('click', function () { show(i - 1); });
+    $('#ov-next').addEventListener('click', function () { show(i + 1); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; box.classList.toggle('paused', !visible || !playing); schedule(); }, { threshold: 0.4 }).observe(box);
+    else visible = true;
+    if (PB.reduced) setPlay(false);
+    show(0);
+  })();
+
+  /* Race: both lanes run the six stages; the AI-native lane keeps looping */
+  (function race() {
+    var rc = $('#rc'); if (!rc) return;
+    var tC = $$('.rc-cell.t', rc), aC = $$('.rc-cell.a', rc), nT = $('#rc-nt'), nA = $('#rc-na'), note = $('#rc-note');
+    var IDLE = 'Press Run both. Bar lengths and counts are illustrative.';
+    var RUN = 'Both lanes started together. The AI-native lane keeps finishing and looping back to Plan. Bar lengths and counts are illustrative.';
+    var END = 'In the time the traditional lane delivers once, the AI-native lane completes several loops. Bar lengths and counts are illustrative.';
+    var gen = 0, cT = 0, cA = 0;
+    function cancel(cells) { cells.forEach(function (c) { var f = $('.rc-fill', c); f.getAnimations().forEach(function (a) { a.cancel(); }); c.classList.remove('done'); }); }
+    function fill(c, ms) { return $('.rc-fill', c).animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, fill: 'forwards' }).finished; }
+    function lane(cells, per, gate, ai, g) {
+      (async function () {
+        while (g === gen) {
+          cancel(cells);
+          for (var k = 0; k < cells.length; k++) {
+            await fill(cells[k], per); if (g !== gen) return;
+            cells[k].classList.add('done');
+            var gt = $('.rc-gate', cells[k]);
+            if (gt) { gt.classList.remove('hit'); void gt.offsetWidth; gt.classList.add('hit'); await new Promise(function (r) { setTimeout(r, gate); }); if (g !== gen) return; }
+          }
+          if (ai) bump(nA, ++cA); else bump(nT, ++cT);
+          await new Promise(function (r) { setTimeout(r, ai ? 350 : 1500); });
+        }
+      })().catch(function () {});
+    }
+    function reset(msg) { gen++; cancel(tC.concat(aC)); cT = cA = 0; nT.textContent = '0'; nA.textContent = '0'; note.textContent = msg || IDLE; }
+    function run() { reset(RUN); lane(tC, 3000, 0, false, gen); lane(aC, 260, 160, true, gen); }
+    function still() { reset(END); tC.concat(aC).forEach(function (c) { c.classList.add('done'); $('.rc-fill', c).style.transform = 'scaleX(1)'; }); nT.textContent = '1'; nA.textContent = '3+'; }
+    $('#rc-run').addEventListener('click', function () { if (PB.reduced) still(); else run(); });
+    $('#rc-reset').addEventListener('click', function () { tC.concat(aC).forEach(function (c) { $('.rc-fill', c).style.transform = ''; }); reset(); });
+    if (PB.reduced) still(); else PB.inView(rc, function () { setTimeout(run, 600); }, 0.45);
+  })();
+
+  /* Bottleneck: queues grow in front of human-speed stages once Build speeds up */
+  (function bottleneck() {
+    var bn = $('#bn'); if (!bn) return;
+    var gated = $$('.bn-st[data-q]', bn), total = $('#bn-total'), note = $('#bn-note'), btn = $('#bn-speed');
+    var CAP = 24, RATE = { 0: 2.2, 1: 1.7, 3: 2.4, 4: 1.9 }, STILL = { 0: 9, 1: 6, 3: 10, 4: 7 };
+    var q = {}, acc = {}, after = false, t = null, last = 0, visible = true;
+    function paint() {
+      var sum = 0;
+      gated.forEach(function (g) {
+        var k = g.getAttribute('data-q'), n = q[k] || 0, box = $('.bn-q', g), shown = Math.min(n, CAP); sum += n;
+        while (box.children.length < shown) box.appendChild(document.createElement('i'));
+        while (box.children.length > shown) box.removeChild(box.lastChild);
+      });
+      if (+total.textContent !== sum) bump(total, sum);
+    }
+    function tick() {
+      var now = Date.now(), dt = Math.min((now - last) / 1000, .5); last = now;
+      if (after && visible) Object.keys(RATE).forEach(function (k) {
+        acc[k] = (acc[k] || 0) + RATE[k] * dt * (.6 + Math.random() * .8);
+        while (acc[k] >= 1 && (q[k] || 0) < CAP) { q[k] = (q[k] || 0) + 1; acc[k]--; }
+      });
+      paint(); t = setTimeout(tick, 240);
+    }
+    function set(on) {
+      after = on; bn.classList.toggle('after', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      $$('.bn-tag', bn).forEach(function (x) { x.textContent = on ? (x.getAttribute('data-after') || '') : ''; });
+      note.textContent = on ? 'Build now runs at AI speed. Work piles up in front of the approvals that still run at human speed.' : 'Today: work moves through every stage at about the same pace.';
+      Object.keys(RATE).forEach(function (k) { q[k] = on && PB.reduced ? STILL[k] : 0; acc[k] = 0; });
+      paint();
+    }
+    btn.addEventListener('click', function () { if (!after) set(true); });
+    $('#bn-reset').addEventListener('click', function () { set(false); });
+    if (PB.reduced) { set(true); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: .2 }).observe(bn);
+    last = Date.now(); tick();
+    PB.inView(bn, function () { setTimeout(function () { if (!after) set(true); }, 1800); }, .5);
+  })();
+
+  /* Line to loop */
+  (function loop() {
+    var lp = $('#lp'); if (!lp) return;
+    var names = ['Plan', 'Design', 'Build', 'Test', 'Deploy', 'Maintain'];
+    var files = ['intent.md', 'spec.md + plan.md', 'pull request', 'green checks', 'deployment', 'alert, new issue'];
+    var CX = 300, CY = 200, R = 140, NR = 38, deg = Math.PI / 180;
+    var svg = mk('svg', { viewBox: '-30 0 660 400', 'aria-hidden': 'true' });
+    var defs = mk('defs', {}, svg);
+    defs.innerHTML = '<marker id="lp-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8250df"/></marker><marker id="lp-ahf" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>';
+    mk('line', { 'class': 'lp-hline', x1: 60, y1: 200, x2: 540, y2: 200 }, svg);
+    mk('text', { 'class': 'lp-hlab', x: 300, y: 140 }, svg).textContent = 'Hand-offs by document, ticket and sign-off';
+    function ang(i) { return (-90 + 60 * i) * deg; }
+    for (var i = 0; i < 6; i++) {
+      var a1 = ang(i) + 17 * deg, a2 = ang(i + 1) - 17 * deg, fb = i === 5;
+      mk('path', { 'class': 'lp-arc' + (fb ? ' fb' : ''), pathLength: 1, style: '--i:' + i, 'marker-end': 'url(#' + (fb ? 'lp-ahf' : 'lp-ah') + ')',
+        d: 'M' + (CX + R * Math.cos(a1)) + ' ' + (CY + R * Math.sin(a1)) + ' A' + R + ' ' + R + ' 0 0 1 ' + (CX + R * Math.cos(a2)) + ' ' + (CY + R * Math.sin(a2)) }, svg);
+    }
+    mk('text', { 'class': 'lp-mid', x: CX, y: CY - 8 }, svg).textContent = 'Production';
+    mk('text', { 'class': 'lp-mid', x: CX, y: CY + 16 }, svg).textContent = 'feeds planning';
+    for (var j = 0; j < 6; j++) {
+      var ca = (-60 + 60 * j) * deg, cc = Math.cos(ca), cs = Math.sin(ca), w = files[j].length * 8.2 + 22;
+      var g = mk('g', { 'class': 'lp-chip', style: '--i:' + j + ';--lx:' + (110 + 96 * j) + 'px;--ly:200px;--cx:' + (CX + (R + 64) * cc) + 'px;--cy:' + (CY + (R + 64) * cs) + 'px' }, svg);
+      var rx = cc < -0.1 ? -w : (cc > 0.1 ? 0 : -w / 2);
+      mk('rect', { x: rx, y: -13, width: w, height: 26, rx: 6 }, g);
+      mk('text', { x: rx + w / 2, y: 1 }, g).textContent = files[j];
+    }
+    for (var k = 0; k < 6; k++) {
+      var n = mk('g', { 'class': 'lp-n', style: '--i:' + k + ';--lx:' + (62 + 95.2 * k) + 'px;--ly:200px;--cx:' + (CX + R * Math.cos(ang(k))) + 'px;--cy:' + (CY + R * Math.sin(ang(k))) + 'px' }, svg);
+      mk('circle', { r: NR }, n);
+      mk('text', {}, n).textContent = names[k];
+    }
+    $('#lp-host').appendChild(svg);
+    var stat = $('#lp-stat'), T = [];
+    var MSG = ['Today: a chain of hand-offs between roles.', 'AI-native: each stage leaves a file on GitHub that the next stage reads.', 'Production signals open the next issue, so the loop closes.'];
+    function to(s) { lp.setAttribute('data-mode', s >= 1 ? 'loop' : 'line'); lp.classList.toggle('drawn', s >= 2); lp.classList.toggle('fbk', s >= 3); stat.textContent = MSG[s >= 3 ? 2 : Math.min(s, 1)]; }
+    function play() { T.forEach(clearTimeout); T = []; if (PB.reduced) return to(3); to(0); [[1200, 1], [2400, 2], [4000, 3]].forEach(function (x) { T.push(setTimeout(function () { to(x[1]); }, x[0])); }); }
+    $('#lp-replay').addEventListener('click', play);
+    if (PB.reduced) to(3); else PB.inView(lp, play, .5);
+  })();
+
+  /* AES: Define, Deliver, Detect and the three modes */
+  (function aes() {
+    var host = $('#aes-ring'); if (!host) return;
+    var ST = [
+      ['Plan', 'define', [['Director', 'human', 'Originator and product owner', 'Set the intent and its success measures'], ['Performer', 'agent', 'Copilot', 'Asks questions, drafts the intent, triages new issues'], ['Assessor', 'human', 'Product owner', 'Accepts the intent or closes it with a reason']]],
+      ['Design', 'define', [['Director', 'human', 'Product owner and tech lead', 'Own the constitution and the open decisions'], ['Performer', 'agent', 'Copilot with Spec Kit', 'Writes spec.md, plan.md and contracts'], ['Assessor', 'agent', 'Architect agent, then the architect', 'Reviews against ADRs; a person decides on blockers']]],
+      ['Build', 'deliver', [['Director', 'human', 'Engineer', 'Corrects and accepts plan.md, delegates tasks'], ['Performer', 'agent', 'Copilot in the IDE, CLI and cloud', 'Implements against the plan'], ['Assessor', 'gate', 'Hooks, tests and the engineer', 'Block unsafe actions and check the result']]],
+      ['Test', 'deliver', [['Director', 'human', 'Engineer and platform engineer', 'Define what done means'], ['Performer', 'agent', 'Copilot', 'Runs build, lint and tests, and fixes what fails'], ['Assessor', 'gate', 'Required checks and evals', 'Decide whether the change can merge']]],
+      ['Deploy', 'deliver', [['Director', 'human', 'Platform team and release manager', 'Write rulesets and environment rules'], ['Performer', 'agent', 'Actions and agentic workflows', 'Build, deploy and diagnose failures'], ['Assessor', 'human', 'Copilot review, then code owners', 'People approve merges and production releases']]],
+      ['Maintain', 'detect', [['Director', 'human', 'Service owner', 'Sets baselines and response tiers'], ['Performer', 'agent', 'Azure SRE Agent and Copilot', 'Investigate, propose fixes, file issues'], ['Assessor', 'human', 'On-call engineer', 'Approves actions and triages the queue']]]
+    ];
+    var ACT = { define: ['Define', '#8250df', 0, 2], deliver: ['Deliver', '#0969da', 2, 5], detect: ['Detect', '#1a7f37', 5, 6] };
+    var size = 360, c = 180, r = 130, svg = mk('svg', { viewBox: '0 0 ' + size + ' ' + size, role: 'img', 'aria-label': 'A ring split into Define (Plan and Design), Deliver (Build, Test and Deploy) and Detect (Maintain).' }, host);
+    function pt(a, rad) { return [c + rad * Math.cos(a), c + rad * Math.sin(a)]; }
+    function arc(s0, s1) { var a0 = -Math.PI / 2 + s0 * Math.PI / 3 + .04, a1 = -Math.PI / 2 + s1 * Math.PI / 3 - .04, p0 = pt(a0, r), p1 = pt(a1, r); return 'M' + p0[0] + ' ' + p0[1] + ' A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > Math.PI ? 1 : 0) + ' 1 ' + p1[0] + ' ' + p1[1]; }
+    var segs = {};
+    Object.keys(ACT).forEach(function (k) {
+      var A = ACT[k];
+      segs[k] = mk('path', { 'class': 'aes-seg', d: arc(A[2], A[3]), stroke: A[1] }, svg);
+      var mid = -Math.PI / 2 + ((A[2] + A[3]) / 2) * Math.PI / 3, p = pt(mid, r);
+      var lb = mk('text', { 'class': 'aes-lab', x: p[0], y: p[1], 'data-k': k }, svg); lb.textContent = A[0];
+    });
+    ST.forEach(function (s, i) { var p = pt(-Math.PI / 2 + (i + .5) * Math.PI / 3, r - 46); mk('text', { 'class': 'aes-stage', x: p[0], y: p[1] }, svg).textContent = s[0]; });
+    mk('text', { 'class': 'aes-mid', x: c, y: c - 4 }, svg).textContent = 'Agentic Engineering';
+    mk('text', { 'class': 'aes-mid', x: c, y: c + 16 }, svg).textContent = 'System';
+    var pick = $('#aes-pick'), modes = $('#aes-modes');
+    ST.forEach(function (s, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + '. ' + s[0]; b.addEventListener('click', function () { show(i); }); pick.appendChild(b); });
+    function show(i) {
+      $$('button', pick).forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      host.classList.add('pick');
+      Object.keys(segs).forEach(function (k) { segs[k].classList.toggle('on', k === ST[i][1]); });
+      $$('.aes-lab', host).forEach(function (l) { l.classList.toggle('dim', l.getAttribute('data-k') !== ST[i][1]); });
+      modes.innerHTML = ST[i][2].map(function (m, j) {
+        return '<div class="aes-mode" style="--i:' + j + '"><h4>' + m[0] + '<small>' + (m[0] === 'Director' ? 'decides what should happen' : m[0] === 'Performer' ? 'does the work' : 'judges the result') + '</small></h4><div><span class="pb-chip ' + m[1] + '">' + PB.esc(m[2]) + '</span><p>' + PB.esc(m[3]) + '</p></div></div>';
+      }).join('');
+    }
+    show(2);
+  })();
+
+  /* What stays human */
+  var hg = $('#hg'); if (hg) PB.inView(hg, function () { hg.classList.add('in'); }, .35);
+})();
+</script>
+</body>
+</html>

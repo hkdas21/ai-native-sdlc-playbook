@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>Stage 4: Test | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="Stage 4 of the AI-native SDLC on GitHub: give Copilot a feedback loop with copilot-setup-steps.yml, and run continuous evals.">
+<meta property="og:title" content="Stage 4: Test">
+<meta property="og:description" content="Stage 4 of the AI-native SDLC on GitHub: give Copilot a feedback loop with copilot-setup-steps.yml, and run continuous evals.">
+<meta property="og:type" content="website">
+<style>
+
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">Stage 4 of 6</span>
+        <h1>Stage 4: Test</h1>
+        <p class="lead">Two plays. Testing moves from a stage at the end to a loop the agent runs while it works.</p>
+        <nav class="pb-index" aria-label="Plays in this stage"><a href="#play-11"><b>11</b>Give Copilot a feedback loop</a><a href="#play-12"><b>12</b>Continuous evals for agent configuration and AI features</a></nav>
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section" id="shift">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">The shift</span>
+        <h2>From a QA phase to a loop inside the work</h2>
+        <div class="pb-legend"><span class="pb-chip human">A person decides</span><span class="pb-chip agent">Copilot or an agent works</span><span class="pb-chip gate">A gate or check</span><span class="pb-file">committed-artifact.md</span><span class="pb-chip old">The traditional way</span></div>
+      </div>
+      <div class="pb-shift">
+        <div class="old pb-reveal"><h3>Traditional</h3><ul><li>A QA phase between build and release.</li><li>Tests are written after the code, if time allows.</li><li>Nobody tests whether the AI setup itself got worse.</li></ul></div>
+        <div class="arrow pb-reveal d1" aria-hidden="true">&#8594;</div>
+        <div class="new pb-reveal d2"><h3>AI-native on GitHub</h3><ul><li>Copilot runs build, lint and tests itself, and fixes what fails.</li><li>Failing tests come first for bugs.</li><li>Evals check every change to instructions, skills, agents and hooks.</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="who">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Who does what</span><h2>The people and agents in this stage</h2></div>
+      <div class="pb-grid four"><div class="pb-card human pb-reveal d1"><span class="pb-chip human">Person</span><h3>Engineer</h3><p>Defines what done means and writes failing tests first.</p></div><div class="pb-card human pb-reveal d2"><span class="pb-chip human">Person</span><h3>Platform engineer</h3><p>Owns the setup steps and the eval workflow.</p></div><div class="pb-card human pb-reveal d3"><span class="pb-chip human">Person</span><h3>Tech lead</h3><p>Sets the eval threshold and approves exceptions.</p></div><div class="pb-card agent pb-reveal d4"><span class="pb-chip agent">Agent</span><h3>Copilot</h3><p>Runs the checks, reads the output and fixes the cause.</p></div></div>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-11">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 11</span>
+        <h2>Give Copilot a feedback loop</h2>
+        <p class="pb-lede">Always give Copilot a way to verify its own work: a test suite, a build, a linter, or a screenshot it can compare with the mock. A session that can check its work fixes its own mistakes before an engineer ever sees them. For the cloud agent this means preparing its environment: when it runs on GitHub Actions, a copilot-setup-steps.yml workflow installs the toolchain and dependencies before the agent starts, so it can run the same commands an engineer would. The Playwright MCP server, enabled by default for the cloud agent, lets it open the application in a browser and look at the result. The feedback loop is different from a verifier subagent (<a href="{{BP}}/build/#play-8">Play 8</a>). The loop runs throughout the task as often as needed; a verifier is one way to package the final check in a fresh context, so the verdict is not colored by the assumptions that produced the code.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-11-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">11</div><div><h3 id="play-11-h">Give Copilot a feedback loop</h3><p>Give Copilot a way to check its own work: one command, a ready environment and a clear meaning of done.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Copilot&quot;, &quot;agent&quot;], [&quot;Build and tests&quot;, &quot;gate&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;copilot-setup-steps.yml&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>The environment is ready</span><span class="pb-chip human">Platform engineer</span></button><p><span class="pb-file">copilot-setup-steps.yml</span> installs the runtime, dependencies and services before the agent starts.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;copilot-setup-steps.yml&quot;, 2, &quot;file&quot;], [&quot;failing test&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Write the failing test first</span><span class="pb-chip agent">Copilot</span></button><p>For a bug, Copilot reproduces it as a test, and the engineer confirms it fails for the right reason.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;copilot-setup-steps.yml&quot;, 2, &quot;file&quot;], [&quot;change&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Make the change</span><span class="pb-chip agent">Copilot</span></button><p>Copilot edits the code.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;change&quot;, 0, &quot;agent&quot;], [&quot;build, lint, tests&quot;, 1, &quot;gate&quot;], [&quot;2 failures&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>Run the checks</span><span class="pb-chip gate">Build and tests</span></button><p>One command runs build, lint and tests and exits non-zero on failure.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;change&quot;, 0, &quot;agent&quot;], [&quot;all green&quot;, 1, &quot;gate&quot;]]" data-cap="A hook can stop the agent weakening tests to pass"><button type="button" data-pb-goto="4"><i>5</i><span>Read, fix, run again</span><span class="pb-chip agent">Copilot</span></button><p>Copilot reads the output, fixes the cause and runs the checks again until they pass.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;PR with test results&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Evidence in the pull request</span><span class="pb-chip agent">Copilot</span></button><p>The pull request lists the commands that ran and their results, as the instructions require.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 11 in detail"><button type="button" role="tab" id="p11-t0" aria-controls="p11-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p11-t1" aria-controls="p11-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p11-t2" aria-controls="p11-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p11-t3" aria-controls="p11-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p11-t4" aria-controls="p11-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p11-t5" aria-controls="p11-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p11-p0" aria-labelledby="p11-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>The signal that code works arrives late: CI minutes later, a tester days later, production weeks later. When an agent writes the code, a late signal means a person must check all of its output, and that person becomes the bottleneck.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>The session can check its own work before anyone sees it. It runs the tests and the build, takes the screenshot and iterates until the check passes, so what reaches the engineer has already passed. Copilot cloud agent also runs CodeQL, secret scanning and a check of new dependencies against the GitHub Advisory Database on its own changes, and asks Copilot code review for a second opinion before it finishes, without needing a GitHub Code Security or Secret Protection licence.</p></div></div></div><div role="tabpanel" id="p11-p1" aria-labelledby="p11-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>None.</p></div><div class="pb-card agent"><h3>What you need</h3><p>A build and a test suite that each run with one command; for the cloud agent on GitHub Actions, a copilot-setup-steps.yml workflow on the default branch containing a single job named copilot-setup-steps (with a timeout of at most 59 minutes); for UI work, the Playwright MCP server or another way for the agent to see the result.</p></div></div></div><div role="tabpanel" id="p11-p2" aria-labelledby="p11-t2" tabindex="0" hidden><ol class="pb-list"><li><div>If checking the work takes several commands and some tribal knowledge, wrap it in one target (make test, npm test, dotnet test) that exits non-zero on failure. <span class="pb-chip human who">Engineer</span></div></li><li><div>List each command in the repository instructions with an example of healthy output, and define "done" in measurable terms: the tests in a named file pass, the endpoint returns 200 with the new field, the screenshot matches the mock. <span class="pb-chip human who">Engineer</span></div></li><li><div>Write copilot-setup-steps.yml so the cloud agent starts with the right runtime, dependencies and services, and run it manually or from a pull request that changes it to prove it works. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>For bug fixes, write the failing test first: ask Copilot to reproduce the bug as a test, confirm it fails for the expected reason and commit it, then ask for the fix without editing the test. <span class="pb-chip human who">Engineer</span></div></li><li><div>For UI work, close the loop visually: give Copilot the mock and let it implement, take a screenshot with Playwright, compare and adjust. Two or three rounds is normal. <span class="pb-chip human who">Engineer</span></div></li><li><div>Make verification part of "done" in the instructions, and protect the loop: a preToolUse hook can block edits to test files during a fix task, so the agent cannot weaken the check it must pass. <span class="pb-chip human who">Engineer and platform engineer</span></div></li></ol></div><div role="tabpanel" id="p11-p3" aria-labelledby="p11-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/copilot-setup-steps.yml (illustrative)</span><button type="button" aria-label="Copy .github/workflows/copilot-setup-steps.yml (illustrative)">Copy</button></div><pre><code>name: &quot;Copilot Setup Steps&quot;
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: [&quot;5432:5432&quot;]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: &quot;9.0.x&quot;
+      - run: dotnet restore
+      - run: dotnet build --no-restore</code></pre></div><div class="pb-code"><div class="pb-code-h"><span>Verification block in .github/copilot-instructions.md</span><button type="button" aria-label="Copy Verification block in .github/copilot-instructions.md">Copy</button></div><pre><code>## Verifying your work
+- Build: dotnet build (must end &quot;Build succeeded. 0 Warning(s)&quot;)
+- Tests: dotnet test (all green; never skip or delete a failing test)
+- UI: run the Playwright test for the page you changed and compare
+  the screenshot with the mock in docs/mocks/
+Run all of these before reporting a task complete, and paste the output.
+If a test fails, fix the code, not the test.</code></pre></div></div><div role="tabpanel" id="p11-p4" aria-labelledby="p11-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Verification before a task is reported done; a hook-enforced block on editing tests during a fix where it must be guaranteed; the cloud agent's built-in CodeQL, secret scanning and dependency checks on every change it makes.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The literal test and build output the agent ran, the screenshot comparison and the security validation results, so the evidence comes from the toolchain rather than from the agent's description of its work.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>The agent session log and the pull request's check runs, where reviewers and auditors can both see them.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The code owner reviewing the pull request, who can concentrate on intent and risk because the mechanical evidence is already attached.</p></div></div></div><div role="tabpanel" id="p11-p5" aria-labelledby="p11-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>First-pass CI success rate for agent-written pull requests</p><p class="pb-code-note">Source: CI history</p></div><div><b>Lagging indicator</b><p>Review time per pull request, which should fall as tests catch what reviewers used to catch, and change failure rate</p><p class="pb-code-note">Source: Pull request metadata and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-12">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 12</span>
+        <h2>Continuous evals for agent configuration and AI features</h2>
+        <p class="pb-lede">Evals are the AI-native equivalent of stage-gate QA, and they serve two purposes in this lifecycle. First, the instructions, skills, custom agents and hooks that steer Copilot are configuration that changes often. When someone rewrites a skill or the organization switches the default model, an eval suite tells you whether the agent still does the work to the same standard. Second, many teams now ship AI features of their own, and those need quality and safety evaluation on every change. Treat both suites as living: as models improve, cases that once discriminated stop doing so, and new cases should come from production incidents and review findings.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-12-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">12</div><div><h3 id="play-12-h">Continuous evals for agent configuration and AI features</h3><p>Real tasks become evals that run on every change to instructions, skills, agents and hooks.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;People&quot;, &quot;human&quot;], [&quot;Eval workflow&quot;, &quot;gate&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;eval tasks&quot;, 0, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Collect real tasks</span><span class="pb-chip human">Platform engineer</span></button><p>Collect 20 to 50 tasks from recent work, each with its accepted outcome.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;evals/&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Write the checks</span><span class="pb-chip human">Tech leads</span></button><p>Each eval is a prompt plus the checks that define acceptable: tests pass, lint is clean, policy followed.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;evals/&quot;, 2, &quot;file&quot;], [&quot;instructions change&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Someone changes the configuration</span><span class="pb-chip human">Engineer</span></button><p>A pull request edits <span class="pb-file">copilot-instructions.md</span> or a skill.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;evals/&quot;, 2, &quot;file&quot;], [&quot;instructions change&quot;, 2, &quot;file&quot;], [&quot;agent-evals.yml&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>The suite runs in CI</span><span class="pb-chip gate">Eval workflow</span></button><p>The workflow runs each task non-interactively with the Copilot CLI and limited tools.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;agent-evals.yml&quot;, 1, &quot;gate&quot;], [&quot;pass rate below threshold&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Compare with the baseline</span><span class="pb-chip gate">Eval workflow</span></button><p>Results are compared with the last accepted pass rate.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;explicit approval&quot;, 0, &quot;gate&quot;], [&quot;new eval case&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>A person decides</span><span class="pb-chip human">Tech lead</span></button><p>A drop below the agreed threshold needs explicit approval to merge. Escaped defects become new eval cases.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 12 in detail"><button type="button" role="tab" id="p12-t0" aria-controls="p12-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p12-t1" aria-controls="p12-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p12-t2" aria-controls="p12-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p12-t3" aria-controls="p12-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p12-t4" aria-controls="p12-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p12-t5" aria-controls="p12-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p12-p0" aria-labelledby="p12-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>QA gates the application at the end of a stage, and nobody tests the instructions engineers follow. A change to a wiki page or a prompt has no regression test.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>A suite of real tasks with known-good outcomes runs whenever the agent's configuration changes, and on a schedule. A skill change that lowers the pass rate is reviewed before it merges, and every significant incident adds a case.</p></div></div></div><div role="tabpanel" id="p12-p1" aria-labelledby="p12-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/build/#play-6">Play 6</a> and <a href="{{BP}}/test/#play-11">Play 11</a>, because the evals measure an agent that has instructions and can verify its own work.</p></div><div class="pb-card agent"><h3>What you need</h3><p>CI that can run the Copilot CLI non-interactively (installed from npm as @github/copilot and authenticated with a fine-grained token that has the Copilot Requests permission; classic tokens are not supported); for AI features, a Microsoft Foundry project.</p></div></div></div><div role="tabpanel" id="p12-p2" aria-labelledby="p12-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Collect 20 to 50 real tasks from recent work, each with its accepted outcome. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Write each as an eval: the prompt plus the checks that define acceptable (tests pass, lint is clean, behavior unchanged, policy followed). <span class="pb-chip human who">Platform engineer with tech leads</span></div></li><li><div>Run the suite non-interactively in CI on a schedule and on every change to instructions, skills, agents or hooks, limiting the agent's tools to what the tasks need. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Gate configuration changes on the results: a change that drops the pass rate below the agreed threshold needs explicit approval to merge. <span class="pb-chip human who">Tech lead</span></div></li><li><div>For AI features, define evaluators (groundedness, relevance, safety, task completion) in Microsoft Foundry and run them on each pull request with the Foundry evaluation action, comparing against a baseline agent. <span class="pb-chip human who">AI engineer</span></div></li><li><div>After each incident or escaped defect, the owning team adds an eval case so that class of problem stays covered. <span class="pb-chip human who">Owning team</span></div></li></ol></div><div role="tabpanel" id="p12-p3" aria-labelledby="p12-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/agent-evals.yml (illustrative)</span><button type="button" aria-label="Copy .github/workflows/agent-evals.yml (illustrative)">Copy</button></div><pre><code>name: Agent configuration evals
+on:
+  pull_request:
+    paths:
+      - &quot;.github/copilot-instructions.md&quot;
+      - &quot;.github/instructions/**&quot;
+      - &quot;.github/skills/**&quot;
+      - &quot;.github/agents/**&quot;
+      - &quot;.github/hooks/**&quot;
+  schedule:
+    - cron: &quot;0 2 * * *&quot;
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm install -g @github/copilot
+      - name: Run eval suite
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_EVAL_TOKEN }}
+        run: |
+          for task in evals/tasks/*.md; do
+            git checkout -- . &amp;&amp; git clean -fdq
+            copilot -p &quot;$(cat &quot;$task&quot;)&quot; \
+              --allow-tool &#x27;shell(dotnet:*)&#x27; --allow-tool write \
+              --no-ask-user
+            ./evals/check.sh &quot;$task&quot; &gt;&gt; results.jsonl
+          done
+          ./evals/score.sh results.jsonl --min-pass-rate 0.9</code></pre></div></div><div role="tabpanel" id="p12-p4" aria-labelledby="p12-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>The pass-rate threshold, as a required status check on pull requests that change agent configuration.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Per-task results and pass rates over time; for AI features, Foundry evaluation results with confidence intervals against the baseline.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>GitHub Actions run history and stored results, and Foundry evaluation runs.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The team that owns the configuration change; the AI feature owner for model or prompt changes.</p></div></div></div><div role="tabpanel" id="p12-p5" aria-labelledby="p12-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Eval pass rate over time, and how long a production incident takes to become a permanent eval case</p><p class="pb-code-note">Source: Eval results and incident tracker</p></div><div><b>Lagging indicator</b><p>Regressions caught in CI compared with regressions found in production</p><p class="pb-code-note">Source: CI history and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section dark" id="handoff">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">What it hands on</span><h2>Into Stage 5: Deploy</h2></div>
+      <div class="pb-hand">
+        <div class="pb-hand-col"><small>The artifact</small><p>A pull request with passing checks and test evidence</p></div>
+        <svg viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+        <div class="pb-hand-col"><small>The trigger</small><p>Green checks make the pull request ready for review.</p><a class="pb-btn primary" href="{{BP}}/deploy/">Go to Stage 5: Deploy</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="takeaways">
+    <div class="pb-wrap"><div class="pb-takeaways pb-reveal"><h3>Key takeaways</h3><ul><li>A single command that exits non-zero on failure is the start of every feedback loop.</li><li><span class="pb-file">copilot-setup-steps.yml</span> gives the cloud agent the same environment your CI has.</li><li>Protect the loop: a hook can stop an agent weakening tests to make them pass.</li><li>Treat agent configuration like code: test it with evals on every change.</li></ul></div></div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+
+</body>
+</html>

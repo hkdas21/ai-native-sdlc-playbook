@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>Stage 1: Plan | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="Stage 1 of the AI-native SDLC on GitHub: capture intent as an issue and intent.md, and let agentic workflows triage the backlog.">
+<meta property="og:title" content="Stage 1: Plan">
+<meta property="og:description" content="Stage 1 of the AI-native SDLC on GitHub: capture intent as an issue and intent.md, and let agentic workflows triage the backlog.">
+<meta property="og:type" content="website">
+<style>
+
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">Stage 1 of 6</span>
+        <h1>Stage 1: Plan</h1>
+        <p class="lead">Two plays. Ideas are captured once, in the originator's words, and agents take the first pass at triage.</p>
+        <nav class="pb-index" aria-label="Plays in this stage"><a href="#play-1"><b>1</b>Capture intent as an issue and intent.md</a><a href="#play-2"><b>2</b>Let agents triage and shape the backlog</a></nav>
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section" id="shift">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">The shift</span>
+        <h2>From tickets to committed intent</h2>
+        <div class="pb-legend"><span class="pb-chip human">A person decides</span><span class="pb-chip agent">Copilot or an agent works</span><span class="pb-chip gate">A gate or check</span><span class="pb-file">committed-artifact.md</span><span class="pb-chip old">The traditional way</span></div>
+      </div>
+      <div class="pb-shift">
+        <div class="old pb-reveal"><h3>Traditional</h3><ul><li>An idea becomes a backlog item, then a story, then a refinement topic.</li><li>Ownership changes hands at every step.</li><li>Triage waits for a weekly grooming session.</li></ul></div>
+        <div class="arrow pb-reveal d1" aria-hidden="true">&#8594;</div>
+        <div class="new pb-reveal d2"><h3>AI-native on GitHub</h3><ul><li>The originator shapes the idea with Copilot and files an intent issue.</li><li>The product owner accepts it and <span class="pb-file">intent.md</span> is committed.</li><li>An agentic workflow labels, de-duplicates and asks questions within minutes.</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="who">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Who does what</span><h2>The people and agents in this stage</h2></div>
+      <div class="pb-grid four"><div class="pb-card human pb-reveal d1"><span class="pb-chip human">Person</span><h3>Originator</h3><p>Anyone with an idea. Shapes it with Copilot and files the intent issue.</p></div><div class="pb-card human pb-reveal d2"><span class="pb-chip human">Person</span><h3>Product owner</h3><p>Accepts or closes each intent and orders the backlog.</p></div><div class="pb-card agent pb-reveal d3"><span class="pb-chip agent">Agent</span><h3>Copilot</h3><p>Asks clarifying questions, drafts the intent and triages new issues.</p></div><div class="pb-card human pb-reveal d4"><span class="pb-chip human">Person</span><h3>Platform team</h3><p>Owns the issue form, the intent skill and the triage workflow.</p></div></div>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-1">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 1</span>
+        <h2>Capture intent as an issue and intent.md</h2>
+        <p class="pb-lede">Intent enters the lifecycle in three ways: a person has an idea, a customer or stakeholder raises a request, or production produces a signal (Stage 6). Whatever the route, the result should be the same: a short, version-controlled statement of what is wanted, why, and under which constraints, that a product owner can accept and an agent can act on. On GitHub that statement has two halves that point at each other. The issue gives the idea an owner, a discussion thread, labels and a place on the project board. The intent.md file gives it a reviewable, diffable history next to the code that will implement it.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-1-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">1</div><div><h3 id="play-1-h">Capture intent as an issue and intent.md</h3><p>Ideas become a short, versioned statement of intent that people and agents can both act on.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;People&quot;, &quot;human&quot;], [&quot;Copilot&quot;, &quot;agent&quot;], [&quot;GitHub&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;idea&quot;, 0, &quot;old&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>An idea arrives</span><span class="pb-chip human">Originator</span></button><p>A care lead sees that cancellations are about one in five contacts. In the old flow this becomes a ticket that waits for refinement.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;idea&quot;, 1, &quot;old&quot;], [&quot;clarifying questions&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Shape it with Copilot</span><span class="pb-chip agent">Copilot</span></button><p>Copilot asks about the problem, who is affected, the constraints and how success will be measured, using the intent-template skill.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;Issue #1842&quot;, 2, &quot;file&quot;]]" data-cap="Labels: intent, needs-triage"><button type="button" data-pb-goto="2"><i>3</i><span>File the intent issue</span><span class="pb-chip human">Originator</span></button><p>The originator submits the issue form. Required fields mean nothing important is skipped.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;Issue #1842&quot;, 0, &quot;file&quot;], [&quot;accepted&quot;, 0, &quot;gate&quot;]]" data-cap="Gate: the product owner accepts or closes it with a reason"><button type="button" data-pb-goto="3"><i>4</i><span>Product owner reviews</span><span class="pb-chip human">Product owner</span></button><p>The product owner corrects the wording and accepts the intent. Open questions stay visible.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;Issue #1842&quot;, 2, &quot;file&quot;], [&quot;intent.md&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Copilot commits intent.md</span><span class="pb-chip agent">Copilot</span></button><p>Copilot opens a pull request that adds <span class="pb-file">intent/042-order-cancellation.md</span>, linked to the issue.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;Issue #1842&quot;, 2, &quot;file&quot;], [&quot;intent.md&quot;, 2, &quot;file&quot;], [&quot;merged&quot;, 2, &quot;gate&quot;]]" data-cap="Merge starts the specification pass"><button type="button" data-pb-goto="5"><i>6</i><span>Approve and merge</span><span class="pb-chip human">Product owner</span></button><p>CODEOWNERS makes the product owner the required reviewer. The merge is the trigger for Stage 2.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 1 in detail"><button type="button" role="tab" id="p1-t0" aria-controls="p1-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p1-t1" aria-controls="p1-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p1-t2" aria-controls="p1-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p1-t3" aria-controls="p1-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p1-t4" aria-controls="p1-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p1-t5" aria-controls="p1-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p1-p0" aria-labelledby="p1-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>An idea becomes a backlog entry, then a user story, then a refinement-meeting topic and a story-point estimate before anyone acts on it. Ownership changes hands at each step, and by the time the request reaches engineering it is several translations away from what the originator meant.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>The originator works the idea through with Copilot (Microsoft 365 Copilot or Copilot on GitHub.com) until it is concrete, then commits the result as an intent issue and an intent.md written to the organization's template. The product owner reviews and corrects it, and accepting it is a merge.</p></div></div></div><div role="tabpanel" id="p1-p1" aria-labelledby="p1-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>None.</p></div><div class="pb-card agent"><h3>What you need</h3><p>Copilot access for the people who originate ideas, including non-engineers; an agreed intent template, encoded both as an issue form and as a skill; and a version-controlled home for intent that the product owner watches. For a single product the simplest home is an intent/ folder in the product repository, which keeps the chain of artifacts next to the code derived from it. A dedicated intent repository is worth its overhead only when intent routinely spans many repositories. Contributors who never use Git can still commit: Copilot on GitHub.com, or any MCP client connected to the GitHub MCP server, can open the pull request that adds the file on their behalf.</p></div></div></div><div role="tabpanel" id="p1-p2" aria-labelledby="p1-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Agree one intent template and encode it twice: as an issue form in <code>.github/ISSUE_TEMPLATE/intent.yml</code> and as an intent-template skill, so Copilot drafts to the same headings people fill in. <span class="pb-chip human who">Product owner and platform team</span></div></li><li><div>The originator works the idea through with Copilot (Microsoft 365 Copilot or Copilot Chat on GitHub.com). Copilot asks questions until the problem, outcome, affected users, constraints and success measures are concrete. <span class="pb-chip human who">Originator</span></div></li><li><div>The originator files the intent issue from the form. Copilot can draft the issue body from the conversation, but the originator submits it. <span class="pb-chip human who">Originator</span></div></li><li><div>The product owner reviews and corrects the intent, then accepts it or closes it with a reason. Open questions stay visible in the issue. <span class="pb-chip human who">Product owner</span></div></li><li><div>On acceptance, Copilot opens a pull request that commits <code>intent/NNN-name.md</code> linked to the issue. CODEOWNERS makes the product owner the required reviewer. <span class="pb-chip human who">Copilot, then product owner</span></div></li><li><div>Merging the intent file is the trigger for Stage 2: the specification pass starts from the merged file. <span class="pb-chip gate who">Automation</span></div></li></ol></div><div role="tabpanel" id="p1-p3" aria-labelledby="p1-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>Issue form: .github/ISSUE_TEMPLATE/intent.yml</span><button type="button" aria-label="Copy Issue form: .github/ISSUE_TEMPLATE/intent.yml">Copy</button></div><pre><code>name: Intent
+description: Propose a change in your own words
+title: &quot;[Intent]: &quot;
+labels: [&quot;intent&quot;, &quot;needs-triage&quot;]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can&#x27;t people do today, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+  - type: textarea
+    id: success
+    attributes:
+      label: How will we know it worked?</code></pre></div><div class="pb-code"><div class="pb-code-h"><span>Committed intent: intent/042-order-cancellation.md (illustrative)</span><button type="button" aria-label="Copy Committed intent: intent/042-order-cancellation.md (illustrative)">Copy</button></div><pre><code># Intent: Self-service order cancellation
+Issue: #1842 | Author: A. Rao (customer care) | Status: proposed
+
+## Problem
+Customers who change their mind must contact customer care to cancel.
+Cancellations are about one in five care contacts, and many arrive
+after the warehouse has already picked the order.
+
+## Proposed outcome
+Customers cancel an order themselves in the web store and app until it
+is handed to the warehouse, and get an immediate refund confirmation.
+
+## Affected users and systems
+Customers, care agents, order-service API, payments-service,
+warehouse integration.
+
+## Constraints
+Refunds go through payments-service; no new card data handling.
+Existing sign-in only. Accessibility to WCAG 2.2 AA.
+
+## Success measures
+Cancellation contacts to customer care halve within one quarter.
+
+## Open questions
+Can customers cancel the unshipped items of a partly shipped order?</code></pre></div></div><div role="tabpanel" id="p1-p4" aria-labelledby="p1-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Every intent uses one template with required fields. Accepted intents are committed files, and CODEOWNERS on <code>intent/</code> makes the product owner a required reviewer.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The issue with its form fields, the merged intent file and the approving review.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>The issue timeline, Git history and pull request reviews.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The product owner accepts or closes every intent.</p></div></div></div><div role="tabpanel" id="p1-p5" aria-labelledby="p1-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Share of new work that starts as an intent issue in the template, and time from idea to accepted intent</p><p class="pb-code-note">Source: Issues and labels in the product Project</p></div><div><b>Lagging indicator</b><p>Rework caused by misunderstood requirements: reopened issues and scope changes after build starts</p><p class="pb-code-note">Source: Issue history and pull request history</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-2">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 2</span>
+        <h2>Let agents triage and shape the backlog</h2>
+        <p class="pb-lede">Once intent is cheap to create, the backlog grows faster and triage becomes the next human-speed step. Agents can take the first pass: label new items, find duplicates, ask the originator for missing information, split large intents into sub-issues and keep the project board current. The product owner keeps the decisions that need judgment, which are priority and readiness.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-2-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">2</div><div><h3 id="play-2-h">Let agents triage and shape the backlog</h3><p>An agentic workflow takes the first pass on every new issue, so people decide instead of sorting.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;People&quot;, &quot;human&quot;], [&quot;Triage agent&quot;, &quot;agent&quot;], [&quot;GitHub&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;Issue #1907&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>A new issue is opened</span><span class="pb-chip human">Originator</span></button><p>An issue arrives with half of the intent template filled in.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;Issue #1907&quot;, 1, &quot;file&quot;], [&quot;read-only&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>The workflow wakes up</span><span class="pb-chip agent">Agentic workflow</span></button><p>The gh-aw workflow triggers on <code>issues: opened</code> and reads the issue with read-only permissions.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;Issue #1907&quot;, 1, &quot;file&quot;], [&quot;similar to #1842?&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Check, search, compare</span><span class="pb-chip agent">Agentic workflow</span></button><p>It checks each template heading and searches open issues for likely duplicates.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;Issue #1907&quot;, 2, &quot;file&quot;], [&quot;area/orders&quot;, 2, &quot;gate&quot;], [&quot;needs-info&quot;, 2, &quot;gate&quot;], [&quot;1 comment&quot;, 2, &quot;agent&quot;]]" data-cap="Safe outputs are the only way the agent can write"><button type="button" data-pb-goto="3"><i>4</i><span>Write through safe outputs</span><span class="pb-chip gate">Safe outputs</span></button><p>Labels come only from the allow-list, and the agent can post at most one comment with up to three questions.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;Issue #1907&quot;, 2, &quot;file&quot;], [&quot;answers&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>The originator answers</span><span class="pb-chip human">Originator</span></button><p>The originator answers the questions in the issue thread.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;Issue #1907&quot;, 2, &quot;file&quot;], [&quot;ready-for-design&quot;, 2, &quot;gate&quot;], [&quot;Project: next up&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Product owner prioritizes</span><span class="pb-chip human">Product owner</span></button><p>The product owner checks the labels, orders the backlog in the Project and splits large intents into sub-issues Copilot drafts.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 2 in detail"><button type="button" role="tab" id="p2-t0" aria-controls="p2-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p2-t1" aria-controls="p2-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p2-t2" aria-controls="p2-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p2-t3" aria-controls="p2-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p2-t4" aria-controls="p2-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p2-t5" aria-controls="p2-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p2-p0" aria-labelledby="p2-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>A product owner or a rotating triager reads every new item, applies labels, chases missing detail and merges duplicates in a weekly grooming session. Items wait days for a first response.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>A GitHub Agentic Workflow runs on every new issue with read-only access. It labels the issue, links likely duplicates and comments with the questions an analyst would ask. Copilot drafts sub-issues with acceptance criteria for large intents. The product owner reviews a queue that is already sorted.</p></div></div></div><div role="tabpanel" id="p2-p1" aria-labelledby="p2-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/plan/#play-1">Play 1</a> helps, because a consistent intent template gives the triage agent a structure to check against.</p></div><div class="pb-card agent"><h3>What you need</h3><p>GitHub Agentic Workflows (generally available since October 2026; the default Copilot engine needs a Copilot licence), the gh aw extension for GitHub CLI, an agreed label taxonomy and a GitHub Project for the product.</p></div></div></div><div role="tabpanel" id="p2-p2" aria-labelledby="p2-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Agree the label taxonomy (area, readiness, duplicate) and set up a GitHub Project for the product. <span class="pb-chip human who">Product owner</span></div></li><li><div>Install the <code>gh aw</code> extension for GitHub CLI and write the triage workflow as Markdown in <code>.github/workflows/intent-triage.md</code>. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Compile it with <code>gh aw compile</code>, which produces the <code>.lock.yml</code> file Actions runs. Commit both through a pull request. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Start in staged mode so the agent proposes labels and comments without writing them. Review a week of proposals with the product owner. <span class="pb-chip human who">Product owner</span></div></li><li><div>Turn on writes through safe outputs only: labels from an allow-list and at most one comment per issue. The agent job itself stays read-only. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>For large accepted intents, ask Copilot to draft sub-issues with acceptance criteria. The product owner edits, orders and prioritizes them in the Project. <span class="pb-chip human who">Product owner</span></div></li></ol></div><div role="tabpanel" id="p2-p3" aria-labelledby="p2-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>Agentic workflow: .github/workflows/intent-triage.md (illustrative; check the gh-aw reference for the current schema)</span><button type="button" aria-label="Copy Agentic workflow: .github/workflows/intent-triage.md (illustrative; check the gh-aw reference for the current schema)">Copy</button></div><pre><code>---
+on:
+  issues:
+    types: [opened, reopened]
+permissions:
+  contents: read
+  issues: read
+safe-outputs:
+  add-labels:
+    allowed: [needs-info, duplicate, ready-for-design, area/orders, area/payments]
+  add-comment:
+    max: 1
+---
+# Intent triage
+
+Read the new issue and check it against the intent template:
+problem, proposed outcome, affected users, constraints, success measures.
+
+1. Apply one area label, and either needs-info or ready-for-design.
+2. Search open issues for likely duplicates. If you find one, apply
+   duplicate and link it in your comment.
+3. If information is missing, ask at most three specific questions.
+
+Never close issues and never assign people.</code></pre></div></div><div role="tabpanel" id="p2-p4" aria-labelledby="p2-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>The agent runs with read-only permissions. It can write only through the safe outputs the workflow declares, such as allow-listed labels and one comment, and it never closes issues or assigns people. Per-run and per-day AI credit limits cap spend.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The workflow source and compiled lock file in Git, and every label and comment attributed to the workflow.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Actions run history, the issue timeline and the audit log.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The product owner owns the taxonomy and the priority order. The platform team approves changes to the workflow through CODEOWNERS.</p></div></div></div><div role="tabpanel" id="p2-p5" aria-labelledby="p2-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Time to first response on new issues, and the share of issues labeled correctly on the first pass (sample weekly)</p><p class="pb-code-note">Source: Issue timelines and a weekly sample</p></div><div><b>Lagging indicator</b><p>Backlog age, and time from intent to ready-for-design</p><p class="pb-code-note">Source: GitHub Project insights</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section dark" id="handoff">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">What it hands on</span><h2>Into Stage 2: Design</h2></div>
+      <div class="pb-hand">
+        <div class="pb-hand-col"><small>The artifact</small><p>An accepted intent issue and a merged <span class="pb-file">intent.md</span></p></div>
+        <svg viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+        <div class="pb-hand-col"><small>The trigger</small><p>Merging the intent file starts the specification pass.</p><a class="pb-btn primary" href="{{BP}}/design/">Go to Stage 2: Design</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="takeaways">
+    <div class="pb-wrap"><div class="pb-takeaways pb-reveal"><h3>Key takeaways</h3><ul><li>Intent is captured once, in the originator's words, as a versioned file.</li><li>One template, encoded as an issue form and as a skill, keeps people and Copilot consistent.</li><li>Triage agents run read-only and write only through declared safe outputs.</li><li>The product owner stays the gate: every intent is accepted or closed by a person.</li></ul></div></div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>Stage 3: Build | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="Stage 3 of the AI-native SDLC on GitHub: plan mode, copilot-instructions.md, Agent Skills, custom agents, hooks and Copilot cloud agent.">
+<meta property="og:title" content="Stage 3: Build">
+<meta property="og:description" content="Stage 3 of the AI-native SDLC on GitHub: plan mode, copilot-instructions.md, Agent Skills, custom agents, hooks and Copilot cloud agent.">
+<meta property="og:type" content="website">
+<style>
+
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">Stage 3 of 6</span>
+        <h1>Stage 3: Build</h1>
+        <p class="lead">Six plays. Copilot writes the code and the tests. People own the plan, the rules and the review.</p>
+        <nav class="pb-index" aria-label="Plays in this stage"><a href="#play-5"><b>5</b>Plan before code</a><a href="#play-6"><b>6</b>The repository instructions file</a><a href="#play-7"><b>7</b>Agent Skills as institutional knowledge</a><a href="#play-8"><b>8</b>Custom agents and subagents as specialist teammates</a><a href="#play-9"><b>9</b>Hooks and a hardened agent environment</a><a href="#play-10"><b>10</b>Delegate to Copilot cloud agent and work in parallel</a></nav>
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section" id="shift">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">The shift</span>
+        <h2>From writing every line to directing the work</h2>
+        <div class="pb-legend"><span class="pb-chip human">A person decides</span><span class="pb-chip agent">Copilot or an agent works</span><span class="pb-chip gate">A gate or check</span><span class="pb-file">committed-artifact.md</span><span class="pb-chip old">The traditional way</span></div>
+      </div>
+      <div class="pb-shift">
+        <div class="old pb-reveal"><h3>Traditional</h3><ul><li>Engineers write each change by hand.</li><li>Conventions live in a wiki and in repeated review comments.</li><li>Security rules depend on reviewers remembering them.</li></ul></div>
+        <div class="arrow pb-reveal d1" aria-hidden="true">&#8594;</div>
+        <div class="new pb-reveal d2"><h3>AI-native on GitHub</h3><ul><li>Copilot plans first, then implements against an accepted <span class="pb-file">plan.md</span>.</li><li>Instructions, skills and agents carry team knowledge into every session.</li><li>Hooks and a firewall block unsafe actions while the agent works.</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="who">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Who does what</span><h2>The people and agents in this stage</h2></div>
+      <div class="pb-grid four"><div class="pb-card human pb-reveal d1"><span class="pb-chip human">Person</span><h3>Engineer</h3><p>Corrects and accepts plans, delegates tasks and reviews the results.</p></div><div class="pb-card human pb-reveal d2"><span class="pb-chip human">Person</span><h3>Tech lead</h3><p>Owns the instructions file and the agents through CODEOWNERS.</p></div><div class="pb-card human pb-reveal d3"><span class="pb-chip human">Person</span><h3>Policy owners</h3><p>Own the source of truth behind each skill.</p></div><div class="pb-card agent pb-reveal d4"><span class="pb-chip agent">Agent</span><h3>Copilot</h3><p>Plans, implements and verifies, in the IDE, the CLI and the cloud.</p></div></div>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-5">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 5</span>
+        <h2>Plan before code</h2>
+        <p class="pb-lede">Copilot can read a codebase and propose how to change it before it changes anything, and that should be the default starting point for any non-trivial work. In VS Code the Plan agent (invoked with /plan) researches the task and produces a step-by-step plan, then offers to implement it, approve the plan only, implement it with Autopilot, or reject it. In the Copilot CLI, Shift+Tab cycles between standard, plan and autopilot modes, and the --plan flag starts a session in plan mode. For Copilot cloud agent, ask for a plan in the prompt and Copilot proposes its approach for review before it writes code. When Spec Kit is in use, /speckit.tasks turns the approved plan.md into tasks.md, the ordered work list the agent then executes.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-5-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">5</div><div><h3 id="play-5-h">Plan before code</h3><p>Copilot drafts the plan in a read-only mode, an engineer corrects it, and the plan is committed before any code.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Engineer&quot;, &quot;human&quot;], [&quot;Copilot plan mode&quot;, &quot;agent&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;spec.md&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>An approved spec starts the session</span><span class="pb-chip human">Engineer</span></button><p>The engineer starts plan mode in VS Code, or presses Shift+Tab in the Copilot CLI, and points it at the approved <span class="pb-file">spec.md</span>.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;spec.md&quot;, 1, &quot;file&quot;], [&quot;read-only&quot;, 1, &quot;gate&quot;]]" data-cap="Plan mode: no edits"><button type="button" data-pb-goto="1"><i>2</i><span>Copilot researches, read-only</span><span class="pb-chip agent">Copilot</span></button><p>Plan mode reads the codebase and the spec but changes nothing.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;spec.md&quot;, 1, &quot;file&quot;], [&quot;plan.md&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>plan.md appears</span><span class="pb-chip agent">Copilot</span></button><p>The draft lists the files that change, the order of work, the risks and the proof that it works.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;plan.md&quot;, 0, &quot;file&quot;], [&quot;2 corrections&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>The engineer corrects the plan</span><span class="pb-chip human">Engineer</span></button><p>The engineer fixes two wrong assumptions about the payments client before anything is built.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;spec.md&quot;, 2, &quot;file&quot;], [&quot;plan.md&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Commit plan.md</span><span class="pb-chip human">Engineer</span></button><p>The accepted plan is committed next to the spec, so later stages can check the work against it.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;spec.md&quot;, 2, &quot;file&quot;], [&quot;plan.md&quot;, 2, &quot;file&quot;], [&quot;diff&quot;, 1, &quot;agent&quot;]]" data-cap="Gate: the diff is reviewed against plan.md"><button type="button" data-pb-goto="5"><i>6</i><span>Implement against the plan</span><span class="pb-chip agent">Copilot</span></button><p>Copilot implements step by step. If the work departs from the plan, the plan is updated first.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 5 in detail"><button type="button" role="tab" id="p5-t0" aria-controls="p5-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p5-t1" aria-controls="p5-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p5-t2" aria-controls="p5-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p5-t3" aria-controls="p5-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p5-t4" aria-controls="p5-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p5-t5" aria-controls="p5-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p5-p0" aria-labelledby="p5-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>An engineer reads the design and starts coding. How the change will be made, down to which files and which tests, lives in the engineer's head or in a ticket comment, so nobody else can review it. The first thing a reviewer sees is the finished diff, when rework is slow and expensive.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Work starts with a written plan that Copilot produces while it can read the code but not change it. The engineer interrogates and corrects the plan before any code is written, and the approved version is committed so that later stages, including code review, can check the diff against it.</p></div></div></div><div role="tabpanel" id="p5-p1" aria-labelledby="p5-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>None. An accepted spec (<a href="{{BP}}/design/#play-3">Play 3</a>) and a repository instructions file (<a href="{{BP}}/build/#play-6">Play 6</a>) make the plans noticeably better.</p></div><div class="pb-card agent"><h3>What you need</h3><p>Copilot in VS Code or the Copilot CLI, with access to the repository.</p></div></div></div><div role="tabpanel" id="p5-p2" aria-labelledby="p5-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Start in plan mode (/plan in VS Code, Shift+Tab or --plan in the CLI) and give Copilot the intent, spec and tasks if they exist. Ask for a plan that names the files that change, the order of work, the risks and the tests that will prove it. <span class="pb-chip human who">Engineer</span></div></li><li><div>Interrogate the plan: what could this break, which step is riskiest, and which alternatives were rejected and why. <span class="pb-chip human who">Engineer</span></div></li><li><div>Iterate until an engineer who never saw the conversation could implement the change from the plan alone. <span class="pb-chip human who">Engineer</span></div></li><li><div>Commit the approved plan in the feature folder (plan.md for Spec Kit features, or an implementation plan next to the spec) so review can compare the diff with it. <span class="pb-chip human who">Engineer</span></div></li><li><div>Approve and let Copilot implement. With a solid plan the implementation is often a single pass. If the implementation departs from the plan, update the plan in the same pull request. <span class="pb-chip human who">Engineer</span></div></li><li><div>For routine, well-tested changes, move to plan-then-autopilot (for example copilot --plan --mode autopilot), where Copilot plans first and then works without a prompt for each edit. Do this only once the guardrails in Plays <a href="{{BP}}/build/#play-9">9</a> and <a href="{{BP}}/test/#play-11">11</a> are in place. <span class="pb-chip human who">Engineer</span></div></li></ol></div><div role="tabpanel" id="p5-p3" aria-labelledby="p5-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>Implementation plan committed with the spec (illustrative)</span><button type="button" aria-label="Copy Implementation plan committed with the spec (illustrative)">Copy</button></div><pre><code># Plan: self-service order cancellation (spec 042, approved 2026-11-18)
+
+## Files that change
+order-service/src/Domain/Orders/CancelOrderHandler.cs (new)
+order-service/src/Api/V2/OrdersController.cs
+order-service/tests/Unit/Orders/CancelOrderHandlerTests.cs (new)
+storefront/src/orders/CancelOrderButton.tsx (new)
+
+## Order of work
+1. Add a Cancelled state and a guard: only orders not yet released
+   to the warehouse can be cancelled.
+2. Endpoint POST /v2/orders/{id}/cancel behind existing auth.
+3. Call the payments-service refund API; publish OrderCancelled.
+4. Storefront button and confirmation dialog.
+
+## Risks
+Race with warehouse release: use optimistic concurrency on order version.
+payments-service is rate limited; refund calls retry with backoff.
+
+## Proof
+Handler tests cover all five order states and the concurrency race.
+A Playwright test cancels an order end to end; screenshot matches the mock.</code></pre></div></div><div role="tabpanel" id="p5-p4" aria-labelledby="p5-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Design review happens before any code is generated, while changing course still means editing a document; in plan mode Copilot does not edit files until the engineer approves.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The committed plan, its revisions and who approved it.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Git history of the feature folder, the cloud agent session log, and the pull request description that links the plan.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The engineer for routine changes; a tech lead or architect for anything classed as higher risk.</p></div></div></div><div role="tabpanel" id="p5-p5" aria-labelledby="p5-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Share of pull requests that merge after the first implementation pass, and time from plan approval to merged pull request</p><p class="pb-code-note">Source: Pull request metadata</p></div><div><b>Lagging indicator</b><p>Rework cycles per change, and how often the merged diff still matches the committed plan</p><p class="pb-code-note">Source: Pull request history and Copilot code review findings</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-6">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 6</span>
+        <h2>The repository instructions file</h2>
+        <p class="pb-lede">The repository instructions file gives Copilot the context a new joiner needs on day one: how to build and test, how the code is organized, which conventions matter and which mistakes the team keeps seeing. Knowledge that used to sit in people's heads and on wiki pages becomes a file every Copilot session reads, reviewed like code and corrected whenever an agent gets something wrong. GitHub supports several formats that can coexist: .github/copilot-instructions.md for repository-wide guidance; AGENTS.md files, where the nearest one in the directory tree takes precedence, which suits monorepos; and path-specific .instructions.md files for rules that apply to only part of the codebase. Copilot cloud agent also reads CLAUDE.md and GEMINI.md, so a repository already set up for other agents is not starting from zero.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-6-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">6</div><div><h3 id="play-6-h">The repository instructions file</h3><p>One file gives every Copilot surface the context a new joiner needs on day one.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Engineer&quot;, &quot;human&quot;], [&quot;Copilot&quot;, &quot;agent&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;draft&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Ask Copilot for a first draft</span><span class="pb-chip human">Engineer</span></button><p>In VS Code, or through the cloud agent on GitHub.com, Copilot drafts instructions from the codebase.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;copilot-instructions.md&quot;, 0, &quot;file&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Cut it to about a page</span><span class="pb-chip human">Engineer</span></button><p>Keep commands with healthy output, the architecture in a few lines, conventions and the mistakes agents keep making.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;copilot-instructions.md&quot;, 0, &quot;file&quot;], [&quot;migrations.instructions.md&quot;, 0, &quot;file&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Split by path</span><span class="pb-chip human">Engineer</span></button><p>Rules for one area move to path-specific files with <code>applyTo</code> globs.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;copilot-instructions.md&quot;, 2, &quot;file&quot;], [&quot;migrations.instructions.md&quot;, 2, &quot;file&quot;], [&quot;tech lead review&quot;, 0, &quot;gate&quot;]]" data-cap="Gate: CODEOWNERS approval for every change"><button type="button" data-pb-goto="3"><i>4</i><span>Reviewed like code</span><span class="pb-chip human">Tech lead</span></button><p>The files are committed through a pull request and listed in CODEOWNERS.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;copilot-instructions.md&quot;, 2, &quot;file&quot;], [&quot;migrations.instructions.md&quot;, 2, &quot;file&quot;], [&quot;chat&quot;, 1, &quot;agent&quot;], [&quot;cloud agent&quot;, 1, &quot;agent&quot;], [&quot;code review&quot;, 1, &quot;agent&quot;], [&quot;CLI&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Every surface reads it</span><span class="pb-chip agent">Copilot</span></button><p>Chat, the cloud agent, code review and the CLI all read the same files.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;copilot-instructions.md&quot;, 2, &quot;file&quot;], [&quot;migrations.instructions.md&quot;, 2, &quot;file&quot;], [&quot;fix PR + new rule&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Same mistake twice? Fix the file</span><span class="pb-chip human">Engineer</span></button><p>The correction goes into the instructions in the same pull request that fixes the code.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 6 in detail"><button type="button" role="tab" id="p6-t0" aria-controls="p6-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p6-t1" aria-controls="p6-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p6-t2" aria-controls="p6-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p6-t3" aria-controls="p6-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p6-t4" aria-controls="p6-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p6-t5" aria-controls="p6-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p6-p0" aria-labelledby="p6-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Conventions live in a wiki that drifts from the code, in onboarding sessions and in review comments repeated by hand. Every new engineer, and every new agent session, has to relearn them.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Conventions live in versioned instruction files in the repository. Copilot reads them in chat, in the cloud agent, in code review and in the CLI. When an agent repeats a mistake, the correction goes into the file in the same pull request that fixes it.</p></div></div></div><div role="tabpanel" id="p6-p1" aria-labelledby="p6-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>None. This is the recommended first play.</p></div><div class="pb-card agent"><h3>What you need</h3><p>One repository, Copilot, and one engineer who knows the codebase well.</p></div></div></div><div role="tabpanel" id="p6-p2" aria-labelledby="p6-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Ask Copilot to draft the file: in VS Code, ask it to generate workspace instructions from the codebase; on GitHub.com, ask the cloud agent to open a pull request that adds .github/copilot-instructions.md. <span class="pb-chip human who">Engineer</span></div></li><li><div>Cut the draft to what a new joiner needs on day one: build, test and lint commands with what healthy output looks like, the architecture in a few lines, the conventions that matter and the mistakes agents keep making. Aim for about a page. <span class="pb-chip human who">Engineer</span></div></li><li><div>Move rules that apply to only part of the codebase into path-specific files under .github/instructions/ with applyTo globs. Use excludeAgent to keep a rule out of code review or out of the cloud agent when it only makes sense in one of them. <span class="pb-chip human who">Engineer</span></div></li><li><div>Commit through a pull request and add the instruction files to CODEOWNERS so the tech lead reviews every change. <span class="pb-chip human who">Tech lead</span></div></li><li><div>Adopt a working rule: when Copilot makes the same mistake twice, the correction goes into the instructions in the pull request that fixes it. <span class="pb-chip human who">Whole team</span></div></li><li><div>At organization level, set organization custom instructions for the few rules that apply to every repository, such as language and security baselines. They apply to Copilot on GitHub.com and to code review. <span class="pb-chip human who">Platform team</span></div></li></ol></div><div role="tabpanel" id="p6-p3" aria-labelledby="p6-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/copilot-instructions.md (illustrative)</span><button type="button" aria-label="Copy .github/copilot-instructions.md (illustrative)">Copy</button></div><pre><code># Order service
+
+## Commands
+- Build: dotnet build (must end &quot;Build succeeded. 0 Warning(s)&quot;)
+- Unit tests: dotnet test tests/Unit
+- Integration tests: dotnet test tests/Integration (needs Docker)
+- Lint: dotnet format --verify-no-changes
+
+## Architecture
+- src/Api holds controllers only; business rules live in src/Domain.
+- src/Adapters talks to payments-service and the warehouse; never call
+  them from controllers.
+- Events are defined in contracts/; never edit generated classes.
+
+## Conventions
+- .NET 9 with nullable enabled. Money is decimal, never double.
+- Every endpoint needs an integration test in tests/Integration.
+- Use structured logging; never log card or address fields.
+
+## Things Copilot gets wrong
+- Do not bump package versions; the platform team owns them.
+- The v1 API is frozen. New endpoints go in src/Api/V2.
+- Run the integration tests before reporting a task complete.</code></pre></div><div class="pb-code"><div class="pb-code-h"><span>.github/instructions/migrations.instructions.md</span><button type="button" aria-label="Copy .github/instructions/migrations.instructions.md">Copy</button></div><pre><code>---
+applyTo: &quot;src/Migrations/**/*.cs&quot;
+excludeAgent: &quot;code-review&quot;
+---
+Migrations must be backward compatible with the previous release.
+Never drop or rename a column in the release that stops using it.</code></pre></div></div><div role="tabpanel" id="p6-p4" aria-labelledby="p6-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Team conventions are applied through files every Copilot surface reads; CODEOWNERS requires the tech lead's approval for changes, and a push ruleset can restrict who may change them at all.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The instruction files and their Git history.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Git history and pull request reviews; Copilot code review comments that apply the instructions.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The tech lead or code owners, for every change.</p></div></div></div><div role="tabpanel" id="p6-p5" aria-labelledby="p6-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>How often Copilot repeats a mistake the instructions should have caught, tracked through corrections added to the file</p><p class="pb-code-note">Source: Git history and review comments</p></div><div><b>Lagging indicator</b><p>Time to first merged pull request for a new team member, and the share of cloud agent pull requests merged without rework</p><p class="pb-code-note">Source: Pull request history and Copilot usage metrics</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-7">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 7</span>
+        <h2>Agent Skills as institutional knowledge</h2>
+        <p class="pb-lede">Agent Skills are how an organization makes its institutional knowledge operational. A skill is a folder containing a SKILL.md file, whose frontmatter says what it is for and when to use it and whose body says what to do, optionally with scripts, templates and reference files alongside. Copilot loads a skill only when a task matches its description, so a large library costs little context until it is needed. Skills work in the Copilot app, Copilot CLI, Copilot cloud agent, Copilot code review and agent mode in VS Code, Visual Studio and JetBrains IDEs, and they follow an open format that other agents also read. The rule of thumb: write a skill for knowledge that must be applied consistently, and do not write one for anything that belongs in the instructions file or in a single prompt.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-7-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">7</div><div><h3 id="play-7-h">Agent Skills as institutional knowledge</h3><p>Policies become skills that Copilot loads exactly when a task needs them.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Policy owner&quot;, &quot;human&quot;], [&quot;Copilot&quot;, &quot;agent&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;API security policy&quot;, 0, &quot;old&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Pick one policy</span><span class="pb-chip human">Policy owner</span></button><p>Choose one policy that is enforced inconsistently and has a named owner, such as API security.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;secure-api-endpoints/SKILL.md&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Write the skill</span><span class="pb-chip human">Engineer</span></button><p>An engineer writes <span class="pb-file">SKILL.md</span> from the owner's source: a description, a checklist and examples.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;secure-api-endpoints/SKILL.md&quot;, 2, &quot;file&quot;], [&quot;owner approval&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>The owner signs off</span><span class="pb-chip human">Policy owner</span></button><p>The policy owner approves the skill through CODEOWNERS.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;new endpoint task&quot;, 1, &quot;agent&quot;], [&quot;secure-api-endpoints/SKILL.md&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>A task matches the description</span><span class="pb-chip agent">Copilot</span></button><p>Copilot sees only the skill's description until a task touches endpoints, then loads the full instructions.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;secure-api-endpoints/SKILL.md&quot;, 2, &quot;file&quot;], [&quot;diff with auth + validation&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>The policy is applied in the work</span><span class="pb-chip agent">Copilot</span></button><p>The change arrives with authorization, input validation and the error format the policy requires.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;policy v2&quot;, 0, &quot;human&quot;], [&quot;secure-api-endpoints/SKILL.md&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>The policy changes once</span><span class="pb-chip human">Policy owner</span></button><p>When the policy changes, the owner updates one file and every team's agent follows the new rule.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 7 in detail"><button type="button" role="tab" id="p7-t0" aria-controls="p7-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p7-t1" aria-controls="p7-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p7-t2" aria-controls="p7-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p7-t3" aria-controls="p7-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p7-t4" aria-controls="p7-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p7-t5" aria-controls="p7-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p7-p0" aria-labelledby="p7-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Policies such as the API security standard, the logging standard or the accessibility checklist live in documents people are expected to remember. They are applied inconsistently and enforced by reviewers, by hand and late.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Each policy with a named owner becomes a skill. Copilot applies it while the code or the spec is being written, the policy owner approves changes to the skill as they would code, and every engineer and agent picks up the new version in their next session.</p></div></div></div><div role="tabpanel" id="p7-p1" aria-labelledby="p7-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>None. <a href="{{BP}}/build/#play-6">Play 6</a> helps.</p></div><div class="pb-card agent"><h3>What you need</h3><p>One policy with a named owner and a written source of truth.</p></div></div></div><div role="tabpanel" id="p7-p2" aria-labelledby="p7-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Pick one piece of knowledge that is enforced inconsistently today: a security standard, an API design convention, an accessibility rule or a release checklist. <span class="pb-chip human who">Tech lead with the policy owner</span></div></li><li><div>Write it as a skill in .github/skills/NAME/SKILL.md with a name and description in the frontmatter. The description decides when it loads, so describe the tasks it applies to, not just the topic. Add any check script the skill should run. <span class="pb-chip human who">Engineer, from the policy owner&#x27;s source</span></div></li><li><div>Choose the distribution: the repository for team skills, a shared repository or plugin for organization-wide skills (managed with gh skill or copilot skill), and ~/.copilot/skills for personal ones. <span class="pb-chip human who">Platform team</span></div></li><li><div>Test that it triggers: ask Copilot to do the relevant task in several different ways and confirm the skill loads each time. <span class="pb-chip human who">Engineer</span></div></li><li><div>When the policy changes, change the skill through a pull request that the policy owner approves. <span class="pb-chip human who">Policy owner</span></div></li><li><div>Back any skill whose policy must hold without exception with a deterministic control: a hook (<a href="{{BP}}/build/#play-9">Play 9</a>), a required check or a ruleset (<a href="{{BP}}/deploy/#play-14">Play 14</a>). <span class="pb-chip human who">Platform engineer</span></div></li></ol></div><div role="tabpanel" id="p7-p3" aria-labelledby="p7-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/skills/secure-api-endpoints/SKILL.md (illustrative)</span><button type="button" aria-label="Copy .github/skills/secure-api-endpoints/SKILL.md (illustrative)">Copy</button></div><pre><code>---
+name: secure-api-endpoints
+description: Applies Contoso&#x27;s API security standard. Use whenever you
+  create or change an HTTP endpoint, review API code, or write an
+  OpenAPI definition.
+---
+# Secure API endpoints
+
+When you create or change an endpoint:
+1. Authentication: require the gateway-issued token; only /health may
+   be anonymous.
+2. Authorization: check the caller owns the resource (for orders, the
+   customer ID on the order) before any state change.
+3. Input: validate the body against the OpenAPI schema and reject
+   unknown fields.
+4. Audit: every state-changing endpoint emits an audit event with actor,
+   action, entity and timestamp.
+5. Data: fields marked pii in the schema never appear in logs or errors.
+
+Run scripts/check-endpoints.sh and include its output in your summary.</code></pre></div></div><div role="tabpanel" id="p7-p4" aria-labelledby="p7-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Nothing, on its own: a skill is an advisory control that makes compliance likely while the work is done. A policy that must always hold needs a hook, check or ruleset behind it; the skill makes violations rare and the deterministic control makes them close to impossible.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The skill folder and its history; session logs show when a skill was used.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Git history, agent session logs and code review comments that cite the policy.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The policy owner approves every change to the skill.</p></div></div></div><div role="tabpanel" id="p7-p5" aria-labelledby="p7-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Time from a policy change being approved to the updated skill merging</p><p class="pb-code-note">Source: The pull request on the skill folder</p></div><div><b>Lagging indicator</b><p>Review findings that cite the policy, which should fall towards zero; if they do not, the skill is not triggering or has drifted from the policy</p><p class="pb-code-note">Source: Copilot code review findings and reviewer comments</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-8">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 8</span>
+        <h2>Custom agents and subagents as specialist teammates</h2>
+        <p class="pb-lede">A general-purpose agent does everything adequately; a specialist does one thing well, with exactly the tools it needs and nothing more. Custom agents let a team define those specialists once and reuse them everywhere: a test engineer, a security reviewer, a documentation writer, a migration expert. Each is a Markdown file whose frontmatter sets its name, description, tools, model and MCP servers, and whose body (up to 30,000 characters) describes how it works. Repository agents live in .github/agents/. Organization and enterprise agents live in the agents folder of the .github-private repository, and a repository agent overrides an organization agent of the same name, which in turn overrides an enterprise one. Custom agents work in VS Code, the Copilot CLI, Copilot cloud agent and other IDEs. They can also run as subagents: a main session hands a scoped piece of work to a specialist with its own context window and gets back a result rather than a flood of intermediate detail.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-8-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">8</div><div><h3 id="play-8-h">Custom agents and subagents as specialist teammates</h3><p>Specialist agents with their own instructions and tools, and subagents that keep each task in its own context.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Engineer&quot;, &quot;human&quot;], [&quot;Agents&quot;, &quot;agent&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;test-engineer.agent.md&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Define a specialist</span><span class="pb-chip human">Engineer</span></button><p>A custom agent is a Markdown file with a name, a description, tools and instructions.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;test-engineer.agent.md&quot;, 2, &quot;file&quot;], [&quot;@test-engineer&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Choose it for the task</span><span class="pb-chip human">Engineer</span></button><p>The engineer picks the agent in VS Code, the CLI or when assigning an issue to Copilot.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;test-engineer.agent.md&quot;, 2, &quot;file&quot;], [&quot;main session&quot;, 1, &quot;agent&quot;], [&quot;subagent: edge cases&quot;, 1, &quot;agent&quot;], [&quot;subagent: fixtures&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Work is split into subagents</span><span class="pb-chip agent">Main agent</span></button><p>The main session hands parts of the task to subagents that run in their own context.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;test-engineer.agent.md&quot;, 2, &quot;file&quot;], [&quot;main session&quot;, 1, &quot;agent&quot;], [&quot;tools: read, edit, run tests&quot;, 1, &quot;gate&quot;]]" data-cap="Least privilege, per agent"><button type="button" data-pb-goto="3"><i>4</i><span>Tools are scoped</span><span class="pb-chip gate">Configuration</span></button><p>Each agent gets only the tools it needs, so a reviewer agent can read but not edit.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;test-engineer.agent.md&quot;, 2, &quot;file&quot;], [&quot;new tests&quot;, 2, &quot;file&quot;], [&quot;summary&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Results come back</span><span class="pb-chip agent">Main agent</span></button><p>The subagents return summaries, and the main session assembles the change.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;new tests&quot;, 2, &quot;file&quot;], [&quot;review&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>The engineer reviews</span><span class="pb-chip human">Engineer</span></button><p>The engineer reviews the result like any other change.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 8 in detail"><button type="button" role="tab" id="p8-t0" aria-controls="p8-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p8-t1" aria-controls="p8-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p8-t2" aria-controls="p8-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p8-t3" aria-controls="p8-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p8-t4" aria-controls="p8-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p8-t5" aria-controls="p8-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p8-p0" aria-labelledby="p8-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>One engineer works one task at a time and carries every role in their head. Specialist knowledge about security, performance or accessibility arrives late, through another team's review.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Specialist agents encode those roles. The engineer, or an orchestrating agent, hands sub-tasks to them: research the codebase, write the tests, check the security of the change, update the docs. In the Copilot CLI, /fleet runs subagents in parallel, and in VS Code the Copilot harness delegates to subagents natively.</p></div></div></div><div role="tabpanel" id="p8-p1" aria-labelledby="p8-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/build/#play-6">Play 6</a>, because every agent and subagent also reads the repository instructions.</p></div><div class="pb-card agent"><h3>What you need</h3><p>Copilot in VS Code, the Copilot CLI or the cloud agent; for organization-wide agents, a .github-private repository with a named owner.</p></div></div></div><div role="tabpanel" id="p8-p2" aria-labelledby="p8-t2" tabindex="0" hidden><ol class="pb-list"><li><div>List the jobs that recur in most tasks and suffer when the main session does them: research, verification, test writing, security review and documentation. <span class="pb-chip human who">Tech lead</span></div></li><li><div>Write one agent per job with a narrow description of when to use it, an explicit tool list and clear limits on what it must never do. Give reviewers read-only tools. <span class="pb-chip human who">Engineer</span></div></li><li><div>Check the definitions into .github/agents/ so the team shares them, and promote proven ones to the organization's .github-private repository. <span class="pb-chip human who">Tech lead and platform team</span></div></li><li><div>Use agents directly (pick the agent in VS Code, pass --agent in the CLI, or choose it when starting a cloud agent task) and as subagents from a main session. <span class="pb-chip human who">Engineers</span></div></li><li><div>Protect the definitions. Enterprise AI Controls include a push rule that blocks edits to agent files across the enterprise, so a pull request cannot quietly widen an agent's tools. <span class="pb-chip human who">Platform team</span></div></li></ol></div><div role="tabpanel" id="p8-p3" aria-labelledby="p8-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/agents/test-engineer.agent.md (illustrative)</span><button type="button" aria-label="Copy .github/agents/test-engineer.agent.md (illustrative)">Copy</button></div><pre><code>---
+name: test-engineer
+description: Writes and runs tests for a change. Use after implementation
+  to cover acceptance criteria and edge cases, or to reproduce a bug as a
+  failing test before it is fixed.
+tools: [&quot;read&quot;, &quot;search&quot;, &quot;edit&quot;, &quot;execute&quot;]
+---
+You are the test engineer for this repository.
+
+1. Read the acceptance criteria in the feature&#x27;s spec.md.
+2. Write tests that prove each criterion, plus the edge cases the spec
+   implies: invalid input, concurrency and permissions.
+3. Only edit files under tests/. Never change application code.
+4. Run the test commands from the repository instructions and report
+   which criteria are covered, which tests fail and why.</code></pre></div></div><div role="tabpanel" id="p8-p4" aria-labelledby="p8-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Each agent's tools are an explicit allowlist, so a reviewer agent cannot edit code and a test agent cannot touch production configuration; agent files are protected by CODEOWNERS and, at enterprise level, by a push rule.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Agent definitions in Git; session logs that show which agent and subagents ran and what they did.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Git history, agent session logs and enterprise audit log events for agent sessions.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The tech lead for repository agents; the platform team for organization and enterprise agents.</p></div></div></div><div role="tabpanel" id="p8-p5" aria-labelledby="p8-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Share of tasks that use a specialist agent, and concurrent sessions per engineer while review quality holds</p><p class="pb-code-note">Source: Session logs and Copilot usage metrics</p></div><div><b>Lagging indicator</b><p>Changes merged per engineer per week read alongside the rework rate, and defects in each specialist's area (for example, missing tests)</p><p class="pb-code-note">Source: Pull request history and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-9">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 9</span>
+        <h2>Hooks and a hardened agent environment</h2>
+        <p class="pb-lede">Instructions and skills are advisory; hooks are the deterministic layer behind them. A hook is a command, or an HTTPS call, that Copilot runs at a lifecycle event such as session start, before a tool runs or after it completes. A preToolUse hook can allow, deny or modify a tool call before it happens. Hooks are supported in Copilot CLI and Copilot in the cloud and are configured in .github/hooks/*.json in the repository; VS Code agent hooks are in preview with a compatible format. Administrators can also deploy machine-wide policy hooks for the CLI that users cannot disable. For the cloud agent, hooks sit alongside three other environment controls: the setup steps that prepare its toolchain, the firewall that limits its internet access, and the MCP configuration that defines which external tools it may use.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-9-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">9</div><div><h3 id="play-9-h">Hooks and a hardened agent environment</h3><p>Deterministic guardrails: hooks that run before every tool call, a firewall and an allow-list for MCP servers.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Agent&quot;, &quot;agent&quot;], [&quot;Hooks and controls&quot;, &quot;gate&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;edit db/migrations/017.sql&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>The agent tries a risky edit</span><span class="pb-chip agent">Agent</span></button><p>During a fix, the agent tries to edit a database migration.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;edit db/migrations/017.sql&quot;, 0, &quot;agent&quot;], [&quot;protect-paths.sh&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>A preToolUse hook runs</span><span class="pb-chip gate">Hook</span></button><p>Hooks configured in <span class="pb-file">.github/hooks/protect-paths.json</span> run before each tool call.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;edit db/migrations/017.sql&quot;, 0, &quot;old&quot;], [&quot;deny: migrations need a person&quot;, 1, &quot;gate&quot;]]" data-cap="permissionDecision: deny"><button type="button" data-pb-goto="2"><i>3</i><span>Denied, with a reason</span><span class="pb-chip gate">Hook</span></button><p>The hook returns deny and explains that migrations need a person.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;open question in PR&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>The agent adjusts</span><span class="pb-chip agent">Agent</span></button><p>It leaves the migration alone and raises an open question in the pull request instead.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;fetch unknown host&quot;, 0, &quot;old&quot;], [&quot;blocked by firewall&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>The firewall holds</span><span class="pb-chip gate">Firewall</span></button><p>The cloud agent's firewall allows only listed hosts, so an unexpected download is blocked.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;protect-paths.json&quot;, 2, &quot;file&quot;], [&quot;MCP allow-list&quot;, 2, &quot;file&quot;], [&quot;allowed servers only&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Guardrails live in Git</span><span class="pb-chip human">Platform team</span></button><p>Hooks, the firewall list and the MCP allow-list are reviewed and versioned like code.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 9 in detail"><button type="button" role="tab" id="p9-t0" aria-controls="p9-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p9-t1" aria-controls="p9-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p9-t2" aria-controls="p9-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p9-t3" aria-controls="p9-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p9-t4" aria-controls="p9-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p9-t5" aria-controls="p9-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p9-p0" aria-labelledby="p9-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Guardrails are habits: do not edit generated code, do not commit secrets, run the formatter, never touch the payments schema without a change ticket. Reviewers enforce them after the fact, when they notice.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Guardrails run as code at the moment the agent acts. A hook blocks an edit to a protected path and tells the agent why; another runs the formatter after every edit so drift never accumulates; the firewall stops the agent reaching hosts it should not; and the MCP configuration limits which tools exist at all.</p></div></div></div><div role="tabpanel" id="p9-p1" aria-labelledby="p9-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>None.</p></div><div class="pb-card agent"><h3>What you need</h3><p>A list of the actions that must never happen without approval and the protected paths in each repository, plus repository admin access to the Copilot settings for the firewall and MCP configuration.</p></div></div></div><div role="tabpanel" id="p9-p2" aria-labelledby="p9-t2" tabindex="0" hidden><ol class="pb-list"><li><div>List the build-time rules that must hold without exception: protected paths (generated code, frozen packages, migrations, workflow files), forbidden commands, and secrets that must never enter the diff. <span class="pb-chip human who">Tech lead with security</span></div></li><li><div>Express each rule as a preToolUse hook that inspects the tool name and arguments and returns allow or deny with a reason the agent can act on. Keep hooks fast and scoped; heavier checks belong in CI. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Commit hooks in .github/hooks/ under CODEOWNERS protection. For the CLI, deploy non-negotiable rules as policy hooks that users cannot switch off, and use managed settings to allow only managed hooks where required. <span class="pb-chip human who">Platform team</span></div></li><li><div>Prepare the cloud agent's environment in copilot-setup-steps.yml so it can build and test (<a href="{{BP}}/test/#play-11">Play 11</a>), keep the firewall on with the recommended allowlist, and add only the hosts each repository needs. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Configure MCP servers for the cloud agent in the repository's Copilot settings with an explicit tools list for each server, and store any secrets as Copilot environment secrets prefixed COPILOT_MCP_. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Design for the failure modes. A preToolUse command hook that errors or denies blocks the tool call, but one that times out lets the call proceed, so set realistic timeouts and test hooks like code. <span class="pb-chip human who">Platform engineer</span></div></li></ol></div><div role="tabpanel" id="p9-p3" aria-labelledby="p9-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/hooks/protect-paths.json</span><button type="button" aria-label="Copy .github/hooks/protect-paths.json">Copy</button></div><pre><code>{
+  &quot;version&quot;: 1,
+  &quot;hooks&quot;: {
+    &quot;preToolUse&quot;: [
+      {
+        &quot;type&quot;: &quot;command&quot;,
+        &quot;bash&quot;: &quot;./.github/hooks/scripts/protect-paths.sh&quot;,
+        &quot;timeoutSec&quot;: 10
+      }
+    ]
+  }
+}</code></pre></div><div class="pb-code"><div class="pb-code-h"><span>.github/hooks/scripts/protect-paths.sh (illustrative)</span><button type="button" aria-label="Copy .github/hooks/scripts/protect-paths.sh (illustrative)">Copy</button></div><pre><code>#!/usr/bin/env bash
+# Deny agent edits to generated code, migrations and workflow files.
+input=$(cat)
+tool=$(echo &quot;$input&quot; | jq -r &#x27;.toolName&#x27;)
+args=$(echo &quot;$input&quot; | jq -c &#x27;.toolArgs&#x27;)
+
+if [[ &quot;$tool&quot; == &quot;edit&quot; || &quot;$tool&quot; == &quot;create&quot; ]] &amp;&amp;
+   echo &quot;$args&quot; | grep -Eq &#x27;contracts/generated/|src/Migrations/|\.github/workflows/&#x27;; then
+  echo &#x27;{&quot;permissionDecision&quot;:&quot;deny&quot;,&quot;permissionDecisionReason&quot;:&quot;Protected path: generated code, migrations and workflows need a human-authored change with an approved change ticket.&quot;}&#x27;
+  exit 0
+fi
+echo &#x27;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#x27;</code></pre></div></div><div role="tabpanel" id="p9-p4" aria-labelledby="p9-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Protected paths, forbidden commands and network boundaries, applied to every agent action in every session for everyone. Under the cloud agent a hook that answers "ask" is treated as "deny", because nobody is there to answer.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Hook decisions and their reasons in the session log; blocked network requests reported by the cloud agent.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Agent session logs and the Git history of the hooks, setup steps and settings.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The platform team owns hooks and policy hooks, repository admins own firewall and MCP settings, and security approves changes to either.</p></div></div></div><div role="tabpanel" id="p9-p5" aria-labelledby="p9-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Hook denials per week by rule; a falling trend for one rule means the matching skill or instruction is working</p><p class="pb-code-note">Source: Session logs</p></div><div><b>Lagging indicator</b><p>Guardrail violations that reach review or production, before and after hooks</p><p class="pb-code-note">Source: Code review findings and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-10">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 10</span>
+        <h2>Delegate to Copilot cloud agent and work in parallel</h2>
+        <p class="pb-lede">Once instructions, guardrails and a feedback loop are in place, the engineer's job shifts from writing each change to directing several streams of work. Copilot cloud agent is the main vehicle. Assign an issue to Copilot, start a task from the repository's Agents tab or github.com/copilot, delegate from the CLI with /delegate, or start work from Microsoft Teams, Slack, Azure Boards, Jira or Linear. The agent researches the repository, plans, implements on its own copilot/ branch, runs tests and security checks, and opens a draft pull request, recording everything in a session log. Locally, the Copilot CLI and VS Code run parallel sessions in separate Git worktrees so they do not collide. Third-party agents (Anthropic Claude and OpenAI Codex) can run in the same experience in public preview, so teams can compare agents on the same work under the same controls.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-10-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">10</div><div><h3 id="play-10-h">Delegate to Copilot cloud agent and work in parallel</h3><p>Hand well-specified issues to Copilot cloud agent and steer several streams of work at once.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Engineer&quot;, &quot;human&quot;], [&quot;Copilot cloud agent&quot;, &quot;agent&quot;], [&quot;GitHub&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;Issue #1911&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Write the issue for delegation</span><span class="pb-chip human">Engineer</span></button><p>Clear scope, acceptance criteria and links to the spec and plan.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;Issue #1911&quot;, 1, &quot;file&quot;], [&quot;assigned to Copilot&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Assign it to Copilot</span><span class="pb-chip human">Engineer</span></button><p>Assign from the issue, the Agents tab, VS Code or <code>/delegate</code> in the CLI, and pick a custom agent if one fits.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;Issue #1911&quot;, 2, &quot;file&quot;], [&quot;copilot/order-cancel&quot;, 1, &quot;file&quot;], [&quot;tests run&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>It works in its own environment</span><span class="pb-chip agent">Copilot</span></button><p>It researches, plans and edits on a <code>copilot/</code> branch, running tests in a GitHub Actions environment.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;Issue #1911&quot;, 2, &quot;file&quot;], [&quot;Draft PR #1920&quot;, 2, &quot;file&quot;], [&quot;security checks&quot;, 2, &quot;gate&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>A draft pull request</span><span class="pb-chip agent">Copilot</span></button><p>The draft arrives with a session log. Code scanning, secret scanning and dependency checks have already run.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;Draft PR #1920&quot;, 2, &quot;file&quot;], [&quot;@copilot comment&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Steer in the pull request</span><span class="pb-chip human">Engineer</span></button><p>Mention @copilot in a review comment and it pushes fixes to the same branch.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;PR #1920&quot;, 2, &quot;file&quot;], [&quot;approved by another person&quot;, 0, &quot;gate&quot;]]" data-cap="Separation of duties is built in"><button type="button" data-pb-goto="5"><i>6</i><span>A person approves and merges</span><span class="pb-chip human">Reviewer</span></button><p>The agent cannot approve or merge its own pull request, and the person who asked for it cannot be the approver.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 10 in detail"><button type="button" role="tab" id="p10-t0" aria-controls="p10-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p10-t1" aria-controls="p10-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p10-t2" aria-controls="p10-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p10-t3" aria-controls="p10-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p10-t4" aria-controls="p10-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p10-t5" aria-controls="p10-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p10-p0" aria-labelledby="p10-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>One engineer works one task at a time and spends much of the day waiting for builds, tests and reviewers. Switching tasks while waiting is possible but tiring, so few people do it.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>The engineer runs several sessions at once, each on its own branch or worktree, and spends their time steering and reviewing. Routine, well-specified issues go straight to the cloud agent; harder ones run interactively with the engineer in the loop.</p></div></div></div><div role="tabpanel" id="p10-p1" aria-labelledby="p10-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/build/#play-6">Play 6</a>, because every session reads the instructions, and <a href="{{BP}}/test/#play-11">Play 11</a>, because sessions that can verify their own work need far less supervision. <a href="{{BP}}/build/#play-9">Play 9</a> helps.</p></div><div class="pb-card agent"><h3>What you need</h3><p>Copilot cloud agent enabled by policy for the organization and repository, copilot-setup-steps.yml on the default branch, and issues written with clear acceptance criteria.</p></div></div></div><div role="tabpanel" id="p10-p2" aria-labelledby="p10-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Use the plan (<a href="{{BP}}/build/#play-5">Play 5</a>) to split the work into tasks that touch different files. Tasks that share files run one after another in a single session. <span class="pb-chip human who">Engineer</span></div></li><li><div>Delegate well-specified tasks: assign the issue to Copilot, add a prompt with any extra guidance and choose a custom agent if one fits. Copilot does not see comments added after assignment, so put everything it needs in the issue or the prompt. <span class="pb-chip human who">Engineer</span></div></li><li><div>Run interactive work in parallel locally, with one worktree per task in the CLI (--worktree) or in VS Code. Start with two or three streams and add more only while review keeps up. <span class="pb-chip human who">Engineer</span></div></li><li><div>Steer through the pull request: mention @copilot in review comments to have it push fixes to the same branch, and read the session log to see what it did and why. <span class="pb-chip human who">Engineer</span></div></li><li><div>Approve workflow runs on Copilot's pull requests deliberately. By default Actions workflows do not run on them until someone with write access approves, which stops an agent change from running code with your secrets unseen. <span class="pb-chip human who">Engineer</span></div></li><li><div>When the pull request is ready, mark it ready for review; another person approves and merges it. <span class="pb-chip human who">Engineer and reviewer</span></div></li></ol></div><div role="tabpanel" id="p10-p3" aria-labelledby="p10-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>An issue written for delegation (illustrative)</span><button type="button" aria-label="Copy An issue written for delegation (illustrative)">Copy</button></div><pre><code>Title: Add cancellation guard to the order state machine (spec 042, T07)
+
+Context: specs/042-order-cancellation/spec.md and plan.md
+
+Do:
+- Add a Cancelled state; allow the transition only from Placed and Paid.
+- Reject cancellation once the order is ReleasedToWarehouse (409).
+- Unit tests for all five source states and the concurrency race.
+
+Done when:
+- dotnet test tests/Unit passes and covers the five states.
+- No changes outside src/Domain/Orders and tests/Unit/Orders.</code></pre></div></div><div role="tabpanel" id="p10-p4" aria-labelledby="p10-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>The cloud agent pushes only to copilot/ branches and cannot mark its pull request ready, approve it or merge it; the requester cannot approve it; pull requests opened under Copilot's own identity (for example from a Teams channel) need one more approval than the ruleset requires. Only people with write access can trigger the agent, and hidden characters and HTML comments are filtered from what it reads.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The session log, the draft pull request, the commits (authored by Copilot with the requester as co-author) and the check runs.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Pull request history, session logs, and enterprise audit log events for agent sessions (filter on actor:Copilot).</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>A human reviewer through branch protection, informed by the evidence.</p></div></div></div><div role="tabpanel" id="p10-p5" aria-labelledby="p10-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Cloud agent pull requests created and merged per repository, and active cloud agent users</p><p class="pb-code-note">Source: Copilot usage metrics API (per-repository reports)</p></div><div><b>Lagging indicator</b><p>Changes merged per engineer per week read alongside rework and change failure rate</p><p class="pb-code-note">Source: Pull request history, deployment and incident data</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section dark" id="handoff">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">What it hands on</span><h2>Into Stage 4: Test</h2></div>
+      <div class="pb-hand">
+        <div class="pb-hand-col"><small>The artifact</small><p>A pull request with the change, its tests and a link to <span class="pb-file">plan.md</span></p></div>
+        <svg viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+        <div class="pb-hand-col"><small>The trigger</small><p>Opening the pull request starts the test and review loop.</p><a class="pb-btn primary" href="{{BP}}/test/">Go to Stage 4: Test</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="takeaways">
+    <div class="pb-wrap"><div class="pb-takeaways pb-reveal"><h3>Key takeaways</h3><ul><li>Plan before code: an accepted <span class="pb-file">plan.md</span> is the contract for the work.</li><li>Start with the repository instructions file. Nearly every other play builds on it.</li><li>Skills and instructions make the right behavior likely. Hooks make the wrong behavior hard.</li><li>The agent that wrote a change never approves it, and GitHub enforces that.</li><li>Start with two or three parallel streams and add more only while review keeps up.</li></ul></div></div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+
+</body>
+</html>

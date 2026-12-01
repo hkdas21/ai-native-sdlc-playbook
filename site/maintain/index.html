@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>Stage 6: Maintain | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="Stage 6 of the AI-native SDLC on GitHub: Azure SRE Agent closes the loop, continuous security with autofix, and Continuous AI for upkeep.">
+<meta property="og:title" content="Stage 6: Maintain">
+<meta property="og:description" content="Stage 6 of the AI-native SDLC on GitHub: Azure SRE Agent closes the loop, continuous security with autofix, and Continuous AI for upkeep.">
+<meta property="og:type" content="website">
+<style>
+
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">Stage 6 of 6</span>
+        <h1>Stage 6: Maintain</h1>
+        <p class="lead">Three plays. Production signals, security findings and upkeep feed straight back into planning.</p>
+        <nav class="pb-index" aria-label="Plays in this stage"><a href="#play-16"><b>16</b>Close the loop with Azure SRE Agent</a><a href="#play-17"><b>17</b>Continuous security with scheduled scans and agentic autofix</a><a href="#play-18"><b>18</b>Continuous AI for upkeep and on-call</a></nav>
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section" id="shift">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">The shift</span>
+        <h2>From watching dashboards to closing the loop</h2>
+        <div class="pb-legend"><span class="pb-chip human">A person decides</span><span class="pb-chip agent">Copilot or an agent works</span><span class="pb-chip gate">A gate or check</span><span class="pb-file">committed-artifact.md</span><span class="pb-chip old">The traditional way</span></div>
+      </div>
+      <div class="pb-shift">
+        <div class="old pb-reveal"><h3>Traditional</h3><ul><li>People watch dashboards and notice problems late.</li><li>Security findings pile up in a backlog.</li><li>Upkeep waits for a quiet sprint.</li></ul></div>
+        <div class="arrow pb-reveal d1" aria-hidden="true">&#8594;</div>
+        <div class="new pb-reveal d2"><h3>AI-native on GitHub</h3><ul><li>Azure SRE Agent investigates alerts and files intent issues with evidence.</li><li>Copilot proposes fixes for security alerts, in campaigns with deadlines.</li><li>Agentic workflows keep docs, tests and dependencies current.</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="who">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Who does what</span><h2>The people and agents in this stage</h2></div>
+      <div class="pb-grid four"><div class="pb-card human pb-reveal d1"><span class="pb-chip human">Person</span><h3>Service owner</h3><p>Picks the metric and its baseline, and sets the response tiers.</p></div><div class="pb-card human pb-reveal d2"><span class="pb-chip human">Person</span><h3>On-call engineer</h3><p>Approves actions and triages the queue daily.</p></div><div class="pb-card human pb-reveal d3"><span class="pb-chip human">Person</span><h3>Security lead</h3><p>Runs campaigns and owns dismissals.</p></div><div class="pb-card agent pb-reveal d4"><span class="pb-chip agent">Agent</span><h3>Azure SRE Agent and Copilot</h3><p>Investigate, propose fixes and file issues.</p></div></div>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-16">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 16</span>
+        <h2>Close the loop with Azure SRE Agent</h2>
+        <p class="pb-lede">Every stage so far has started with a person. This stage changes that: production signals invoke agents directly, and what they find comes back into the lifecycle as a new intent issue. On Azure, Azure SRE Agent (generally available since March 2026) is the operational half of the loop. It connects to Azure Monitor, Application Insights and Log Analytics, receives incidents from Azure Monitor alerts, PagerDuty or ServiceNow, gathers context, identifies probable causes and proposes mitigations or, where configured, carries them out. Each incident response plan sets an autonomy level: in Review mode every proposed action needs approval, while Autonomous mode, the default, acts within the permissions the agent has been given. Through its GitHub connector the agent creates issues with labels and assignees and can trigger GitHub Actions workflows, such as a rehearsed rollback. An issue it opens can be assigned to Copilot like any other, so a diagnosed code defect becomes a draft pull request that goes through the normal review gate.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-16-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">16</div><div><h3 id="play-16-h">Close the loop with Azure SRE Agent</h3><p>Production signals write the next intent: Azure SRE Agent investigates, proposes and files the issue.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Production on Azure&quot;, &quot;gate&quot;], [&quot;Azure SRE Agent&quot;, &quot;agent&quot;], [&quot;On-call and GitHub&quot;, &quot;human&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;latency alert&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>A metric breaches its baseline</span><span class="pb-chip gate">Alert</span></button><p>p95 checkout latency moves outside its normal band after a deployment.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;latency alert&quot;, 0, &quot;gate&quot;], [&quot;logs, metrics, deploys&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>The agent investigates</span><span class="pb-chip agent">Azure SRE Agent</span></button><p>It correlates the alert with logs, metrics and the most recent deployment.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;latency alert&quot;, 0, &quot;gate&quot;], [&quot;proposed: roll back&quot;, 1, &quot;agent&quot;]]" data-cap="Review mode: a person approves each action"><button type="button" data-pb-goto="2"><i>3</i><span>It proposes an action</span><span class="pb-chip agent">Azure SRE Agent</span></button><p>In Review mode it proposes a rollback and waits for a person.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;approved&quot;, 2, &quot;human&quot;], [&quot;rolled back&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>On-call approves</span><span class="pb-chip human">On-call engineer</span></button><p>The on-call engineer approves, and the rehearsed rollback workflow runs.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;rolled back&quot;, 0, &quot;gate&quot;], [&quot;Issue #1950&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>An intent issue with evidence</span><span class="pb-chip agent">Azure SRE Agent</span></button><p>Through the GitHub connector it opens an issue in the intent format: anomaly, evidence, suspected change.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;Issue #1950&quot;, 2, &quot;file&quot;], [&quot;intent.md&quot;, 2, &quot;file&quot;], [&quot;back to Stage 1&quot;, 2, &quot;gate&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Back to Plan</span><span class="pb-chip human">On-call engineer</span></button><p>The on-call engineer triages it: fix now, schedule or dismiss. The next intent starts from production evidence.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 16 in detail"><button type="button" role="tab" id="p16-t0" aria-controls="p16-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p16-t1" aria-controls="p16-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p16-t2" aria-controls="p16-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p16-t3" aria-controls="p16-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p16-t4" aria-controls="p16-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p16-t5" aria-controls="p16-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p16-p0" aria-labelledby="p16-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Maintenance is reactive. An alert pages someone at 3 a.m. and can be missed, tickets wait in a backlog, and post-incident actions often never reach the codebase because the next fire starts first.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>A breached threshold, a ticket, a channel message or a schedule invokes an agent with nobody in the invocation path. The agent diagnoses, acts only through gated routes (a rollback workflow, a pull request, an issue) and writes what it finds as an intent issue in the Stage 1 format. People triage and review that work; they no longer have to start it.</p></div></div></div><div role="tabpanel" id="p16-p1" aria-labelledby="p16-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/plan/#play-1">Play 1</a>, which gives findings a structured format; Plays <a href="{{BP}}/deploy/#play-13">13</a> and <a href="{{BP}}/deploy/#play-14">14</a>, the review and deployment gates its fixes must pass; and <a href="{{BP}}/deploy/#play-15">Play 15</a>, a rehearsed rollback.</p></div><div class="pb-card agent"><h3>What you need</h3><p>Azure SRE Agent with read access to the resource groups it watches; Azure Monitor alert rules on metrics with stable baselines; the GitHub connector configured for the product repositories (GitHub Enterprise Cloud with data residency needs your own GitHub App); and a named service owner.</p></div></div></div><div role="tabpanel" id="p16-p2" aria-labelledby="p16-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Pick one metric with a stable baseline, such as the post-deployment 5xx rate, p95 checkout latency or CI failure rate, and define alert rules that catch slow drift as well as spikes. Keep detection deterministic and version-controlled. <span class="pb-chip human who">Service owner</span></div></li><li><div>Define response tiers by severity: log only; diagnose read-only and post findings; propose a fix or trigger a pre-approved runbook. Start every incident response plan in Review mode and move to Autonomous only for actions that are proven and reversible. <span class="pb-chip human who">Service owner with SRE</span></div></li><li><div>Give the agent least-privilege access: reader roles for diagnosis and only the specific actions its runbooks need, using allow, ask and deny rules on individual tools, and agent hooks to call external approval workflows. <span class="pb-chip human who">Platform team</span></div></li><li><div>Connect GitHub: have the agent open an intent issue for each diagnosed defect (anomaly, evidence, suspected change, proposed outcome, open questions) and trigger the rollback workflow when a deployment correlates with the breach. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Triage the queue daily: fix now (assign to Copilot or an engineer), schedule, or dismiss with a reason. Dismissals tune the thresholds, and each fix adds an eval case (<a href="{{BP}}/test/#play-12">Play 12</a>). <span class="pb-chip human who">On-call engineer</span></div></li><li><div>Close incidents where they were handled: the agent confirms the metric is back at baseline and the post-incident summary is committed as a file that future investigations can read. <span class="pb-chip human who">On-call engineer</span></div></li></ol></div><div role="tabpanel" id="p16-p3" aria-labelledby="p16-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>Response tiers for the checkout service, kept in the repository as the team&#x27;s policy (illustrative; Azure SRE Agent holds incident response plans in its own configuration)</span><button type="button" aria-label="Copy Response tiers for the checkout service, kept in the repository as the team&#x27;s policy (illustrative; Azure SRE Agent holds incident response plans in its own configuration)">Copy</button></div><pre><code>service: checkout
+metric: http_5xx_rate
+detection: azure-monitor-dynamic-threshold   # deterministic, no model
+tiers:
+  sev3:
+    action: log
+  sev2:
+    action: diagnose          # read-only; posts findings to the incident
+    autonomy: review
+  sev1:
+    action: mitigate
+    allowed: [workflow:rollback.yml, issue:create]
+    autonomy: review          # a person approves each action
+on_diagnosis:
+  create_issue:
+    repo: contoso/order-service
+    labels: [intent, incident, needs-triage]
+    template: intent          # the Stage 1 format</code></pre></div></div><div role="tabpanel" id="p16-p4" aria-labelledby="p16-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Tier boundaries and autonomy levels set in the agent's incident response plans and permissions; production changes only through pre-approved runbooks or the normal pull request and environment gates.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The incident thread with the agent's diagnosis, actions and approvals; the intent issue; the fix pull request; the post-incident summary.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Azure SRE Agent incident history, the Azure activity log, GitHub issue and pull request history, and Actions logs for any workflow it triggered.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The service owner triages findings and approves runbooks in advance; code fixes go through code owner review, and production changes through environment reviewers.</p></div></div></div><div role="tabpanel" id="p16-p5" aria-labelledby="p16-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Time from threshold breach to an intent issue in the triage queue, against the old time from incident to post-incident action</p><p class="pb-code-note">Source: Alert and issue timestamps</p></div><div><b>Lagging indicator</b><p>Share of findings that become merged fixes, time to mitigate, and repeat incidents of the same class, which should fall as eval cases accumulate</p><p class="pb-code-note">Source: SRE Agent incident history, pull requests and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-17">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 17</span>
+        <h2>Continuous security with scheduled scans and agentic autofix</h2>
+        <p class="pb-lede">A security scan is a statement about a codebase at one point in time, and it goes stale in two ways: the code changes every week, and better analysis finds problems that earlier scans missed. The AI-native answer is to scan continuously, fix through agents, and send every fix through the same gates as any other change. GitHub Code Security runs CodeQL on pushes, pull requests and a schedule. Copilot Autofix suggests a fix for each code scanning alert, and with agentic autofix you assign alerts to Copilot, which validates a fix and opens a draft pull request. In a security campaign, a security team can select up to 25 alerts and assign them to Copilot together, which produces one session and one pull request. GitHub Secret Protection keeps credentials out of the code with push protection and scanning, and Dependabot keeps dependencies current.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-17-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">17</div><div><h3 id="play-17-h">Continuous security with scheduled scans and agentic autofix</h3><p>Scheduled scans find the problems, Copilot proposes the fixes, and the normal gates decide what merges.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Code scanning&quot;, &quot;gate&quot;], [&quot;Copilot&quot;, &quot;agent&quot;], [&quot;Security and code owners&quot;, &quot;human&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;open alerts&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Scans run everywhere</span><span class="pb-chip gate">Security configuration</span></button><p>CodeQL default setup, secret scanning with push protection and Dependabot run across the organization.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;open alerts&quot;, 0, &quot;gate&quot;], [&quot;security campaign&quot;, 2, &quot;human&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>A campaign is created</span><span class="pb-chip human">Security lead</span></button><p>Related alerts are grouped into a security campaign with a deadline.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;security campaign&quot;, 2, &quot;human&quot;], [&quot;fix suggestions&quot;, 1, &quot;agent&quot;], [&quot;fix PRs&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Copilot proposes fixes</span><span class="pb-chip agent">Copilot</span></button><p>Copilot Autofix suggests a fix for each alert, or batches are assigned to Copilot for an agentic fix.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;fix PRs&quot;, 0, &quot;file&quot;], [&quot;review + checks&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>Same gates as any change</span><span class="pb-chip gate">Rulesets</span></button><p>Fix pull requests go through code owner review and the required checks.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;dismissed with reason&quot;, 2, &quot;human&quot;], [&quot;alerts closing&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Decide what is not a fix</span><span class="pb-chip human">Code owners</span></button><p>Findings that are not real are dismissed with a reason, so they do not come back as new.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;custom query&quot;, 2, &quot;file&quot;], [&quot;merge blocked on new high alerts&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Keep the class covered</span><span class="pb-chip human">Security engineer</span></button><p>A new eval case or custom query keeps that vulnerability class covered.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 17 in detail"><button type="button" role="tab" id="p17-t0" aria-controls="p17-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p17-t1" aria-controls="p17-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p17-t2" aria-controls="p17-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p17-t3" aria-controls="p17-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p17-t4" aria-controls="p17-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p17-t5" aria-controls="p17-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p17-p0" aria-labelledby="p17-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Security scanning is an event before a release or an audit. The report goes into a tracker and the backlog is worked down by hand until the next event, while code written in between is covered only by whatever review caught.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Scanning is continuous, and findings are handled like a breached threshold: a fix that fits in one pull request goes to Copilot and through the review gate, and anything larger becomes an intent issue. Coverage is dated from the last run, not the first.</p></div></div></div><div role="tabpanel" id="p17-p1" aria-labelledby="p17-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>Plays <a href="{{BP}}/deploy/#play-13">13</a> and <a href="{{BP}}/deploy/#play-14">14</a>, so that fixes pass review like any other change, and <a href="{{BP}}/plan/#play-1">Play 1</a> for findings too large for one pull request.</p></div><div class="pb-card agent"><h3>What you need</h3><p>GitHub Code Security and GitHub Secret Protection (or their Azure DevOps editions for Azure Repos); CodeQL default setup across repositories; and agentic autofix enabled, which consumes Code Security AI credits and Actions minutes and is not available to Enterprise Managed Users.</p></div></div></div><div role="tabpanel" id="p17-p2" aria-labelledby="p17-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Enable CodeQL default setup, secret scanning with push protection and Dependabot across the organization through security configurations, starting with the most critical repositories. <span class="pb-chip human who">Security lead</span></div></li><li><div>Treat the first full scan as the baseline. Expect findings in code previously considered clean, and organize them by repository and owning team. <span class="pb-chip human who">Security lead</span></div></li><li><div>For each new alert, review the Copilot Autofix suggestion or assign the alert to Copilot for an agentic fix; either way the fix arrives as a pull request through the review gate. <span class="pb-chip human who">Code owners</span></div></li><li><div>Burn down the backlog with security campaigns: group related alerts, set a deadline and assign batches of up to 25 alerts to Copilot. <span class="pb-chip human who">Security lead</span></div></li><li><div>Dismiss with a reason, so the decision is recorded and the finding does not return as new, and write anything systemic, such as a repeated pattern or an architectural weakness, as an intent issue. <span class="pb-chip human who">Security lead and code owners</span></div></li><li><div>When a fix ships, add an eval case or a custom CodeQL query for the vulnerability class so it stays covered, and block merges on new alerts above the agreed severity. <span class="pb-chip human who">Security engineer</span></div></li></ol></div><div role="tabpanel" id="p17-p3" aria-labelledby="p17-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>A security campaign brief (illustrative)</span><button type="button" aria-label="Copy A security campaign brief (illustrative)">Copy</button></div><pre><code>Campaign: SQL injection in legacy reporting (Q1 2027)
+Scope: 23 open CodeQL alerts (js/sql-injection, cs/sql-injection)
+       across 6 repositories owned by the Reporting team
+Due: 2027-02-15
+Approach:
+- Assign alerts to Copilot in batches, one batch per repository.
+- Every fix uses parameterized queries through ReportingDb;
+  no string concatenation of user input.
+- Code owners review every pull request; security also reviews any
+  change to ReportingDb itself.
+Done when: no open alerts in scope, and new alerts from these rules
+block merge.</code></pre></div></div><div role="tabpanel" id="p17-p4" aria-labelledby="p17-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Fixes reach production only through pull requests, rulesets and environments; the agent that proposed a fix cannot approve it; merges are blocked on alerts above the agreed severity; push protection stops secrets before they land.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Alert history with each fix, dismissal and reason; Autofix and agent pull requests; campaign progress.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>The repository Security and quality tab, the organization security overview, pull request history and the audit log.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>Code owners approve fixes; the security lead approves dismissals and accepted risks.</p></div></div></div><div role="tabpanel" id="p17-p5" aria-labelledby="p17-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Share of repositories with CodeQL and push protection enabled, and time from alert to fix pull request</p><p class="pb-code-note">Source: Security overview and pull request metadata</p></div><div><b>Lagging indicator</b><p>Mean time to remediate, open critical and high alerts over time, and vulnerabilities found in production or by external report</p><p class="pb-code-note">Source: Security overview and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-18">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 18</span>
+        <h2>Continuous AI for upkeep and on-call</h2>
+        <p class="pb-lede">Much of the work that keeps software healthy is never urgent enough to schedule: documentation that drifts from the code, test coverage that erodes, dependencies that fall behind, duplicated code, small bugs that sit in the backlog and framework upgrades that wait for a quiet quarter. GitHub's answer is Continuous AI: scheduled or event-triggered agents that complement CI and CD by doing this upkeep all the time, under the same read-only defaults, safe outputs and review gates as any other agentic workflow. For larger upgrades, GitHub Copilot modernization assesses, plans and upgrades Java, .NET and C++ applications and helps migrate them to Azure. Requests and incidents also increasingly arrive through chat. With Copilot in Microsoft Teams and Slack, anyone with write access can start a cloud agent session from the conversation to investigate, plan, and open an issue or a pull request, so the conversation, the diagnosis and the fix stay linked.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-18-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">18</div><div><h3 id="play-18-h">Continuous AI for upkeep and on-call</h3><p>Agentic workflows keep docs, tests and dependencies current, and Copilot joins the on-call channel.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Agentic workflows&quot;, &quot;agent&quot;], [&quot;Draft pull requests&quot;, &quot;file&quot;], [&quot;People&quot;, &quot;human&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;weekly-docs-drift.md&quot;, 0, &quot;agent&quot;], [&quot;drift report&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Reporting first</span><span class="pb-chip agent">Agentic workflow</span></button><p>A daily repository status issue and a weekly documentation drift report change nothing, and build trust.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;test improver&quot;, 0, &quot;agent&quot;], [&quot;docs updater&quot;, 0, &quot;agent&quot;], [&quot;draft PR: tests&quot;, 1, &quot;file&quot;], [&quot;draft PR: docs&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Then proposals</span><span class="pb-chip agent">Agentic workflow</span></button><p>A test improver and a documentation updater open draft pull requests.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;draft PR: tests&quot;, 1, &quot;file&quot;], [&quot;draft PR: docs&quot;, 1, &quot;file&quot;], [&quot;budgets&quot;, 2, &quot;gate&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Budgets and noise limits</span><span class="pb-chip human">Tech lead</span></button><p>Each workflow has AI credit limits and a cap on open pull requests. Noisy workflows are retired.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;upgrade PR&quot;, 1, &quot;file&quot;], [&quot;assess, plan, upgrade&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>Modernize with Copilot</span><span class="pb-chip human">Engineer</span></button><p>Framework upgrades run through GitHub Copilot modernization: assess, plan, upgrade.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;upgrade PR&quot;, 1, &quot;file&quot;], [&quot;PR from Teams&quot;, 1, &quot;file&quot;], [&quot;+1 approval&quot;, 2, &quot;gate&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Copilot in the on-call channel</span><span class="pb-chip human">On-call</span></button><p>From Teams or Slack, on-call can ask Copilot to start a fix. Those pull requests need the extra approval.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;merged&quot;, 2, &quot;gate&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>People decide what merges</span><span class="pb-chip human">Reviewers</span></button><p>Upkeep is measured by outcomes, such as documentation accuracy and dependency age.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 18 in detail"><button type="button" role="tab" id="p18-t0" aria-controls="p18-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p18-t1" aria-controls="p18-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p18-t2" aria-controls="p18-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p18-t3" aria-controls="p18-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p18-t4" aria-controls="p18-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p18-t5" aria-controls="p18-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p18-p0" aria-labelledby="p18-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Upkeep happens in occasional clean-up sprints, if at all, and framework upgrades become projects. Requests made in chat and incident threads are copied into tickets by hand, losing context on the way.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>A small fleet of scheduled agentic workflows keeps documentation current, improves tests, reports on repository health and fixes small, well-understood issues, each delivering pull requests or issues for people to review. Upgrades run as assisted modernization. Requests in Teams or Slack become agent sessions with the thread attached.</p></div></div></div><div role="tabpanel" id="p18-p1" aria-labelledby="p18-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/build/#play-10">Play 10</a> for delegation to the cloud agent, and Plays <a href="{{BP}}/deploy/#play-13">13</a> and <a href="{{BP}}/deploy/#play-14">14</a> for the gates.</p></div><div class="pb-card agent"><h3>What you need</h3><p>GitHub Agentic Workflows with an AI credit budget per workflow; the GitHub Copilot app for Microsoft Teams or Slack, installed and connected to the organization; and GitHub Copilot modernization in VS Code or Visual Studio for upgrades.</p></div></div></div><div role="tabpanel" id="p18-p2" aria-labelledby="p18-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Start with reporting-only workflows, such as a daily repository status issue and a weekly documentation drift report. They build trust without changing anything. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Add workflows that propose changes through draft pull requests: a test improver that adds focused tests where coverage is weakest, and a documentation updater that keeps docs in step with recent code changes. <span class="pb-chip human who">Platform engineer with tech leads</span></div></li><li><div>Set budgets and noise limits for each workflow (AI credits per run and per day, and a cap on open pull requests) and review the output weekly. Retire workflows whose pull requests rarely merge. <span class="pb-chip human who">Tech lead</span></div></li><li><div>Run framework and runtime upgrades with GitHub Copilot modernization (assess, plan, upgrade) and send the result through the normal review gate. <span class="pb-chip human who">Engineer</span></div></li><li><div>Connect Copilot to Teams or Slack for on-call and support channels. Pull requests started from a channel are created under Copilot's own identity and need the extra approval from <a href="{{BP}}/deploy/#play-14">Play 14</a>, and guests and outside collaborators cannot start or steer sessions. <span class="pb-chip human who">Platform team</span></div></li><li><div>Measure upkeep by outcomes (documentation accuracy, coverage, dependency age) rather than activity, and keep the human decision on what merges. <span class="pb-chip human who">Engineering manager</span></div></li></ol></div><div role="tabpanel" id="p18-p3" aria-labelledby="p18-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/weekly-docs-drift.md (illustrative; check the gh-aw reference for the current schema)</span><button type="button" aria-label="Copy .github/workflows/weekly-docs-drift.md (illustrative; check the gh-aw reference for the current schema)">Copy</button></div><pre><code>---
+on:
+  schedule:
+    - cron: &quot;0 6 * * 1&quot;
+permissions:
+  contents: read
+safe-outputs:
+  create-pull-request:
+    title-prefix: &quot;[docs] &quot;
+    labels: [documentation, automated]
+    draft: true
+---
+# Documentation drift
+
+Compare docs/ with the code changes merged to main in the last week.
+Where a documented command, flag, endpoint or configuration value no
+longer matches the code, update the documentation to match.
+Change only files under docs/. Open at most one draft pull request,
+and explain each change with a link to the commit that caused it.</code></pre></div></div><div role="tabpanel" id="p18-p4" aria-labelledby="p18-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Read-only agents with declared outputs, draft pull requests that go through the ruleset, and per-workflow AI credit limits; for chat-started sessions, write access to start a session and the extra approval for pull requests under Copilot's identity.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Workflow runs, the pull requests and issues they produced, and the chat threads linked to sessions.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Actions logs, gh aw audit output, pull request history, session logs and audit log events.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>Code owners merge or close every change; the tech lead owns each workflow and its budget.</p></div></div></div><div role="tabpanel" id="p18-p5" aria-labelledby="p18-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Merge rate of pull requests from upkeep workflows, and AI credits per merged change</p><p class="pb-code-note">Source: Pull request history and gh aw logs</p></div><div><b>Lagging indicator</b><p>Documentation defects reported, dependency age, test coverage trend and the time framework upgrades take</p><p class="pb-code-note">Source: Issue tracker, Dependabot and coverage reports</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section dark" id="handoff">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">What it hands on</span><h2>Back to Stage 1: Plan</h2></div>
+      <div class="pb-hand">
+        <div class="pb-hand-col"><small>The artifact</small><p>An intent issue with production evidence</p></div>
+        <svg viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+        <div class="pb-hand-col"><small>The trigger</small><p>Triage sends it back to Stage 1, and the loop starts again.</p><a class="pb-btn primary" href="{{BP}}/plan/">Go to Stage 1: Plan</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="takeaways">
+    <div class="pb-wrap"><div class="pb-takeaways pb-reveal"><h3>Key takeaways</h3><ul><li>Start with one metric with a stable baseline.</li><li>Begin in Review mode: the agent proposes, a person approves.</li><li>Every diagnosed defect becomes an intent issue, so production writes the next piece of work.</li><li>Security fixes go through the same review gates as any change.</li><li>Measure upkeep by outcomes, not by the number of agent pull requests.</li></ul></div></div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+
+</body>
+</html>

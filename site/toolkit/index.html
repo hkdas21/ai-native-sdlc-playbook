@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>The GitHub toolkit | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="The GitHub and Azure building blocks behind an AI-native SDLC: instructions, skills, agents, hooks, rulesets, environments and more, with a starter repository you can explore.">
+<meta property="og:title" content="The GitHub toolkit">
+<meta property="og:description" content="The GitHub and Azure building blocks behind an AI-native SDLC: instructions, skills, agents, hooks, rulesets, environments and more, with a starter repository you can explore.">
+<meta property="og:type" content="website">
+<style>
+.tk-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.tk-filter button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--pb-line); background: #fff; color: var(--pb-ink); cursor: pointer; }
+.tk-filter button[aria-pressed="true"] { background: var(--pb-ink); color: #fff; border-color: var(--pb-ink); }
+.tk-blocks .pb-card { transition: opacity .3s, transform .3s var(--pb-ease); }
+.tk-blocks .pb-card.dim { opacity: .25; transform: scale(.98); }
+.tk-blocks .pb-card p.u { font-size: 14px; color: var(--pb-muted); margin-top: auto; }
+.tk-blocks .pb-card h3 { font-size: 17px; }
+.tk-blocks .pb-card p { font-size: 15px; }
+.tk-explore > div, .tk-where > div { min-width: 0; }
+.tk-explore { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.tk-tree { background: var(--pb-dark); border-radius: 12px; padding: 12px 8px; font-family: var(--pb-mono); font-size: 13.5px; color: #c9d1d9; position: sticky; top: 64px; max-height: calc(100vh - 90px); overflow: auto; }
+.tk-tree .tk-dir, .tk-tree button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 8px 4px calc(8px + var(--d) * 16px); border-radius: 6px; }
+.tk-tree .tk-dir { color: #9198a1; }
+.tk-tree button { font: inherit; color: #e6edf3; background: none; border: 0; cursor: pointer; text-align: left; }
+.tk-tree button:hover { background: rgba(110,118,129,.25); }
+.tk-tree button[aria-selected="true"] { background: rgba(130,80,223,.35); color: #fff; box-shadow: inset 2px 0 0 #d2a8ff; }
+.tk-tree .nm { overflow-wrap: anywhere; }
+.ic { flex: none; width: 14px; height: 12px; border-radius: 2px; }
+.ic.dir { background: #54aeff; clip-path: polygon(0 0, 40% 0, 50% 18%, 100% 18%, 100% 100%, 0 100%); }
+.ic.file { border: 1.5px solid currentColor; height: 14px; width: 11px; border-radius: 2px; opacity: .8; }
+.tk-panel { min-width: 0; background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; padding: 20px; box-shadow: var(--pb-shadow); animation: pb-fade .3s var(--pb-ease); }
+.tk-panel h3 { margin-bottom: 8px; }
+.tk-panel > p { margin-bottom: 10px; }
+.tk-play { font-weight: 600; }
+.tk-none { color: var(--pb-muted); font-size: 15px; }
+.tk-panel .pb-code pre { max-height: 440px; }
+.tk-where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.tk-rules { display: grid; gap: 8px; }
+.tk-rules button { font: inherit; font-size: 15px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--pb-line); background: #fff; color: var(--pb-ink); cursor: pointer; line-height: 1.4; }
+.tk-rules button:hover { border-color: var(--pb-link); }
+.tk-rules button[aria-pressed="true"] { border-color: var(--pb-ink); box-shadow: 0 0 0 1px var(--pb-ink), var(--pb-shadow); }
+.tk-targets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tk-t { border: 1px dashed var(--pb-line); border-radius: 10px; padding: 10px 12px; font-weight: 700; color: var(--pb-muted); background: var(--pb-soft); transition: all .35s var(--pb-ease); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.tk-t small { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+.tk-t.on { border-style: solid; color: var(--pb-ink); background: #fff; transform: scale(1.03); box-shadow: var(--pb-shadow); }
+.tk-t.on.file { border-color: var(--pb-file); } .tk-t.on.agent { border-color: var(--pb-agent); } .tk-t.on.gate { border-color: #d4a72c; }
+.tk-why { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--pb-soft); border-left: 4px solid var(--pb-accent); min-height: 80px; }
+.tk-why b { display: block; color: var(--pb-ink); margin-bottom: 4px; }
+.tk-gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tk-gloss div { background: #fff; border: 1px solid var(--pb-line); border-radius: 10px; padding: 14px 16px; }
+.tk-gloss dt { font-weight: 700; color: var(--pb-ink); }
+.tk-gloss dd { margin: 4px 0 0; font-size: 15px; }
+@media (max-width: 960px) { .tk-explore, .tk-where { grid-template-columns: 1fr; } .tk-tree { position: static; max-height: none; } }
+@media (max-width: 640px) { .tk-gloss, .tk-targets { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">The GitHub toolkit</span>
+        <h1>The building blocks</h1>
+        <p class="lead">Every play is built from a small set of GitHub and Azure parts. See what each one does, where it lives in a repository, and where a rule belongs.</p>
+        
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section" id="blocks">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">The parts</span><h2>Twenty building blocks</h2><p class="pb-lede">Context makes the right behavior likely. Gates make the wrong behavior hard. Agents do the work in between.</p></div>
+      <div class="tk-filter" id="tk-filter" role="group" aria-label="Filter building blocks"><button type="button" data-cat="all" aria-pressed="true">All</button><button type="button" data-cat="context" aria-pressed="false">Context</button><button type="button" data-cat="agents" aria-pressed="false">Agents</button><button type="button" data-cat="gates" aria-pressed="false">Gates</button><button type="button" data-cat="azure" aria-pressed="false">Azure and platform</button></div>
+      <div class="pb-grid four tk-blocks"><div class="pb-card file" data-cat="context"><span class="pb-chip file">Context</span><h3>copilot-instructions.md and AGENTS.md</h3><p>Repository-wide context that chat, the cloud agent, code review and the CLI all read.</p><p class="u">Plays <a href="{{BP}}/build/#play-6">6</a></p></div><div class="pb-card file" data-cat="context"><span class="pb-chip file">Context</span><h3>Path-specific instructions</h3><p>Rules for part of the codebase in <code>.github/instructions/*.instructions.md</code>, targeted with <code>applyTo</code> globs.</p><p class="u">Plays <a href="{{BP}}/build/#play-6">6</a>, <a href="{{BP}}/deploy/#play-13">13</a></p></div><div class="pb-card file" data-cat="context"><span class="pb-chip file">Context</span><h3>Agent Skills</h3><p>A folder with a <code>SKILL.md</code> that Copilot loads only when a task matches its description.</p><p class="u">Plays <a href="{{BP}}/plan/#play-1">1</a>, <a href="{{BP}}/build/#play-7">7</a></p></div><div class="pb-card file" data-cat="context"><span class="pb-chip file">Context</span><h3>Spec Kit</h3><p>Open-source toolkit for spec-driven development: constitution, specify, clarify, plan, tasks.</p><p class="u">Plays <a href="{{BP}}/design/#play-3">3</a></p></div><div class="pb-card file" data-cat="context"><span class="pb-chip file">Context</span><h3>copilot-setup-steps.yml</h3><p>The workflow that prepares the cloud agent's environment: runtime, dependencies and services.</p><p class="u">Plays <a href="{{BP}}/test/#play-11">11</a></p></div><div class="pb-card agent" data-cat="agents"><span class="pb-chip agent">Agents</span><h3>Copilot cloud agent</h3><p>Works on an assigned issue in its own GitHub Actions environment and opens a draft pull request.</p><p class="u">Plays <a href="{{BP}}/build/#play-10">10</a></p></div><div class="pb-card agent" data-cat="agents"><span class="pb-chip agent">Agents</span><h3>Copilot in VS Code and the CLI</h3><p>Plan mode, agent mode and autopilot, plus <code>copilot -p</code> for non-interactive runs in Actions.</p><p class="u">Plays <a href="{{BP}}/build/#play-5">5</a>, <a href="{{BP}}/test/#play-12">12</a></p></div><div class="pb-card agent" data-cat="agents"><span class="pb-chip agent">Agents</span><h3>Custom agents and subagents</h3><p>Specialists in <code>.agent.md</code> files with their own instructions and tools. Organization agents live in <code>.github-private</code>.</p><p class="u">Plays <a href="{{BP}}/design/#play-4">4</a>, <a href="{{BP}}/build/#play-8">8</a></p></div><div class="pb-card agent" data-cat="agents"><span class="pb-chip agent">Agents</span><h3>Copilot code review</h3><p>Reviews pull requests with your written guidance. A ruleset can request it automatically.</p><p class="u">Plays <a href="{{BP}}/deploy/#play-13">13</a></p></div><div class="pb-card agent" data-cat="agents"><span class="pb-chip agent">Agents</span><h3>GitHub Agentic Workflows</h3><p>Agents defined in Markdown that run in Actions with read-only permissions and declared safe outputs.</p><p class="u">Plays <a href="{{BP}}/plan/#play-2">2</a>, <a href="{{BP}}/deploy/#play-15">15</a>, <a href="{{BP}}/maintain/#play-18">18</a></p></div><div class="pb-card gate" data-cat="gates"><span class="pb-chip gate">Gates</span><h3>Hooks</h3><p>Commands that run at agent lifecycle events. A <code>preToolUse</code> hook can deny a tool call with a reason.</p><p class="u">Plays <a href="{{BP}}/build/#play-9">9</a>, <a href="{{BP}}/test/#play-11">11</a></p></div><div class="pb-card gate" data-cat="gates"><span class="pb-chip gate">Gates</span><h3>Firewall and MCP allow-list</h3><p>Limit which hosts the cloud agent can reach and which MCP servers any agent can use.</p><p class="u">Plays <a href="{{BP}}/build/#play-9">9</a></p></div><div class="pb-card gate" data-cat="gates"><span class="pb-chip gate">Gates</span><h3>Rulesets and CODEOWNERS</h3><p>Required reviews, required checks and push restrictions that apply to people and agents alike.</p><p class="u">Plays <a href="{{BP}}/deploy/#play-13">13</a>, <a href="{{BP}}/deploy/#play-14">14</a></p></div><div class="pb-card gate" data-cat="gates"><span class="pb-chip gate">Gates</span><h3>Environments</h3><p>Required reviewers, wait timers and branch rules on every deployment to a protected environment.</p><p class="u">Plays <a href="{{BP}}/deploy/#play-14">14</a>, <a href="{{BP}}/deploy/#play-15">15</a></p></div><div class="pb-card gate" data-cat="gates"><span class="pb-chip gate">Gates</span><h3>Code Security and Secret Protection</h3><p>CodeQL, Copilot Autofix, security campaigns and push protection for secrets.</p><p class="u">Plays <a href="{{BP}}/maintain/#play-17">17</a></p></div><div class="pb-card gate" data-cat="gates"><span class="pb-chip gate">Gates</span><h3>Enterprise AI Controls</h3><p>One place that decides which agents, models and MCP servers exist in the enterprise.</p><p class="u">Plays <a href="{{BP}}/build/#play-9">9</a>, <a href="{{BP}}/deploy/#play-14">14</a></p></div><div class="pb-card human" data-cat="azure"><span class="pb-chip human">Azure and platform</span><h3>OIDC to Azure</h3><p>Deployment jobs get short-lived tokens from Microsoft Entra ID, so no cloud secrets are stored in GitHub.</p><p class="u">Plays <a href="{{BP}}/deploy/#play-14">14</a>, <a href="{{BP}}/deploy/#play-15">15</a></p></div><div class="pb-card human" data-cat="azure"><span class="pb-chip human">Azure and platform</span><h3>Azure SRE Agent</h3><p>Investigates alerts with Azure Monitor data, proposes or runs actions, and opens GitHub issues.</p><p class="u">Plays <a href="{{BP}}/maintain/#play-16">16</a></p></div><div class="pb-card human" data-cat="azure"><span class="pb-chip human">Azure and platform</span><h3>Microsoft Foundry evaluations</h3><p>Evaluators for AI features, run on each pull request from GitHub Actions.</p><p class="u">Plays <a href="{{BP}}/test/#play-12">12</a></p></div><div class="pb-card human" data-cat="azure"><span class="pb-chip human">Azure and platform</span><h3>GitHub Copilot modernization</h3><p>Assess, plan and upgrade frameworks and runtimes, with the result reviewed like any change.</p><p class="u">Plays <a href="{{BP}}/maintain/#play-18">18</a></p></div></div>
+      <div class="pb-callout gate" style="margin-top:20px"><b>Names change fast.</b> Copilot cloud agent was called Copilot coding agent until 2026, and older material still uses that name. Microsoft Foundry was Azure AI Foundry. GitHub Advanced Security is now sold as GitHub Code Security and GitHub Secret Protection. GitHub Models was retired on 30 July 2026, so evaluation guidance moved to Microsoft Foundry and to a CLI-based harness (<a href="{{BP}}/test/#play-12">Play 12</a>).</div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="repo">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Explore</span><h2>A starter repository, file by file</h2><p class="pb-lede">Select a file to see what it does, which play uses it and an example you can adapt. Organization assets, such as shared custom agents and the MCP allow-list, live in the organization's <code>.github-private</code> repository.</p></div>
+      <div class="tk-explore" data-pb-tabs>
+        <div class="tk-tree" role="tablist" aria-orientation="vertical" aria-label="Repository files"><div class="tk-dir" style="--d:0"><span class="ic dir" aria-hidden="true"></span>.github/</div><button type="button" role="tab" id="tk-t0" aria-controls="tk-p0" aria-selected="true" tabindex="0" style="--d:1"><span class="ic file" aria-hidden="true"></span><span class="nm">copilot-instructions.md</span></button><div class="tk-dir" style="--d:1"><span class="ic dir" aria-hidden="true"></span>instructions/</div><button type="button" role="tab" id="tk-t1" aria-controls="tk-p1" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">migrations.instructions.md</span></button><button type="button" role="tab" id="tk-t2" aria-controls="tk-p2" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">code-review.instructions.md</span></button><div class="tk-dir" style="--d:1"><span class="ic dir" aria-hidden="true"></span>skills/</div><button type="button" role="tab" id="tk-t3" aria-controls="tk-p3" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">intent-template/SKILL.md</span></button><button type="button" role="tab" id="tk-t4" aria-controls="tk-p4" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">secure-api-endpoints/SKILL.md</span></button><div class="tk-dir" style="--d:1"><span class="ic dir" aria-hidden="true"></span>agents/</div><button type="button" role="tab" id="tk-t5" aria-controls="tk-p5" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">test-engineer.agent.md</span></button><div class="tk-dir" style="--d:1"><span class="ic dir" aria-hidden="true"></span>hooks/</div><button type="button" role="tab" id="tk-t6" aria-controls="tk-p6" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">protect-paths.json</span></button><button type="button" role="tab" id="tk-t7" aria-controls="tk-p7" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">scripts/protect-paths.sh</span></button><div class="tk-dir" style="--d:1"><span class="ic dir" aria-hidden="true"></span>ISSUE_TEMPLATE/</div><button type="button" role="tab" id="tk-t8" aria-controls="tk-p8" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">intent.yml</span></button><div class="tk-dir" style="--d:1"><span class="ic dir" aria-hidden="true"></span>workflows/</div><button type="button" role="tab" id="tk-t9" aria-controls="tk-p9" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">intent-triage.md (+ .lock.yml)</span></button><button type="button" role="tab" id="tk-t10" aria-controls="tk-p10" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">copilot-setup-steps.yml</span></button><button type="button" role="tab" id="tk-t11" aria-controls="tk-p11" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">agent-evals.yml</span></button><button type="button" role="tab" id="tk-t12" aria-controls="tk-p12" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">deploy.yml</span></button><button type="button" role="tab" id="tk-t13" aria-controls="tk-p13" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">ci-doctor.md (+ .lock.yml)</span></button><button type="button" role="tab" id="tk-t14" aria-controls="tk-p14" aria-selected="false" tabindex="-1" style="--d:2"><span class="ic file" aria-hidden="true"></span><span class="nm">weekly-docs-drift.md (+ .lock)</span></button><button type="button" role="tab" id="tk-t15" aria-controls="tk-p15" aria-selected="false" tabindex="-1" style="--d:1"><span class="ic file" aria-hidden="true"></span><span class="nm">CODEOWNERS</span></button><button type="button" role="tab" id="tk-t16" aria-controls="tk-p16" aria-selected="false" tabindex="-1" style="--d:0"><span class="ic file" aria-hidden="true"></span><span class="nm">AGENTS.md</span></button><button type="button" role="tab" id="tk-t17" aria-controls="tk-p17" aria-selected="false" tabindex="-1" style="--d:0"><span class="ic dir" aria-hidden="true"></span><span class="nm">intent/</span></button><button type="button" role="tab" id="tk-t18" aria-controls="tk-p18" aria-selected="false" tabindex="-1" style="--d:0"><span class="ic dir" aria-hidden="true"></span><span class="nm">specs/</span></button><button type="button" role="tab" id="tk-t19" aria-controls="tk-p19" aria-selected="false" tabindex="-1" style="--d:0"><span class="ic dir" aria-hidden="true"></span><span class="nm">.specify/</span></button><button type="button" role="tab" id="tk-t20" aria-controls="tk-p20" aria-selected="false" tabindex="-1" style="--d:0"><span class="ic dir" aria-hidden="true"></span><span class="nm">docs/adr/</span></button><button type="button" role="tab" id="tk-t21" aria-controls="tk-p21" aria-selected="false" tabindex="-1" style="--d:0"><span class="ic dir" aria-hidden="true"></span><span class="nm">evals/</span></button></div>
+        <div><div role="tabpanel" id="tk-p0" aria-labelledby="tk-t0" class="tk-panel"><h3><span class="pb-file">copilot-instructions.md</span></h3><p>Repository-wide instructions.</p><p class="tk-play">Used in <a href="{{BP}}/build/#play-6">Play 6: The repository instructions file</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/copilot-instructions.md (illustrative)</span><button type="button" aria-label="Copy .github/copilot-instructions.md (illustrative)">Copy</button></div><pre><code># Order service
+
+## Commands
+- Build: dotnet build (must end &quot;Build succeeded. 0 Warning(s)&quot;)
+- Unit tests: dotnet test tests/Unit
+- Integration tests: dotnet test tests/Integration (needs Docker)
+- Lint: dotnet format --verify-no-changes
+
+## Architecture
+- src/Api holds controllers only; business rules live in src/Domain.
+- src/Adapters talks to payments-service and the warehouse; never call
+  them from controllers.
+- Events are defined in contracts/; never edit generated classes.
+
+## Conventions
+- .NET 9 with nullable enabled. Money is decimal, never double.
+- Every endpoint needs an integration test in tests/Integration.
+- Use structured logging; never log card or address fields.
+
+## Things Copilot gets wrong
+- Do not bump package versions; the platform team owns them.
+- The v1 API is frozen. New endpoints go in src/Api/V2.
+- Run the integration tests before reporting a task complete.</code></pre></div></div><div role="tabpanel" id="tk-p1" aria-labelledby="tk-t1" class="tk-panel" hidden><h3><span class="pb-file">migrations.instructions.md</span></h3><p>Path-specific rules.</p><p class="tk-play">Used in <a href="{{BP}}/build/#play-6">Play 6: The repository instructions file</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/instructions/migrations.instructions.md</span><button type="button" aria-label="Copy .github/instructions/migrations.instructions.md">Copy</button></div><pre><code>---
+applyTo: &quot;src/Migrations/**/*.cs&quot;
+excludeAgent: &quot;code-review&quot;
+---
+Migrations must be backward compatible with the previous release.
+Never drop or rename a column in the release that stops using it.</code></pre></div></div><div role="tabpanel" id="tk-p2" aria-labelledby="tk-t2" class="tk-panel" hidden><h3><span class="pb-file">code-review.instructions.md</span></h3><p>Review guidance.</p><p class="tk-play">Used in <a href="{{BP}}/deploy/#play-13">Play 13: Copilot in the pull request review loop</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/instructions/code-review.instructions.md (illustrative)</span><button type="button" aria-label="Copy .github/instructions/code-review.instructions.md (illustrative)">Copy</button></div><pre><code>---
+applyTo: &quot;**&quot;
+excludeAgent: &quot;cloud-agent&quot;
+---
+# Review guidance
+
+Review every change in three passes and label each finding with its pass:
+- Correctness: logic errors, unhandled states, broken edge cases.
+- Security: authorization gaps, injection, secrets, PII in logs.
+- Conformance: the change matches the feature&#x27;s spec.md and plan.md
+  and the ADRs in docs/adr/.
+
+Mark a finding Important only if it would break behavior, leak data or
+breach a policy. Naming and style are nits; report at most five.
+Do not comment on files under contracts/generated/ or on anything the
+linter already enforces.</code></pre></div></div><div role="tabpanel" id="tk-p3" aria-labelledby="tk-t3" class="tk-panel" hidden><h3><span class="pb-file">intent-template/SKILL.md</span></h3><p>Intent format.</p><p class="tk-play">Used in <a href="{{BP}}/plan/#play-1">Play 1: Capture intent as an issue and intent.md</a></p><p class="tk-none">No example file. See the play for how it is used.</p></div><div role="tabpanel" id="tk-p4" aria-labelledby="tk-t4" class="tk-panel" hidden><h3><span class="pb-file">secure-api-endpoints/SKILL.md</span></h3><p>Institutional knowledge.</p><p class="tk-play">Used in <a href="{{BP}}/build/#play-7">Play 7: Agent Skills as institutional knowledge</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/skills/secure-api-endpoints/SKILL.md (illustrative)</span><button type="button" aria-label="Copy .github/skills/secure-api-endpoints/SKILL.md (illustrative)">Copy</button></div><pre><code>---
+name: secure-api-endpoints
+description: Applies Contoso&#x27;s API security standard. Use whenever you
+  create or change an HTTP endpoint, review API code, or write an
+  OpenAPI definition.
+---
+# Secure API endpoints
+
+When you create or change an endpoint:
+1. Authentication: require the gateway-issued token; only /health may
+   be anonymous.
+2. Authorization: check the caller owns the resource (for orders, the
+   customer ID on the order) before any state change.
+3. Input: validate the body against the OpenAPI schema and reject
+   unknown fields.
+4. Audit: every state-changing endpoint emits an audit event with actor,
+   action, entity and timestamp.
+5. Data: fields marked pii in the schema never appear in logs or errors.
+
+Run scripts/check-endpoints.sh and include its output in your summary.</code></pre></div></div><div role="tabpanel" id="tk-p5" aria-labelledby="tk-t5" class="tk-panel" hidden><h3><span class="pb-file">test-engineer.agent.md</span></h3><p>Specialist agents.</p><p class="tk-play">Used in <a href="{{BP}}/build/#play-8">Play 8: Custom agents and subagents as specialist teammates</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/agents/test-engineer.agent.md (illustrative)</span><button type="button" aria-label="Copy .github/agents/test-engineer.agent.md (illustrative)">Copy</button></div><pre><code>---
+name: test-engineer
+description: Writes and runs tests for a change. Use after implementation
+  to cover acceptance criteria and edge cases, or to reproduce a bug as a
+  failing test before it is fixed.
+tools: [&quot;read&quot;, &quot;search&quot;, &quot;edit&quot;, &quot;execute&quot;]
+---
+You are the test engineer for this repository.
+
+1. Read the acceptance criteria in the feature&#x27;s spec.md.
+2. Write tests that prove each criterion, plus the edge cases the spec
+   implies: invalid input, concurrency and permissions.
+3. Only edit files under tests/. Never change application code.
+4. Run the test commands from the repository instructions and report
+   which criteria are covered, which tests fail and why.</code></pre></div></div><div role="tabpanel" id="tk-p6" aria-labelledby="tk-t6" class="tk-panel" hidden><h3><span class="pb-file">protect-paths.json</span></h3><p>Build-time guardrails.</p><p class="tk-play">Used in <a href="{{BP}}/build/#play-9">Play 9: Hooks and a hardened agent environment</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/hooks/protect-paths.json</span><button type="button" aria-label="Copy .github/hooks/protect-paths.json">Copy</button></div><pre><code>{
+  &quot;version&quot;: 1,
+  &quot;hooks&quot;: {
+    &quot;preToolUse&quot;: [
+      {
+        &quot;type&quot;: &quot;command&quot;,
+        &quot;bash&quot;: &quot;./.github/hooks/scripts/protect-paths.sh&quot;,
+        &quot;timeoutSec&quot;: 10
+      }
+    ]
+  }
+}</code></pre></div></div><div role="tabpanel" id="tk-p7" aria-labelledby="tk-t7" class="tk-panel" hidden><h3><span class="pb-file">scripts/protect-paths.sh</span></h3><p>.</p><div class="pb-code"><div class="pb-code-h"><span>.github/hooks/scripts/protect-paths.sh (illustrative)</span><button type="button" aria-label="Copy .github/hooks/scripts/protect-paths.sh (illustrative)">Copy</button></div><pre><code>#!/usr/bin/env bash
+# Deny agent edits to generated code, migrations and workflow files.
+input=$(cat)
+tool=$(echo &quot;$input&quot; | jq -r &#x27;.toolName&#x27;)
+args=$(echo &quot;$input&quot; | jq -c &#x27;.toolArgs&#x27;)
+
+if [[ &quot;$tool&quot; == &quot;edit&quot; || &quot;$tool&quot; == &quot;create&quot; ]] &amp;&amp;
+   echo &quot;$args&quot; | grep -Eq &#x27;contracts/generated/|src/Migrations/|\.github/workflows/&#x27;; then
+  echo &#x27;{&quot;permissionDecision&quot;:&quot;deny&quot;,&quot;permissionDecisionReason&quot;:&quot;Protected path: generated code, migrations and workflows need a human-authored change with an approved change ticket.&quot;}&#x27;
+  exit 0
+fi
+echo &#x27;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#x27;</code></pre></div></div><div role="tabpanel" id="tk-p8" aria-labelledby="tk-t8" class="tk-panel" hidden><h3><span class="pb-file">intent.yml</span></h3><p>Intent issue form.</p><p class="tk-play">Used in <a href="{{BP}}/plan/#play-1">Play 1: Capture intent as an issue and intent.md</a></p><div class="pb-code"><div class="pb-code-h"><span>Issue form: .github/ISSUE_TEMPLATE/intent.yml</span><button type="button" aria-label="Copy Issue form: .github/ISSUE_TEMPLATE/intent.yml">Copy</button></div><pre><code>name: Intent
+description: Propose a change in your own words
+title: &quot;[Intent]: &quot;
+labels: [&quot;intent&quot;, &quot;needs-triage&quot;]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can&#x27;t people do today, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+  - type: textarea
+    id: success
+    attributes:
+      label: How will we know it worked?</code></pre></div></div><div role="tabpanel" id="tk-p9" aria-labelledby="tk-t9" class="tk-panel" hidden><h3><span class="pb-file">intent-triage.md (+ .lock.yml)</span></h3><p>Agentic triage.</p><p class="tk-play">Used in <a href="{{BP}}/plan/#play-2">Play 2: Let agents triage and shape the backlog</a></p><div class="pb-code"><div class="pb-code-h"><span>Agentic workflow: .github/workflows/intent-triage.md (illustrative; check the gh-aw reference for the current schema)</span><button type="button" aria-label="Copy Agentic workflow: .github/workflows/intent-triage.md (illustrative; check the gh-aw reference for the current schema)">Copy</button></div><pre><code>---
+on:
+  issues:
+    types: [opened, reopened]
+permissions:
+  contents: read
+  issues: read
+safe-outputs:
+  add-labels:
+    allowed: [needs-info, duplicate, ready-for-design, area/orders, area/payments]
+  add-comment:
+    max: 1
+---
+# Intent triage
+
+Read the new issue and check it against the intent template:
+problem, proposed outcome, affected users, constraints, success measures.
+
+1. Apply one area label, and either needs-info or ready-for-design.
+2. Search open issues for likely duplicates. If you find one, apply
+   duplicate and link it in your comment.
+3. If information is missing, ask at most three specific questions.
+
+Never close issues and never assign people.</code></pre></div></div><div role="tabpanel" id="tk-p10" aria-labelledby="tk-t10" class="tk-panel" hidden><h3><span class="pb-file">copilot-setup-steps.yml</span></h3><p>Cloud agent environment.</p><p class="tk-play">Used in <a href="{{BP}}/test/#play-11">Play 11: Give Copilot a feedback loop</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/copilot-setup-steps.yml (illustrative)</span><button type="button" aria-label="Copy .github/workflows/copilot-setup-steps.yml (illustrative)">Copy</button></div><pre><code>name: &quot;Copilot Setup Steps&quot;
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: [&quot;5432:5432&quot;]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: &quot;9.0.x&quot;
+      - run: dotnet restore
+      - run: dotnet build --no-restore</code></pre></div></div><div role="tabpanel" id="tk-p11" aria-labelledby="tk-t11" class="tk-panel" hidden><h3><span class="pb-file">agent-evals.yml</span></h3><p>Configuration evals.</p><p class="tk-play">Used in <a href="{{BP}}/test/#play-12">Play 12: Continuous evals for agent configuration and AI features</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/agent-evals.yml (illustrative)</span><button type="button" aria-label="Copy .github/workflows/agent-evals.yml (illustrative)">Copy</button></div><pre><code>name: Agent configuration evals
+on:
+  pull_request:
+    paths:
+      - &quot;.github/copilot-instructions.md&quot;
+      - &quot;.github/instructions/**&quot;
+      - &quot;.github/skills/**&quot;
+      - &quot;.github/agents/**&quot;
+      - &quot;.github/hooks/**&quot;
+  schedule:
+    - cron: &quot;0 2 * * *&quot;
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm install -g @github/copilot
+      - name: Run eval suite
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_EVAL_TOKEN }}
+        run: |
+          for task in evals/tasks/*.md; do
+            git checkout -- . &amp;&amp; git clean -fdq
+            copilot -p &quot;$(cat &quot;$task&quot;)&quot; \
+              --allow-tool &#x27;shell(dotnet:*)&#x27; --allow-tool write \
+              --no-ask-user
+            ./evals/check.sh &quot;$task&quot; &gt;&gt; results.jsonl
+          done
+          ./evals/score.sh results.jsonl --min-pass-rate 0.9</code></pre></div></div><div role="tabpanel" id="tk-p12" aria-labelledby="tk-t12" class="tk-panel" hidden><h3><span class="pb-file">deploy.yml</span></h3><p>Environment-gated release.</p><p class="tk-play">Used in <a href="{{BP}}/deploy/#play-14">Play 14: Rulesets, environments and approvals as gates</a></p><div class="pb-code"><div class="pb-code-h"><span>Environment-gated production deployment (illustrative excerpt)</span><button type="button" aria-label="Copy Environment-gated production deployment (illustrative excerpt)">Copy</button></div><pre><code>jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment:
+      name: production   # required reviewers, self-review prevented,
+                         # custom rule checks the change ticket
+      url: https://store.contoso.com
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: ./deploy/release.sh --env production</code></pre></div></div><div role="tabpanel" id="tk-p13" aria-labelledby="tk-t13" class="tk-panel" hidden><h3><span class="pb-file">ci-doctor.md (+ .lock.yml)</span></h3><p>Agentic CI diagnosis.</p><p class="tk-play">Used in <a href="{{BP}}/deploy/#play-15">Play 15: Agents inside CI/CD</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/ci-doctor.md (illustrative; check the gh-aw reference for the current schema)</span><button type="button" aria-label="Copy .github/workflows/ci-doctor.md (illustrative; check the gh-aw reference for the current schema)">Copy</button></div><pre><code>---
+on:
+  workflow_run:
+    workflows: [&quot;CI&quot;]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+  issues: read
+safe-outputs:
+  create-issue:
+    title-prefix: &quot;[ci-doctor] &quot;
+    labels: [ci-failure]
+  add-comment:
+---
+# CI doctor
+
+If the triggering CI run failed, investigate it. Read the failed job
+logs and the commit or pull request that triggered the run. Decide
+whether the failure is flaky or real and identify the most likely root
+cause, with file and line where possible.
+
+If an open ci-failure issue already covers this cause, add one comment
+with the new evidence. Otherwise create one issue with the diagnosis and
+next steps. Never re-run jobs and never push code.</code></pre></div></div><div role="tabpanel" id="tk-p14" aria-labelledby="tk-t14" class="tk-panel" hidden><h3><span class="pb-file">weekly-docs-drift.md (+ .lock)</span></h3><p>Continuous upkeep.</p><p class="tk-play">Used in <a href="{{BP}}/maintain/#play-18">Play 18: Continuous AI for upkeep and on-call</a></p><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/weekly-docs-drift.md (illustrative; check the gh-aw reference for the current schema)</span><button type="button" aria-label="Copy .github/workflows/weekly-docs-drift.md (illustrative; check the gh-aw reference for the current schema)">Copy</button></div><pre><code>---
+on:
+  schedule:
+    - cron: &quot;0 6 * * 1&quot;
+permissions:
+  contents: read
+safe-outputs:
+  create-pull-request:
+    title-prefix: &quot;[docs] &quot;
+    labels: [documentation, automated]
+    draft: true
+---
+# Documentation drift
+
+Compare docs/ with the code changes merged to main in the last week.
+Where a documented command, flag, endpoint or configuration value no
+longer matches the code, update the documentation to match.
+Change only files under docs/. Open at most one draft pull request,
+and explain each change with a link to the commit that caused it.</code></pre></div></div><div role="tabpanel" id="tk-p15" aria-labelledby="tk-t15" class="tk-panel" hidden><h3><span class="pb-file">CODEOWNERS</span></h3><p>Owners for every file above.</p><div class="pb-code"><div class="pb-code-h"><span>CODEOWNERS (illustrative)</span><button type="button" aria-label="Copy CODEOWNERS (illustrative)">Copy</button></div><pre><code># The control plane has owners
+/.github/copilot-instructions.md  @contoso/tech-leads
+/.github/instructions/            @contoso/tech-leads
+/.github/skills/                  @contoso/policy-owners
+/.github/agents/                  @contoso/tech-leads
+/.github/hooks/                   @contoso/platform
+/.github/workflows/               @contoso/platform
+/intent/                          @contoso/product-owners
+/specs/                           @contoso/product-owners @contoso/tech-leads
+/docs/adr/                        @contoso/architects</code></pre></div></div><div role="tabpanel" id="tk-p16" aria-labelledby="tk-t16" class="tk-panel" hidden><h3><span class="pb-file">AGENTS.md</span></h3><p>Optional, per folder in a monorepo.</p></div><div role="tabpanel" id="tk-p17" aria-labelledby="tk-t17" class="tk-panel" hidden><h3><span class="pb-file">intent/</span></h3><p>Accepted intents.</p><p class="tk-play">Used in <a href="{{BP}}/plan/#play-1">Play 1: Capture intent as an issue and intent.md</a></p><div class="pb-code"><div class="pb-code-h"><span>Committed intent: intent/042-order-cancellation.md (illustrative)</span><button type="button" aria-label="Copy Committed intent: intent/042-order-cancellation.md (illustrative)">Copy</button></div><pre><code># Intent: Self-service order cancellation
+Issue: #1842 | Author: A. Rao (customer care) | Status: proposed
+
+## Problem
+Customers who change their mind must contact customer care to cancel.
+Cancellations are about one in five care contacts, and many arrive
+after the warehouse has already picked the order.
+
+## Proposed outcome
+Customers cancel an order themselves in the web store and app until it
+is handed to the warehouse, and get an immediate refund confirmation.
+
+## Affected users and systems
+Customers, care agents, order-service API, payments-service,
+warehouse integration.
+
+## Constraints
+Refunds go through payments-service; no new card data handling.
+Existing sign-in only. Accessibility to WCAG 2.2 AA.
+
+## Success measures
+Cancellation contacts to customer care halve within one quarter.
+
+## Open questions
+Can customers cancel the unshipped items of a partly shipped order?</code></pre></div></div><div role="tabpanel" id="tk-p18" aria-labelledby="tk-t18" class="tk-panel" hidden><h3><span class="pb-file">specs/</span></h3><p>Spec Kit feature folders.</p><p class="tk-play">Used in <a href="{{BP}}/design/#play-3">Play 3: Spec-driven requirements and design with Spec Kit</a></p><p class="tk-none">No example file. See the play for how it is used.</p></div><div role="tabpanel" id="tk-p19" aria-labelledby="tk-t19" class="tk-panel" hidden><h3><span class="pb-file">.specify/</span></h3><p>Spec Kit memory and templates.</p></div><div role="tabpanel" id="tk-p20" aria-labelledby="tk-t20" class="tk-panel" hidden><h3><span class="pb-file">docs/adr/</span></h3><p>Architecture decisions.</p><p class="tk-play">Used in <a href="{{BP}}/design/#play-4">Play 4: Architecture and policy review before code</a></p><p class="tk-none">No example file. See the play for how it is used.</p></div><div role="tabpanel" id="tk-p21" aria-labelledby="tk-t21" class="tk-panel" hidden><h3><span class="pb-file">evals/</span></h3><p>Eval tasks and checks.</p><p class="tk-play">Used in <a href="{{BP}}/test/#play-12">Play 12: Continuous evals for agent configuration and AI features</a></p><p class="tk-none">No example file. See the play for how it is used.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="where">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Where knowledge belongs</span><h2>Where does this rule go?</h2><p class="pb-lede">The most common mistake is putting a rule in the wrong place. Pick a rule to see where it belongs and why.</p></div>
+      <div class="tk-where">
+        <div class="tk-rules" id="tk-rules" role="group" aria-label="Example rules"><button type="button" aria-pressed="false" data-t="instr" data-why="It applies to every task in the repository, so it belongs in the file every session reads.">Build with <code>make build</code> and run <code>make test</code> before you say a task is done.</button><button type="button" aria-pressed="false" data-t="path" data-why="It only matters for files under the migrations folder, so it should not use context on every other task.">Migrations must be backward compatible with the previous release.</button><button type="button" aria-pressed="false" data-t="skill" data-why="It is a procedure with a checklist and examples, needed only when a task touches endpoints.">How we secure a new API endpoint: authorization, validation and the error format.</button><button type="button" aria-pressed="false" data-t="agent" data-why="It is a role with its own instructions and a narrower set of tools.">Review each plan against our ADRs without editing anything.</button><button type="button" aria-pressed="false" data-t="hook" data-why="It must always hold. A preToolUse hook denies the edit before it happens. Keep a line in the instructions so the agent knows why.">Agents must never edit generated code or migrations.</button><button type="button" aria-pressed="false" data-t="ruleset" data-why="GitHub enforces it at merge time for people and agents alike.">Every change to main needs a code owner's approval.</button><button type="button" aria-pressed="false" data-t="env" data-why="Required reviewers on the production environment pause the deployment until a named person approves.">Production releases need the release manager's approval.</button><button type="button" aria-pressed="false" data-t="ai" data-why="The MCP allow-list in Enterprise AI Controls decides which servers exist at all.">Agents may only use MCP servers the enterprise approved.</button></div>
+        <div><div class="tk-targets"><div class="tk-t file" data-t="instr" data-name="Instructions file" data-kind="advisory"><span>Instructions file</span><small>advisory</small></div><div class="tk-t file" data-t="path" data-name="Path instructions" data-kind="advisory"><span>Path instructions</span><small>advisory</small></div><div class="tk-t file" data-t="skill" data-name="Agent Skill" data-kind="advisory"><span>Agent Skill</span><small>advisory</small></div><div class="tk-t agent" data-t="agent" data-name="Custom agent" data-kind="advisory"><span>Custom agent</span><small>advisory</small></div><div class="tk-t gate" data-t="hook" data-name="Hook" data-kind="deterministic"><span>Hook</span><small>deterministic</small></div><div class="tk-t gate" data-t="ruleset" data-name="Ruleset" data-kind="deterministic"><span>Ruleset</span><small>deterministic</small></div><div class="tk-t gate" data-t="env" data-name="Environment" data-kind="deterministic"><span>Environment</span><small>deterministic</small></div><div class="tk-t gate" data-t="ai" data-name="AI Controls" data-kind="deterministic"><span>AI Controls</span><small>deterministic</small></div></div><div class="tk-why" id="tk-why" aria-live="polite"></div>
+          <div class="pb-grid two" style="margin-top:16px"><div class="pb-card agent"><span class="pb-chip agent">Advisory</span><p>Instructions, skills and agents make the right behavior likely.</p></div><div class="pb-card gate"><span class="pb-chip gate">Deterministic</span><p>Hooks, rulesets, checks and environments make the wrong behavior close to impossible.</p></div></div>
+          <p class="pb-code-note" style="margin-top:10px">A policy that must always hold needs both: the advisory version so the agent gets it right first time, and the deterministic one so it cannot get it wrong silently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="controls">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Governance blueprint</span><h2>Enterprise controls for a regulated organization</h2><p class="pb-lede">Where each control is set, and what it buys you. Layer advisory and deterministic controls, and make every agent action attributable.</p></div>
+      <div class="pb-table-wrap pb-reveal"><table class="pb-table"><thead><tr><th>Control</th><th>Where it is set</th><th>What it buys</th></tr></thead><tbody><tr><td>AI Controls policies for Copilot features, models and agents, including third-party agents</td><td>Enterprise AI Controls tab</td><td>One place decides which agents and models exist at all, and organizations cannot widen it</td></tr><tr><td>AI administrator custom role</td><td>Enterprise roles</td><td>A governance team can manage AI policy and view agent sessions and audit logs without full enterprise ownership</td></tr><tr><td>MCP allowlist in managed-settings.json (allowedMcpServers and deniedMcpServers)</td><td>The enterprise .github-private repository</td><td>The agent's tool surface becomes an allowlist; deny rules win and anything unlisted is blocked</td></tr><tr><td>Enterprise custom agents and the push rule that protects agent files</td><td>The .github-private agents folder and an enterprise push rule</td><td>Approved specialist agents everywhere, and no repository can quietly widen an agent's tools</td></tr><tr><td>Cloud agent firewall with the recommended allowlist</td><td>Organization or repository Copilot internet access settings</td><td>The agent cannot reach arbitrary hosts, and every exception is explicit</td></tr><tr><td>Policy hooks and managed hook restrictions for the Copilot CLI</td><td>/etc/github-copilot/policy.d/ or the Windows registry, deployed by IT; managed settings</td><td>Machine-wide hooks users cannot disable, and only managed hooks run where required</td></tr><tr><td>Content exclusion</td><td>Organization or enterprise Copilot settings</td><td>Sensitive paths are not used as context or reviewed by Copilot (it is not a filesystem security boundary)</td></tr><tr><td>Organization rulesets with code owner review, last-push approval, required checks and the extra approval for agent pull requests</td><td>Organization or enterprise rulesets</td><td>Separation of duties for every merge, by agent or human</td></tr><tr><td>Push rulesets for workflows, agents, hooks and instructions</td><td>Organization rulesets</td><td>The control plane cannot change without its owners</td></tr><tr><td>Environments with required reviewers, no self-review and no admin bypass</td><td>Repository environments</td><td>Every production release needs a named human authorization</td></tr><tr><td>OIDC federation to Azure</td><td>Microsoft Entra ID and the workflow</td><td>No long-lived cloud credentials stored in GitHub</td></tr><tr><td>Code scanning merge protection and secret push protection</td><td>Security configurations</td><td>Known vulnerabilities and secrets are stopped before merge</td></tr><tr><td>Audit log streaming with agent events (actor_is_agent, agent_session.task)</td><td>Enterprise audit log and streaming</td><td>Every agent action is attributable to the agent and to the person it acted for</td></tr><tr><td>Copilot usage metrics through a custom role</td><td>Enterprise roles and metrics</td><td>Leaders track adoption and outcomes without admin rights</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="pb-section" id="claude">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Coming from Claude Code?</span><h2>Anthropic's playbook, mapped to GitHub</h2><p class="pb-lede">Each concept from Anthropic's AI-native SDLC playbook and its closest GitHub and Microsoft equivalent. Many files share open formats, so teams that run both can keep one set.</p></div>
+      <div class="pb-table-wrap pb-reveal"><table class="pb-table"><thead><tr><th>Anthropic playbook</th><th>GitHub and Microsoft</th><th>Play</th></tr></thead><tbody><tr><td><b>intent.md</b></td><td>Intent issue form plus intent.md, or an Azure Boards work item</td><td><a href="{{BP}}/plan/#play-1">1</a></td></tr><tr><td><b>Requirements and design in one session</b></td><td>Spec Kit: constitution, specify, clarify and plan</td><td><a href="{{BP}}/design/#play-3">3</a></td></tr><tr><td><b>Plan mode</b></td><td>VS Code Plan agent, Copilot CLI plan mode, plan-first prompts for the cloud agent</td><td><a href="{{BP}}/build/#play-5">5</a></td></tr><tr><td><b>Auto mode</b></td><td>Autopilot in the Copilot CLI and VS Code; Copilot cloud agent</td><td><a href="{{BP}}/build/#play-5">5</a>, <a href="{{BP}}/build/#play-10">10</a></td></tr><tr><td><b>CLAUDE.md</b></td><td>.github/copilot-instructions.md, AGENTS.md and path-specific instructions</td><td><a href="{{BP}}/build/#play-6">6</a></td></tr><tr><td><b>Skills</b></td><td>Agent Skills in .github/skills, in the same open format</td><td><a href="{{BP}}/build/#play-7">7</a></td></tr><tr><td><b>Subagents and parallel sessions</b></td><td>Custom agents, subagents, /fleet, worktrees and the Agents tab</td><td><a href="{{BP}}/build/#play-8">8</a>, <a href="{{BP}}/build/#play-10">10</a></td></tr><tr><td><b>Hooks as build-time guardrails</b></td><td>Copilot hooks in .github/hooks, policy hooks, the firewall and MCP allowlists</td><td><a href="{{BP}}/build/#play-9">9</a></td></tr><tr><td><b>Feedback loop</b></td><td>Copilot setup steps, the Playwright MCP server, built-in security validation</td><td><a href="{{BP}}/test/#play-11">11</a></td></tr><tr><td><b>Continuous evals in CI</b></td><td>A Copilot CLI eval harness in Actions; Microsoft Foundry evaluations</td><td><a href="{{BP}}/test/#play-12">12</a></td></tr><tr><td><b>AI in the PR review loop</b></td><td>Copilot code review through rulesets, @copilot fixes, Copilot Autofix</td><td><a href="{{BP}}/deploy/#play-13">13</a></td></tr><tr><td><b>Hooks as approval gates</b></td><td>Rulesets, CODEOWNERS, environments and deployment protection rules</td><td><a href="{{BP}}/deploy/#play-14">14</a></td></tr><tr><td><b>CI/CD integration</b></td><td>GitHub Agentic Workflows, the Copilot CLI in Actions, OIDC to Azure</td><td><a href="{{BP}}/deploy/#play-15">15</a></td></tr><tr><td><b>Closing the loop on metrics</b></td><td>Azure SRE Agent with Azure Monitor and the GitHub connector</td><td><a href="{{BP}}/maintain/#play-16">16</a></td></tr><tr><td><b>Recurring codebase scans</b></td><td>GitHub Code Security, agentic autofix and security campaigns</td><td><a href="{{BP}}/maintain/#play-17">17</a></td></tr><tr><td><b>Claude on call in chat</b></td><td>Copilot in Microsoft Teams and Slack; Continuous AI workflows</td><td><a href="{{BP}}/maintain/#play-18">18</a></td></tr><tr><td><b>Managed settings for a regulated enterprise</b></td><td>Enterprise AI Controls, managed-settings.json, rulesets and the audit log</td><td><a href="#controls">Governance blueprint</a></td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="glossary">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Glossary</span><h2>Terms used in this playbook</h2></div>
+      <dl class="tk-gloss"><div><dt>Agentic DevOps</dt><dd>Microsoft's term for agents collaborating with developers and with each other across every stage of the lifecycle, directed and approved by people</dd></div><div><dt>Agentic Engineering System (AES)</dt><dd>GitHub's framework of three activities (Define, Deliver, Detect), three modes (Director, Performer, Assessor) and three stocks (governance, shared knowledge, customer value)</dd></div><div><dt>Agentic Workflows</dt><dd>GitHub's Markdown-defined agents that run in GitHub Actions with read-only defaults and declared safe outputs</dd></div><div><dt>Agent Skill</dt><dd>A folder with a SKILL.md file that Copilot loads when a task matches its description</dd></div><div><dt>Continuous AI</dt><dd>Scheduled or event-triggered agents that complement CI and CD with ongoing upkeep</dd></div><div><dt>Copilot cloud agent</dt><dd>Copilot's asynchronous agent that works in its own environment and opens draft pull requests; formerly Copilot coding agent</dd></div><div><dt>Custom agent</dt><dd>A specialist Copilot persona defined in an .agent.md file with its own tools, model and instructions</dd></div><div><dt>Hook</dt><dd>A command or HTTPS call run at an agent lifecycle event that can allow, deny or modify a tool call</dd></div><div><dt>Intent</dt><dd>A short, versioned statement of what is wanted, why, and under which constraints</dd></div><div><dt>MCP</dt><dd>Model Context Protocol, the open standard through which agents connect to tools and data sources</dd></div><div><dt>Ruleset</dt><dd>A GitHub policy that governs branches, tags or pushes across one or many repositories</dd></div><div><dt>Safe outputs</dt><dd>The declared writes an agentic workflow may make, applied by a separate job after threat detection</dd></div><div><dt>Spec Kit</dt><dd>GitHub's open-source toolkit for spec-driven development</dd></div></dl>
+    </div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+<script>
+(function () {
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var f = document.getElementById('tk-filter');
+  if (f) f.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    $$('button', f).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var c = b.getAttribute('data-cat');
+    $$('.tk-blocks .pb-card').forEach(function (card) { card.classList.toggle('dim', c !== 'all' && card.getAttribute('data-cat') !== c); });
+  });
+  var rules = document.getElementById('tk-rules'), why = document.getElementById('tk-why');
+  if (rules) {
+    function pick(b) {
+      $$('button', rules).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var t = b.getAttribute('data-t');
+      $$('.tk-t').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-t') === t); });
+      var on = document.querySelector('.tk-t.on');
+      why.innerHTML = '<b>' + on.getAttribute('data-name') + ' <span class="pb-chip ' + (on.getAttribute('data-kind') === 'deterministic' ? 'gate' : 'agent') + '">' + on.getAttribute('data-kind') + '</span></b>' + b.getAttribute('data-why');
+    }
+    rules.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b); });
+    pick(rules.querySelector('button'));
+  }
+})();
+</script>
+</body>
+</html>

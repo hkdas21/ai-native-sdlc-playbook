@@ -1,0 +1,14 @@
+{
+  "name": "ai-native-sdlc-playbook-github",
+  "private": true,
+  "description": "Interactive AI-native SDLC playbook for GitHub and Azure. Static site; Node is only needed for the optional browser test.",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "check": "bash scripts/check-site.sh",
+    "check:browser": "bash scripts/check-site.sh --browser",
+    "serve": "python3 -m http.server 8888 --directory public"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

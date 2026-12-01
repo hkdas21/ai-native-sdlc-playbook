@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>Stage 5: Deploy | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="Stage 5 of the AI-native SDLC on GitHub: Copilot code review, rulesets and environments as gates, and agents inside CI/CD.">
+<meta property="og:title" content="Stage 5: Deploy">
+<meta property="og:description" content="Stage 5 of the AI-native SDLC on GitHub: Copilot code review, rulesets and environments as gates, and agents inside CI/CD.">
+<meta property="og:type" content="website">
+<style>
+
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">Stage 5 of 6</span>
+        <h1>Stage 5: Deploy</h1>
+        <p class="lead">Three plays. Copilot reviews, rulesets and environments enforce the approvals, and agents join the pipeline.</p>
+        <nav class="pb-index" aria-label="Plays in this stage"><a href="#play-13"><b>13</b>Copilot in the pull request review loop</a><a href="#play-14"><b>14</b>Rulesets, environments and approvals as gates</a><a href="#play-15"><b>15</b>Agents inside CI/CD</a></nav>
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section" id="shift">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">The shift</span>
+        <h2>From meetings to enforced gates</h2>
+        <div class="pb-legend"><span class="pb-chip human">A person decides</span><span class="pb-chip agent">Copilot or an agent works</span><span class="pb-chip gate">A gate or check</span><span class="pb-file">committed-artifact.md</span><span class="pb-chip old">The traditional way</span></div>
+      </div>
+      <div class="pb-shift">
+        <div class="old pb-reveal"><h3>Traditional</h3><ul><li>People read every line, and reviews queue up.</li><li>Release approval happens in a weekly change board.</li><li>Pipelines use long-lived secrets.</li></ul></div>
+        <div class="arrow pb-reveal d1" aria-hidden="true">&#8594;</div>
+        <div class="new pb-reveal d2"><h3>AI-native on GitHub</h3><ul><li>Copilot reviews every pull request against written standards.</li><li>Rulesets and environments enforce the approvals that must survive.</li><li>Agents diagnose pipeline failures, and deployments use OIDC.</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="who">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Who does what</span><h2>The people and agents in this stage</h2></div>
+      <div class="pb-grid four"><div class="pb-card human pb-reveal d1"><span class="pb-chip human">Person</span><h3>Code owner</h3><p>Approves pull requests through required review.</p></div><div class="pb-card human pb-reveal d2"><span class="pb-chip human">Person</span><h3>Release manager</h3><p>Approves production deployments in the environment.</p></div><div class="pb-card human pb-reveal d3"><span class="pb-chip human">Person</span><h3>Platform team</h3><p>Writes rulesets, environments and agentic workflows.</p></div><div class="pb-card agent pb-reveal d4"><span class="pb-chip agent">Agent</span><h3>Copilot</h3><p>Reviews pull requests and diagnoses failed runs.</p></div></div>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-13">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 13</span>
+        <h2>Copilot in the pull request review loop</h2>
+        <p class="pb-lede">Copilot both gives and receives reviews. Copilot code review reviews every pull request against the repository's instructions and skills, with full-repository context, and posts its findings as comments. In the other direction, mentioning @copilot on a pull request that Copilot opened asks it to address the comment and push the fix, and review suggestions can be handed to the cloud agent to implement in a new pull request (public preview). Together with CodeQL and Copilot Autofix, every pull request receives the same automated review passes before a person looks at it, so human reviewers can concentrate on the questions only they can answer: does this do what the spec intended, and is the risk acceptable?</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-13-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">13</div><div><h3 id="play-13-h">Copilot in the pull request review loop</h3><p>Copilot reviews every pull request against your written standards, and people keep the final approval.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Author and code owner&quot;, &quot;human&quot;], [&quot;Copilot code review&quot;, &quot;agent&quot;], [&quot;Pull request&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;PR #1920&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>A pull request opens</span><span class="pb-chip human">Author</span></button><p>Whoever wrote it, a person or an agent, the pull request goes through the same path.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;PR #1920&quot;, 2, &quot;file&quot;], [&quot;auto review&quot;, 2, &quot;gate&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>The ruleset requests a review</span><span class="pb-chip gate">Ruleset</span></button><p>A branch ruleset automatically requests Copilot code review, and reviews new pushes too.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;PR #1920&quot;, 2, &quot;file&quot;], [&quot;code-review.instructions.md&quot;, 1, &quot;file&quot;], [&quot;review comments&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Copilot reviews with your guidance</span><span class="pb-chip agent">Copilot</span></button><p>It reads <span class="pb-file">code-review.instructions.md</span> and path-specific rules, at the effort level the tech lead chose.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;PR #1920&quot;, 2, &quot;file&quot;], [&quot;fixes pushed&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>Fix the findings</span><span class="pb-chip human">Author</span></button><p>The author applies suggestions, or mentions @copilot on Copilot's own pull request to address them.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;PR #1920&quot;, 2, &quot;file&quot;], [&quot;re-review: clean&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Re-review on push</span><span class="pb-chip agent">Copilot</span></button><p>The new push is reviewed again.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;PR #1920&quot;, 2, &quot;file&quot;], [&quot;code owner approval&quot;, 0, &quot;gate&quot;]]" data-cap="People keep the approval"><button type="button" data-pb-goto="5"><i>6</i><span>A code owner approves</span><span class="pb-chip human">Code owner</span></button><p>Required code owner approval stays in the ruleset. Copilot's review counts only if an admin turns that on.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 13 in detail"><button type="button" role="tab" id="p13-t0" aria-controls="p13-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p13-t1" aria-controls="p13-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p13-t2" aria-controls="p13-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p13-t3" aria-controls="p13-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p13-t4" aria-controls="p13-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p13-t5" aria-controls="p13-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p13-p0" aria-labelledby="p13-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Review capacity was planned around human output. A pull request waits for a reviewer to read all of it, review quality varies with the reviewer's workload, and the author chases while the queue grows.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Every pull request gets an identical set of automated review passes within minutes: Copilot code review, CodeQL code scanning with Autofix suggestions, secret scanning and dependency review. Human review moves up a level, to intent and risk, and full line-by-line human review is reserved for regulated and critical code.</p></div></div></div><div role="tabpanel" id="p13-p1" aria-labelledby="p13-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/build/#play-6">Play 6</a>, because Copilot code review reads the repository instructions. <a href="{{BP}}/build/#play-7">Play 7</a> helps when review must enforce written policies.</p></div><div class="pb-card agent"><h3>What you need</h3><p>Copilot code review enabled for the organization, a branch ruleset on the default branch, CODEOWNERS for critical paths, and CodeQL code scanning (default setup is enough to start).</p></div></div></div><div role="tabpanel" id="p13-p2" aria-labelledby="p13-t2" tabindex="0" hidden><ol class="pb-list"><li><div>In a branch ruleset at repository, organization or enterprise level, turn on Automatically request Copilot code review, and enable Review new pushes so it reviews every update rather than only the first version. <span class="pb-chip human who">Repository or organization admin</span></div></li><li><div>Write review guidance into the instructions: what counts as important, what to ignore and the specific checks for this codebase. Use path-specific instructions for areas with their own rules, and excludeAgent to keep build-only guidance out of review. <span class="pb-chip human who">Tech lead</span></div></li><li><div>Choose the review effort level (Lite, Balanced or Max) to match the repository's risk, and keep the skills and MCP servers available to review scoped to what it needs. <span class="pb-chip human who">Tech lead</span></div></li><li><div>Keep the human threshold: required code owner approvals stay in the ruleset. Copilot's reviews count towards required approvals only if an administrator enables it, and new commits dismiss such an approval; most regulated organizations should leave it off for critical paths. <span class="pb-chip human who">Tech lead and security</span></div></li><li><div>Close the fix loop: mention @copilot on Copilot's own pull requests to address comments, apply Copilot Autofix to code scanning alerts, and let the agent keep its pull request green until only human approval remains. <span class="pb-chip human who">Engineer</span></div></li><li><div>Feed findings back: when review flags the same mistake twice, the correction goes into the instructions or a skill so it is prevented next time, not just caught. Review a sample of findings each month to tune the noise. <span class="pb-chip human who">Tech lead</span></div></li></ol></div><div role="tabpanel" id="p13-p3" aria-labelledby="p13-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/instructions/code-review.instructions.md (illustrative)</span><button type="button" aria-label="Copy .github/instructions/code-review.instructions.md (illustrative)">Copy</button></div><pre><code>---
+applyTo: &quot;**&quot;
+excludeAgent: &quot;cloud-agent&quot;
+---
+# Review guidance
+
+Review every change in three passes and label each finding with its pass:
+- Correctness: logic errors, unhandled states, broken edge cases.
+- Security: authorization gaps, injection, secrets, PII in logs.
+- Conformance: the change matches the feature&#x27;s spec.md and plan.md
+  and the ADRs in docs/adr/.
+
+Mark a finding Important only if it would break behavior, leak data or
+breach a policy. Naming and style are nits; report at most five.
+Do not comment on files under contracts/generated/ or on anything the
+linter already enforces.</code></pre></div></div><div role="tabpanel" id="p13-p4" aria-labelledby="p13-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Separation of duties: the agent that wrote the code cannot approve it, and approval comes from a human code owner through the ruleset. The same automated review passes run on every pull request.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Copilot review comments, code scanning results and Autofix suggestions, the fixes pushed in response, and the human approval.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>The pull request history, which is the audit record of findings, fixes and approvals.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>A code owner through branch protection, informed by the findings.</p></div></div></div><div role="tabpanel" id="p13-p5" aria-labelledby="p13-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Time to first review (should fall to minutes), and the share of review comments resolved without a person touching the branch</p><p class="pb-code-note">Source: Pull request metadata and Copilot usage metrics</p></div><div><b>Lagging indicator</b><p>Defects and vulnerabilities caught before merge compared with those that escape to production</p><p class="pb-code-note">Source: Pull request history, code scanning and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-14">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 14</span>
+        <h2>Rulesets, environments and approvals as gates</h2>
+        <p class="pb-lede">Hooks govern what an agent does while it works (<a href="{{BP}}/build/#play-9">Play 9</a>). Rulesets, CODEOWNERS and environments govern what reaches the default branch and production, for people and agents alike, and they are deterministic. This is where the approvals that must survive the move to an AI-native lifecycle live: change sign-off, release authorization, separation of duties and protected paths. The aim is not to add gates but to make each surviving gate automatic, explicit and evidenced, so that it costs minutes rather than a meeting.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-14-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">14</div><div><h3 id="play-14-h">Rulesets, environments and approvals as gates</h3><p>Approvals that used to happen in meetings become rules GitHub enforces on every merge and every deployment.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Pipeline&quot;, &quot;agent&quot;], [&quot;Gates&quot;, &quot;gate&quot;], [&quot;People&quot;, &quot;human&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;PR #1920&quot;, 0, &quot;file&quot;], [&quot;required checks&quot;, 1, &quot;gate&quot;], [&quot;code owner review&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Merge needs passing checks</span><span class="pb-chip gate">Ruleset</span></button><p>An organization ruleset requires status checks and code owner review on the default branch.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;PR #1920&quot;, 0, &quot;file&quot;], [&quot;+1 approval&quot;, 1, &quot;gate&quot;], [&quot;two reviewers&quot;, 2, &quot;human&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>Agent pull requests need one more approval</span><span class="pb-chip gate">Ruleset</span></button><p>When Copilot opens a pull request under its own identity, one extra approval is required.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;main&quot;, 0, &quot;file&quot;], [&quot;deploy: staging&quot;, 0, &quot;agent&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Merge and deploy to staging</span><span class="pb-chip agent">Pipeline</span></button><p>The merge starts the deployment workflow.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;deploy: production&quot;, 0, &quot;agent&quot;], [&quot;environment: production&quot;, 1, &quot;gate&quot;]]" data-cap="Each block states its reason and the route to approval"><button type="button" data-pb-goto="3"><i>4</i><span>Production waits</span><span class="pb-chip gate">Environment</span></button><p>The production environment has required reviewers, self-review prevented and a branch rule.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;deploy: production&quot;, 0, &quot;agent&quot;], [&quot;environment: production&quot;, 1, &quot;gate&quot;], [&quot;approved&quot;, 2, &quot;human&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Release manager approves</span><span class="pb-chip human">Release manager</span></button><p>The release manager approves the deployment in GitHub.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;deployed&quot;, 0, &quot;agent&quot;], [&quot;OIDC, no secrets&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Deploy with OIDC</span><span class="pb-chip agent">Pipeline</span></button><p>The job gets a short-lived token from Azure through OIDC. No stored secrets.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 14 in detail"><button type="button" role="tab" id="p14-t0" aria-controls="p14-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p14-t1" aria-controls="p14-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p14-t2" aria-controls="p14-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p14-t3" aria-controls="p14-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p14-t4" aria-controls="p14-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p14-t5" aria-controls="p14-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p14-p0" aria-labelledby="p14-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Approvals are meetings and tickets: a change advisory board, a release sign-off email, a spreadsheet of who approved what. Exceptions route through committees that meet weekly or monthly.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Each gate is configuration. Rulesets require reviews, code owner approval, approval of the most recent push by someone other than its author, and passing checks. Environments require named reviewers before a deployment job runs. Push rulesets stop protected files changing at all. Agents move work up to the gate quickly, and the gate decides.</p></div></div></div><div role="tabpanel" id="p14-p1" aria-labelledby="p14-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>None. This play is a strong first move for regulated organizations.</p></div><div class="pb-card agent"><h3>What you need</h3><p>A written list of the approvals your change process requires, and admin access to repository, organization or enterprise rulesets and to environments.</p></div></div></div><div role="tabpanel" id="p14-p2" aria-labelledby="p14-t2" tabindex="0" hidden><ol class="pb-list"><li><div>With change management and compliance, list the human approval gates that must survive: code owner review for critical paths, release authorization, separation of duties, and changes to pipelines and agent configuration. <span class="pb-chip human who">Engineering leadership</span></div></li><li><div>Express merge gates as organization rulesets targeted by repository properties: required approvals, code owner review, required reviewers by team for sensitive paths, approval of the most recent reviewable push, required status checks pinned to the app expected to report them, and code scanning merge protection. <span class="pb-chip human who">Platform team</span></div></li><li><div>Keep the extra-approval rule for agent pull requests on: when Copilot opens a pull request that is not attributed to a person, one more approval than configured is required. <span class="pb-chip human who">Platform team</span></div></li><li><div>Protect the control plane with push rulesets that restrict changes to .github/workflows/, .github/agents/, .github/hooks/ and the instruction files to the teams that own them. <span class="pb-chip human who">Platform team</span></div></li><li><div>Express release gates as environments: required reviewers with self-review prevented, wait timers where needed, admin bypass disallowed, deployment branch rules, and custom deployment protection rules (GitHub Apps, public preview) that check change tickets or service health. <span class="pb-chip human who">Platform team with release management</span></div></li><li><div>Make every block explain itself: required checks and protection rules should state the reason and the route to approval in the pull request or deployment, so nobody has to ask. <span class="pb-chip human who">Platform engineer</span></div></li></ol></div><div role="tabpanel" id="p14-p3" aria-labelledby="p14-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>Environment-gated production deployment (illustrative excerpt)</span><button type="button" aria-label="Copy Environment-gated production deployment (illustrative excerpt)">Copy</button></div><pre><code>jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment:
+      name: production   # required reviewers, self-review prevented,
+                         # custom rule checks the change ticket
+      url: https://store.contoso.com
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: ./deploy/release.sh --env production</code></pre></div></div><div role="tabpanel" id="p14-p4" aria-labelledby="p14-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Every merge and every production deployment passes the same gates for everyone, agents included; nobody approves their own change or deployment; protected files cannot change without their owners.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Ruleset evaluations, review approvals and deployment approvals, with names and timestamps.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Pull request history, environment deployment history and the audit log, which records ruleset and environment changes and any bypass.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>Code owners and required reviewer teams for merges; named release managers for production deployments.</p></div></div></div><div role="tabpanel" id="p14-p5" aria-labelledby="p14-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Time spent waiting at each gate, from request to approval</p><p class="pb-code-note">Source: Pull request and deployment timestamps</p></div><div><b>Lagging indicator</b><p>Gate violations or bypasses that reach production, before and after the change</p><p class="pb-code-note">Source: Audit log and incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-15">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 15</span>
+        <h2>Agents inside CI/CD</h2>
+        <p class="pb-lede">Pipelines have always run deterministic scripts and left anything that needs judgment to a person: triaging a flaky test, writing release notes, working out why the build broke. Agents can now take those judgment steps inside the pipeline, and GitHub offers two routes. GitHub Agentic Workflows, generally available since October 2026, define an agent's job in Markdown and compile it into a hardened Actions workflow. The agent runs read-only in a sandbox, a proxy holds its credentials, and only the writes the workflow declares as safe outputs are applied, after a separate threat-detection job has checked them. The Copilot CLI can also run non-interactively in any workflow with copilot -p and explicit tool permissions, although GitHub recommends Agentic Workflows for most cases. Deployment itself stays in ordinary Actions jobs behind environments, authenticated to Azure with OpenID Connect rather than stored credentials.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-15-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">15</div><div><h3 id="play-15-h">Agents inside CI/CD</h3><p>Agents take on pipeline judgment work, starting read-only and earning write access behind the same gates.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;Pipeline&quot;, &quot;gate&quot;], [&quot;Agentic workflow&quot;, &quot;agent&quot;], [&quot;Team&quot;, &quot;human&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;CI failed&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>A CI run fails</span><span class="pb-chip gate">Pipeline</span></button><p>A build on main fails at 02:00.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;CI failed&quot;, 0, &quot;gate&quot;], [&quot;ci-doctor.md&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>The CI doctor wakes up</span><span class="pb-chip agent">Agentic workflow</span></button><p>An agentic workflow triggers on the failed run, with read-only permissions.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;CI failed&quot;, 0, &quot;gate&quot;], [&quot;root cause found&quot;, 1, &quot;agent&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>It investigates</span><span class="pb-chip agent">Agentic workflow</span></button><p>It reads the logs and the change that triggered the run, and finds a flaky test after a timeout change.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;diagnosis issue&quot;, 2, &quot;file&quot;]]" data-cap="Staged mode first, then credit limits per run and per day"><button type="button" data-pb-goto="3"><i>4</i><span>One issue, through a safe output</span><span class="pb-chip gate">Safe output</span></button><p>It opens or updates a single issue with the diagnosis.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;diagnosis issue&quot;, 2, &quot;file&quot;], [&quot;draft fix PR&quot;, 0, &quot;file&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>Later: propose a fix</span><span class="pb-chip agent">Agentic workflow</span></button><p>Once trusted, it can propose a draft fix pull request, which goes through the same review gates.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;dev: deploy&quot;, 0, &quot;agent&quot;], [&quot;staging: propose&quot;, 0, &quot;agent&quot;], [&quot;prod: prepare only&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="5"><i>6</i><span>Autonomy by environment</span><span class="pb-chip human">Release management</span></button><p>Agents deploy freely to development, propose for staging and only prepare for production.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 15 in detail"><button type="button" role="tab" id="p15-t0" aria-controls="p15-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p15-t1" aria-controls="p15-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p15-t2" aria-controls="p15-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p15-t3" aria-controls="p15-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p15-t4" aria-controls="p15-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p15-t5" aria-controls="p15-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p15-p0" aria-labelledby="p15-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Pipelines run deterministic scripts and judgment steps wait for a person. Deployment and rollback are runbooks someone follows under pressure.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Agents run the judgment steps in the pipeline with scoped, short-lived permissions: diagnosing a failed build, proposing a fix as a pull request, drafting release notes, keeping docs in sync. They prepare the release, and the environment gate and a person authorize it. Rollback is a rehearsed, single-command workflow the agent can invoke but not bypass.</p></div></div></div><div role="tabpanel" id="p15-p1" aria-labelledby="p15-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/deploy/#play-13">Play 13</a> and <a href="{{BP}}/deploy/#play-14">Play 14</a>, because the gates must exist before automation accelerates anything through them.</p></div><div class="pb-card agent"><h3>What you need</h3><p>GitHub Actions; the gh aw extension; OIDC federation from GitHub Actions to Azure through a Microsoft Entra ID app registration with federated credentials; an environment for each deployment target; and, for Azure diagnosis, the Azure MCP Server started in read-only mode.</p></div></div></div><div role="tabpanel" id="p15-p2" aria-labelledby="p15-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Start with read-only judgment steps, such as an agentic workflow that investigates a failed CI run, reads the logs and the triggering change, and opens or updates one issue with the likely root cause. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Add write steps only through declared safe outputs (create a pull request, add a comment, add labels), run them in staged mode first, and set per-run and daily AI credit limits. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Remove standing credentials: authenticate deployment jobs to Azure with OIDC (id-token: write and azure/login), and scope each federated credential to an environment. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Tier autonomy by environment: agents may deploy freely to development, prepare and propose for staging, and only prepare for production, where the environment's required reviewers authorize the release. <span class="pb-chip human who">Release management</span></div></li><li><div>Make rollback the most rehearsed path: a manually triggered rollback workflow exercised regularly in staging, which the Maintain plays can call when a threshold is breached. <span class="pb-chip human who">Platform engineer</span></div></li><li><div>Watch the agents: review gh aw logs and audit output for cost and behavior, and export traces to your observability stack with OpenTelemetry. <span class="pb-chip human who">Platform engineer</span></div></li></ol></div><div role="tabpanel" id="p15-p3" aria-labelledby="p15-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>.github/workflows/ci-doctor.md (illustrative; check the gh-aw reference for the current schema)</span><button type="button" aria-label="Copy .github/workflows/ci-doctor.md (illustrative; check the gh-aw reference for the current schema)">Copy</button></div><pre><code>---
+on:
+  workflow_run:
+    workflows: [&quot;CI&quot;]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+  issues: read
+safe-outputs:
+  create-issue:
+    title-prefix: &quot;[ci-doctor] &quot;
+    labels: [ci-failure]
+  add-comment:
+---
+# CI doctor
+
+If the triggering CI run failed, investigate it. Read the failed job
+logs and the commit or pull request that triggered the run. Decide
+whether the failure is flaky or real and identify the most likely root
+cause, with file and line where possible.
+
+If an open ci-failure issue already covers this cause, add one comment
+with the new evidence. Otherwise create one issue with the diagnosis and
+next steps. Never re-run jobs and never push code.</code></pre></div></div><div role="tabpanel" id="p15-p4" aria-labelledby="p15-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Agents act up to the production gate and cannot pass it. Agentic workflows are read-only unless writes are declared; anything an agent changes arrives as a pull request through the ruleset; production deployments wait for named environment reviewers; credentials are short-lived and scoped through OIDC.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>Workflow runs with their safe outputs and threat-detection results, pull requests, deployment approvals and Azure activity logs.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>GitHub Actions logs, gh aw audit output, OpenTelemetry traces, environment deployment history and the Azure activity log.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The release manager for production; code owners for any pull request an agent opens.</p></div></div></div><div role="tabpanel" id="p15-p5" aria-labelledby="p15-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Share of pipeline failures triaged without paging a person, and time from failure to a diagnosis issue</p><p class="pb-code-note">Source: Actions logs and issue timestamps</p></div><div><b>Lagging indicator</b><p>DORA measures: deployment frequency, lead time for changes, change failure rate and failed-deployment recovery time</p><p class="pb-code-note">Source: Actions and deployment history, incident tracker</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section dark" id="handoff">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">What it hands on</span><h2>Into Stage 6: Maintain</h2></div>
+      <div class="pb-hand">
+        <div class="pb-hand-col"><small>The artifact</small><p>A merged pull request and a recorded deployment</p></div>
+        <svg viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+        <div class="pb-hand-col"><small>The trigger</small><p>The deployment record and its telemetry are what Maintain watches.</p><a class="pb-btn primary" href="{{BP}}/maintain/">Go to Stage 6: Maintain</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="takeaways">
+    <div class="pb-wrap"><div class="pb-takeaways pb-reveal"><h3>Key takeaways</h3><ul><li>Copilot reviews every pull request, and people keep the approval.</li><li>Write the human gates down first, then enforce them as rulesets and environments.</li><li>Protect the control plane: workflows, agents, hooks and instructions need owner approval.</li><li>Agents in CI/CD start read-only and earn write access behind the same gates.</li><li>Make rollback the most rehearsed path.</li></ul></div></div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+
+</body>
+</html>

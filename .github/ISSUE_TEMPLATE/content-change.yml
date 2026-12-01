@@ -1,0 +1,28 @@
+name: Content change
+description: Propose a change to a play, a stage page or the roadmap, in your own words
+title: "[Content]: "
+labels: ["content", "needs-triage"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or play
+      description: For example "Stage 3, Play 9" or "Roadmap, dependency graph"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: A product change, a renamed feature, an unclear step, a broken interaction.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link to the GitHub or Microsoft documentation, changelog or announcement that supports the change.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed wording or behavior

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @site-head -->
+<title>Stage 2: Design | AI-native SDLC Playbook for GitHub</title>
+<meta name="description" content="Stage 2 of the AI-native SDLC on GitHub: spec-driven design with Spec Kit and an architect agent that reviews plans before code.">
+<meta property="og:title" content="Stage 2: Design">
+<meta property="og:description" content="Stage 2 of the AI-native SDLC on GitHub: spec-driven design with Spec Kit and an architect agent that reviews plans before code.">
+<meta property="og:type" content="website">
+<style>
+
+</style>
+</head>
+<body>
+<!-- @site-header -->
+<nav data-pb-stagenav></nav>
+<main class="pb-page" id="main">
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div data-pb-crumbs></div>
+      <div>
+        <span class="pb-kicker">Stage 2 of 6</span>
+        <h1>Stage 2: Design</h1>
+        <p class="lead">Two plays. Requirements and design become one working session, with policy applied while the spec is written.</p>
+        <nav class="pb-index" aria-label="Plays in this stage"><a href="#play-3"><b>3</b>Spec-driven requirements and design with Spec Kit</a><a href="#play-4"><b>4</b>Architecture and policy review before code</a></nav>
+      </div>
+      <div data-pb-loop></div>
+    </div>
+  </section>
+  <!-- PAGE CONTENT START -->
+  <section class="pb-section" id="shift">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">The shift</span>
+        <h2>From hand-offs to one working session</h2>
+        <div class="pb-legend"><span class="pb-chip human">A person decides</span><span class="pb-chip agent">Copilot or an agent works</span><span class="pb-chip gate">A gate or check</span><span class="pb-file">committed-artifact.md</span><span class="pb-chip old">The traditional way</span></div>
+      </div>
+      <div class="pb-shift">
+        <div class="old pb-reveal"><h3>Traditional</h3><ul><li>Analysts write requirements, architects interpret them, designers redraw them.</li><li>Architecture review waits for a meeting slot.</li><li>Policy problems surface weeks later in review.</li></ul></div>
+        <div class="arrow pb-reveal d1" aria-hidden="true">&#8594;</div>
+        <div class="new pb-reveal d2"><h3>AI-native on GitHub</h3><ul><li>Copilot turns the intent into <span class="pb-file">spec.md</span> and <span class="pb-file">plan.md</span> with Spec Kit.</li><li>A read-only architect agent reviews every plan against the ADRs.</li><li>Concerns are flagged for named people instead of being guessed.</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section soft" id="who">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">Who does what</span><h2>The people and agents in this stage</h2></div>
+      <div class="pb-grid four"><div class="pb-card human pb-reveal d1"><span class="pb-chip human">Person</span><h3>Product owner</h3><p>Answers open questions and approves the behavior in the spec.</p></div><div class="pb-card human pb-reveal d2"><span class="pb-chip human">Person</span><h3>Tech lead</h3><p>Owns the constitution and approves the technical plan.</p></div><div class="pb-card human pb-reveal d3"><span class="pb-chip human">Person</span><h3>Architect</h3><p>Writes ADRs and decides on blockers.</p></div><div class="pb-card agent pb-reveal d4"><span class="pb-chip agent">Agent</span><h3>Copilot</h3><p>Writes the spec and plan, and reviews plans as the architect agent.</p></div></div>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec" id="play-3">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 3</span>
+        <h2>Spec-driven requirements and design with Spec Kit</h2>
+        <p class="pb-lede">Once the product owner accepts an intent, Copilot turns it into a specification and a technical plan the engineering team can build against, with areas of concern flagged. GitHub's open-source Spec Kit gives this step a repeatable structure. It works with Copilot and with more than forty other coding agents, and it provides a sequence of commands that move from principles to specification, plan and tasks, with explicit quality gates between them.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-3-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">3</div><div><h3 id="play-3-h">Spec-driven requirements and design with Spec Kit</h3><p>Copilot turns an accepted intent into a spec and a technical plan, inside rules your team wrote once.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;People&quot;, &quot;human&quot;], [&quot;Copilot with Spec Kit&quot;, &quot;agent&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;intent.md&quot;, 2, &quot;file&quot;], [&quot;constitution.md&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>Start from the accepted intent</span><span class="pb-chip gate">Trigger</span></button><p>The merged <span class="pb-file">intent.md</span> and the project <span class="pb-file">constitution.md</span> are the inputs.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;intent.md&quot;, 1, &quot;file&quot;], [&quot;constitution.md&quot;, 1, &quot;file&quot;], [&quot;spec.md&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="1"><i>2</i><span>/speckit.specify</span><span class="pb-chip agent">Copilot</span></button><p>Copilot reads both and drafts <span class="pb-file">spec.md</span> with testable acceptance criteria, applying the organization's skills.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;spec.md&quot;, 1, &quot;file&quot;], [&quot;2 concerns&quot;, 0, &quot;gate&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Concerns are flagged, not guessed</span><span class="pb-chip agent">Copilot</span></button><p>Where two policies conflict or the intent leaves a decision open, Copilot lists it as a concern for a person.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;spec.md&quot;, 0, &quot;file&quot;], [&quot;answers&quot;, 0, &quot;human&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>/speckit.clarify</span><span class="pb-chip human">Product owner</span></button><p>The product owner answers the open questions, and Copilot records the answers in the spec.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;spec.md&quot;, 1, &quot;file&quot;], [&quot;plan.md&quot;, 1, &quot;file&quot;], [&quot;data-model.md&quot;, 1, &quot;file&quot;], [&quot;contracts/&quot;, 1, &quot;file&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>/speckit.plan and /speckit.analyze</span><span class="pb-chip agent">Copilot</span></button><p>Copilot writes <span class="pb-file">plan.md</span>, the data model and API contracts, then checks that spec, plan and constitution agree.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;spec.md&quot;, 2, &quot;file&quot;], [&quot;plan.md&quot;, 2, &quot;file&quot;], [&quot;data-model.md&quot;, 2, &quot;file&quot;], [&quot;contracts/&quot;, 2, &quot;file&quot;], [&quot;2 approvals&quot;, 0, &quot;gate&quot;]]" data-cap="Gate: two required reviewers through CODEOWNERS"><button type="button" data-pb-goto="5"><i>6</i><span>Review the pull request</span><span class="pb-chip human">Product owner and tech lead</span></button><p>The product owner approves behavior and the tech lead approves the plan. Approval triggers Build.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 3 in detail"><button type="button" role="tab" id="p3-t0" aria-controls="p3-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p3-t1" aria-controls="p3-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p3-t2" aria-controls="p3-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p3-t3" aria-controls="p3-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p3-t4" aria-controls="p3-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p3-t5" aria-controls="p3-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p3-p0" aria-labelledby="p3-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Requirements and design are separate phases run by separate teams. Analysts formalize the request, architects and designers interpret it, and each hand-off loses detail. The separation exists for accountability, but it is slow.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>Both happen in one prompted session. Copilot reads the accepted intent and produces spec.md and plan.md, constrained by the project constitution and by organizational skills for security, compliance, accessibility and brand. It flags anywhere it cannot satisfy every policy at once. The product owner reviews the spec rather than writing it.</p></div></div></div><div role="tabpanel" id="p3-p1" aria-labelledby="p3-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p>An accepted intent (<a href="{{BP}}/plan/#play-1">Play 1</a>). Organizational standards written as skills (<a href="{{BP}}/build/#play-7">Play 7</a>) make the output noticeably better but are not needed to start.</p></div><div class="pb-card agent"><h3>What you need</h3><p>Python 3.11 or later and uv wherever the session runs (a developer machine or a codespace); the Spec Kit CLI, installed with uv tool install specify-cli and initialized with specify init and the Copilot integration; and a product owner with Copilot access.</p></div></div></div><div role="tabpanel" id="p3-p2" aria-labelledby="p3-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Install the Spec Kit CLI (<code>uv tool install specify-cli</code>) and run <code>specify init</code> with the Copilot integration in the repository. <span class="pb-chip human who">Engineer</span></div></li><li><div>Write the project constitution with <code>/speckit.constitution</code>: the principles every spec and plan must respect, such as security, testing and accessibility rules. Commit it. <span class="pb-chip human who">Tech lead</span></div></li><li><div>Run <code>/speckit.specify</code> against the accepted intent. Copilot writes <code>spec.md</code> with testable acceptance criteria and a separate list of concerns. <span class="pb-chip human who">Product owner with Copilot</span></div></li><li><div>Run <code>/speckit.clarify</code>. The product owner answers the open questions and Copilot records the answers in the spec. <span class="pb-chip human who">Product owner</span></div></li><li><div>Run <code>/speckit.plan</code> for the technical plan, then <code>/speckit.checklist</code> and <code>/speckit.analyze</code> to check the spec, plan and constitution agree with each other. <span class="pb-chip human who">Engineer</span></div></li><li><div>Open a pull request with the feature folder under <code>specs/</code>. Approval is the gate to Build, where <code>/speckit.tasks</code> breaks the plan into tasks. <span class="pb-chip human who">Product owner and tech lead</span></div></li></ol></div><div role="tabpanel" id="p3-p3" aria-labelledby="p3-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>Prompt for the specification pass</span><button type="button" aria-label="Copy Prompt for the specification pass">Copy</button></div><pre><code>/speckit.specify Read intent/042-order-cancellation.md and write the
+specification for adding it to our existing order service and storefront.
+Apply the skills available to you so the spec conforms to our security,
+accessibility and API design standards. Write acceptance criteria as
+testable statements. List every area of concern separately, especially
+where two policies conflict or the intent leaves a decision open.</code></pre></div></div><div role="tabpanel" id="p3-p4" aria-labelledby="p3-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>Spec and plan are reviewed in a pull request. CODEOWNERS makes the product owner required for <code>spec.md</code> and the tech lead required for <code>plan.md</code> and the constitution.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The constitution, <code>spec.md</code>, the clarification record, <code>plan.md</code> and the approving reviews.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Git history and pull request reviews.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The product owner for behavior, the tech lead for the technical plan, and policy owners for any concern the spec flags.</p></div></div></div><div role="tabpanel" id="p3-p5" aria-labelledby="p3-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Share of features that reach Build with an approved spec, and open questions resolved before build starts</p><p class="pb-code-note">Source: Pull requests on the specs folder</p></div><div><b>Lagging indicator</b><p>Defects and rework traced back to requirements</p><p class="pb-code-note">Source: Issue labels and post-incident reviews</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section pb-playsec soft" id="play-4">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal">
+        <span class="pb-kicker">Play 4</span>
+        <h2>Architecture and policy review before code</h2>
+        <p class="pb-lede">A spec can be internally consistent and still describe the wrong design: a new synchronous call into a service that cannot take the load, a data flow that crosses a residency boundary, or a pattern the platform team retired last year. In the traditional lifecycle these problems surface at an architecture review board weeks later, or in production. In the AI-native lifecycle a specialist architect agent reviews the plan before any code is written, against the organization's standards and the Azure Well-Architected Framework, and routes what it finds to named owners.</p>
+      </div>
+      <article class="pb-play pb-reveal" data-pb-tabs aria-labelledby="play-4-h">
+      <div class="pb-play-head"><div class="num" aria-hidden="true">4</div><div><h3 id="play-4-h">Architecture and policy review before code</h3><p>A read-only architect agent reviews every plan against your ADRs before a line of code is written.</p></div></div>
+      <div class="pb-run" data-pb-steps data-lanes="[[&quot;People&quot;, &quot;human&quot;], [&quot;architect-reviewer&quot;, &quot;agent&quot;], [&quot;Repository&quot;, &quot;file&quot;]]">
+        <h4>Watch it run <small>Step through it, or press Play</small></h4>
+        <div class="pb-run-grid">
+          <ol class="pb-run-list">
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;spec.md&quot;, 2, &quot;file&quot;], [&quot;plan.md&quot;, 2, &quot;file&quot;]]"><button type="button" data-pb-goto="0"><i>1</i><span>A plan pull request opens</span><span class="pb-chip gate">Trigger</span></button><p>The feature folder with <span class="pb-file">spec.md</span> and <span class="pb-file">plan.md</span> is up for review.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;plan.md&quot;, 1, &quot;file&quot;], [&quot;docs/adr/&quot;, 1, &quot;file&quot;], [&quot;well-architected skill&quot;, 1, &quot;agent&quot;]]" data-cap="Tools: read and search only. It cannot edit files."><button type="button" data-pb-goto="1"><i>2</i><span>The agent loads the standards</span><span class="pb-chip agent">Architect agent</span></button><p>It reads the plan with the ADRs in <span class="pb-file">docs/adr/</span> and the well-architected skills.</p></li>
+          <li class="pb-step" data-lane="1" data-tok="[[&quot;plan.md&quot;, 1, &quot;file&quot;], [&quot;Azure MCP, read-only&quot;, 1, &quot;gate&quot;]]"><button type="button" data-pb-goto="2"><i>3</i><span>Check what exists today</span><span class="pb-chip agent">Architect agent</span></button><p>With the Azure MCP Server in read-only mode, it compares the plan with the resources already deployed.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;plan.md&quot;, 2, &quot;file&quot;], [&quot;1 blocker, 2 minor&quot;, 2, &quot;agent&quot;]]"><button type="button" data-pb-goto="3"><i>4</i><span>Findings by severity</span><span class="pb-chip agent">Architect agent</span></button><p>Findings come back as a table: severity, area, evidence and recommendation, ending with the roles that must decide.</p></li>
+          <li class="pb-step" data-lane="0" data-tok="[[&quot;blocker&quot;, 0, &quot;gate&quot;], [&quot;ADR-017&quot;, 0, &quot;file&quot;]]"><button type="button" data-pb-goto="4"><i>5</i><span>A person decides</span><span class="pb-chip human">Architect</span></button><p>The blocker, a new synchronous call into payments, goes to the architect, who chooses an event instead and records it.</p></li>
+          <li class="pb-step" data-lane="2" data-tok="[[&quot;plan.md&quot;, 2, &quot;file&quot;], [&quot;ADR-017&quot;, 2, &quot;file&quot;], [&quot;approved&quot;, 0, &quot;gate&quot;]]" data-cap="Gate: architect approval for higher-risk plans"><button type="button" data-pb-goto="5"><i>6</i><span>Plan updated and approved</span><span class="pb-chip human">Architect</span></button><p>The plan changes to match the decision, and the architect approves the pull request.</p></li>
+          </ol>
+          <div class="pb-lanes" aria-hidden="true"></div>
+        </div>
+        <div class="pb-steps-ui">
+          <button class="pb-btn ghost" type="button" data-pb-prev>Prev</button>
+          <button class="pb-btn primary" type="button" data-pb-play aria-pressed="false">&#9654; Play</button>
+          <button class="pb-btn ghost" type="button" data-pb-next>Next</button>
+          <span class="pb-status" data-pb-status aria-live="polite"></span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Play 4 in detail"><button type="button" role="tab" id="p4-t0" aria-controls="p4-p0" aria-selected="true" tabindex="0">What changes</button><button type="button" role="tab" id="p4-t1" aria-controls="p4-p1" aria-selected="false" tabindex="-1">Getting started</button><button type="button" role="tab" id="p4-t2" aria-controls="p4-p2" aria-selected="false" tabindex="-1">How to run it</button><button type="button" role="tab" id="p4-t3" aria-controls="p4-p3" aria-selected="false" tabindex="-1">What it looks like</button><button type="button" role="tab" id="p4-t4" aria-controls="p4-p4" aria-selected="false" tabindex="-1">Governance</button><button type="button" role="tab" id="p4-t5" aria-controls="p4-p5" aria-selected="false" tabindex="-1">How to measure it</button></div>
+      <div role="tabpanel" id="p4-p0" aria-labelledby="p4-t0" tabindex="0"><div class="pb-shift"><div class="old"><h3><span class="pb-chip old">Traditional</span></h3><p>Architecture review is a scheduled meeting. Designs queue for a slot, reviewers read documents cold, and decisions live in slide decks or minutes that engineers never see.</p></div><div class="arrow" aria-hidden="true">&#8594;</div><div class="new"><h3><span class="pb-chip agent">AI-native on GitHub</span></h3><p>An architect custom agent reviews every plan when it is opened as a pull request. It checks the plan against the constitution, the architecture decision records (ADRs) and Well-Architected guidance, and posts findings ranked by severity. People review the findings and own the decision, and significant decisions are recorded as new ADRs in the repository.</p></div></div></div><div role="tabpanel" id="p4-p1" aria-labelledby="p4-t1" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card file"><h3>Prerequisites</h3><p><a href="{{BP}}/design/#play-3">Play 3</a>, which produces a plan to review, and <a href="{{BP}}/build/#play-8">Play 8</a>, custom agents. <a href="{{BP}}/build/#play-7">Play 7</a> helps, because Well-Architected pillars and internal standards work best as skills the architect agent loads.</p></div><div class="pb-card agent"><h3>What you need</h3><p>An architecture decisions folder such as docs/adr/, the organization's reference architectures in readable form and, optionally, the Azure MCP Server started in read-only mode so the agent can check the current state of resources.</p></div></div></div><div role="tabpanel" id="p4-p2" aria-labelledby="p4-t2" tabindex="0" hidden><ol class="pb-list"><li><div>Write the architecture decision records in <code>docs/adr/</code> and the reference architectures as readable Markdown the agent can load. <span class="pb-chip human who">Architect</span></div></li><li><div>Create the architect-reviewer custom agent in the organization's <code>.github-private</code> repository, with read and search tools only. <span class="pb-chip human who">Architect and platform team</span></div></li><li><div>Optionally connect the Azure MCP Server in read-only mode so the agent can compare the plan with the resources that exist today. <span class="pb-chip human who">Platform team</span></div></li><li><div>When a plan pull request opens, invoke the agent. It posts findings as a table: severity, area, evidence and recommendation. <span class="pb-chip human who">Engineer</span></div></li><li><div>Route blockers to the named decision owners. People decide, and a decision that changes the architecture becomes a new ADR. <span class="pb-chip human who">Tech lead or architect</span></div></li><li><div>Require architect approval for higher-risk plans, such as new service boundaries or data leaving its region, through CODEOWNERS on the specs path. <span class="pb-chip human who">Architect</span></div></li></ol></div><div role="tabpanel" id="p4-p3" aria-labelledby="p4-t3" tabindex="0" hidden><div class="pb-code"><div class="pb-code-h"><span>Organization agent: agents/architect-reviewer.agent.md in the .github-private repository</span><button type="button" aria-label="Copy Organization agent: agents/architect-reviewer.agent.md in the .github-private repository">Copy</button></div><pre><code>---
+name: architect-reviewer
+description: Reviews specs and technical plans against our architecture
+  standards, ADRs and the Azure Well-Architected Framework. Use before
+  implementation starts or when a plan changes service boundaries.
+tools: [&quot;read&quot;, &quot;search&quot;]
+---
+You are the architecture reviewer. You never edit files.
+
+Review spec.md and plan.md in the feature folder against:
+- the project constitution and every ADR in docs/adr/
+- the well-architected skills available to you
+
+Report findings as a table: severity (blocker, major, minor), area,
+evidence (file and line) and recommendation.
+Always flag a new synchronous dependency between services, personal
+data leaving its region, and any component without a named owner.
+End with &quot;Decision needed from:&quot; and the roles that must sign off.</code></pre></div></div><div role="tabpanel" id="p4-p4" aria-labelledby="p4-t4" tabindex="0" hidden><div class="pb-grid two"><div class="pb-card gate"><span class="pb-chip gate">What is enforced</span><p>The agent can only read and search, so it cannot change the plan. Blockers need a named human decision, and architecture changes need an ADR.</p></div><div class="pb-card file"><span class="pb-chip file">The evidence</span><p>The agent's review comment, the ADRs and the approving review.</p></div><div class="pb-card file"><span class="pb-chip file">Where it is logged</span><p>Pull request history, agent session logs and the audit log.</p></div><div class="pb-card human"><span class="pb-chip human">Who approves</span><p>The architect or tech lead, for blockers and for every higher-risk plan.</p></div></div></div><div role="tabpanel" id="p4-p5" aria-labelledby="p4-t5" tabindex="0" hidden><div class="pb-metric"><div><b>Leading indicator</b><p>Time from plan pull request to architecture decision</p><p class="pb-code-note">Source: Pull request timelines</p></div><div><b>Lagging indicator</b><p>Late redesigns and architecture-related incidents</p><p class="pb-code-note">Source: Incident reviews and change history</p></div></div><p class="pb-code-note" style="margin-top:12px">Leading indicators move within weeks. Lagging indicators confirm the outcome over a quarter.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="pb-section dark" id="handoff">
+    <div class="pb-wrap">
+      <div class="pb-head pb-reveal"><span class="pb-kicker">What it hands on</span><h2>Into Stage 3: Build</h2></div>
+      <div class="pb-hand">
+        <div class="pb-hand-col"><small>The artifact</small><p>An approved <span class="pb-file">spec.md</span> and <span class="pb-file">plan.md</span> in the feature folder</p></div>
+        <svg viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M4 20 H108 M96 8 L110 20 L96 32"/></svg>
+        <div class="pb-hand-col"><small>The trigger</small><p>Approval of the spec pull request starts Build.</p><a class="pb-btn primary" href="{{BP}}/build/">Go to Stage 3: Build</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="pb-section" id="takeaways">
+    <div class="pb-wrap"><div class="pb-takeaways pb-reveal"><h3>Key takeaways</h3><ul><li>Spec Kit gives spec-driven design a repeatable shape: constitution, specify, clarify, plan, analyze.</li><li>Organizational standards written as skills shape the spec while it is written.</li><li>An architect agent with read-only tools reviews every plan, and people decide on blockers.</li><li>Spec and plan are approved in a pull request, so the decision is part of the history.</li></ul></div></div>
+  </section>
+  <!-- PAGE CONTENT END -->
+  <section class="pb-section soft pb-foot"><div class="pb-wrap">
+    <p class="pb-source">Built from public GitHub and Microsoft documentation, December 2026. The structure follows Anthropic's <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a> course. Examples use Contoso, a fictional retailer, and are illustrative.</p>
+    <div data-pb-pager style="margin-top:20px"></div>
+  </div></section>
+</main>
+<!-- @site-footer -->
+<script src="{{BP}}/assets/playbook.js"></script>
+
+</body>
+</html>
